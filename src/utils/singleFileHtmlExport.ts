@@ -110,6 +110,39 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     }
     #print-area {
       display: none;
+      width: 297mm;
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+    }
+    .pdf-page {
+      width: 297mm;
+      height: 209mm;
+      margin: 0;
+      padding: 7mm;
+      box-sizing: border-box;
+      overflow: hidden;
+      position: relative;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      page-break-after: always;
+      break-after: page;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .pdf-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .pdf-card-pair {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     @media print {
       html, body {
@@ -124,23 +157,26 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       }
       #print-area {
         display: block !important;
+        width: 297mm !important;
       }
-      .a4-sheet {
+      .pdf-page {
         width: 297mm !important;
         height: 210mm !important;
         margin: 0 !important;
-        padding: 8mm !important;
+        padding: 7mm !important;
         box-sizing: border-box !important;
-        page-break-after: always;
-        break-after: page;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
         background: #FFFFFF !important;
         overflow: hidden !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .a4-sheet:last-child {
-        page-break-after: auto;
-        break-after: auto;
+      .pdf-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
       }
     }
   </style>
@@ -221,24 +257,106 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       </g>
     </svg>\`;
 
+    // Synchronous 2D-Canvas PNG Data URL generator for the 4 QR corner icons + scissors icon.
+    // Guarantees 100% crisp rendering inside html2canvas/html2pdf with zero SVG rasterization drop.
+    const ICON_PNGS = (function buildIconPngs() {
+      function makePng(drawFn) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 72;
+          c.height = 72;
+          const ctx = c.getContext('2d');
+          ctx.scale(3, 3);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 2;
+          drawFn(ctx);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return '';
+        }
+      }
+      return {
+        // 1. Community / People (Dân cư & Lao động)
+        people: makePng(function (ctx) {
+          ctx.strokeStyle = '#B45309';
+          ctx.beginPath(); ctx.arc(9, 7.5, 3.2, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(2.5, 20); ctx.bezierCurveTo(2.5, 15.2, 5.2, 13.5, 9, 13.5); ctx.bezierCurveTo(12.8, 13.5, 15.5, 15.2, 15.5, 20); ctx.stroke();
+          ctx.beginPath(); ctx.arc(16.5, 8.2, 2.4, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(17.2, 13.8); ctx.bezierCurveTo(20, 14.3, 21.5, 16.2, 21.5, 20); ctx.stroke();
+        }),
+        // 2. Rice Stalk (Nông – Lâm nghiệp)
+        rice: makePng(function (ctx) {
+          ctx.strokeStyle = '#B45309';
+          ctx.fillStyle = '#FDE68A';
+          ctx.beginPath(); ctx.moveTo(12, 21); ctx.lineTo(12, 5.5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, 16.5); ctx.quadraticCurveTo(6.2, 16.2, 5.8, 10.5); ctx.quadraticCurveTo(10.8, 11, 12, 16.5); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, 13.5); ctx.quadraticCurveTo(17.8, 13.2, 18.2, 7.5); ctx.quadraticCurveTo(13.2, 8, 12, 13.5); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, 10); ctx.quadraticCurveTo(7.4, 9.6, 7.2, 5.2); ctx.quadraticCurveTo(11, 5.6, 12, 10); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, 7.5); ctx.quadraticCurveTo(16.4, 7.2, 16.6, 3.2); ctx.quadraticCurveTo(13, 3.6, 12, 7.5); ctx.fill(); ctx.stroke();
+        }),
+        // 3. Factory (Công nghiệp & Đô thị)
+        factory: makePng(function (ctx) {
+          ctx.strokeStyle = '#C2410C';
+          ctx.fillStyle = '#FFEDD5';
+          ctx.beginPath();
+          ctx.moveTo(3.5, 20); ctx.lineTo(3.5, 9.5); ctx.lineTo(8.5, 12.2); ctx.lineTo(8.5, 9.5);
+          ctx.lineTo(13.5, 12.2); ctx.lineTo(13.5, 5.5); ctx.lineTo(20.5, 5.5); ctx.lineTo(20.5, 20);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(2, 20); ctx.lineTo(22, 20); ctx.stroke();
+          ctx.fillStyle = '#C2410C';
+          ctx.fillRect(6.5, 15, 2, 2); ctx.fillRect(10.5, 15, 2, 2);
+          ctx.fillRect(16, 9.5, 2, 2); ctx.fillRect(16, 14.5, 2, 2);
+        }),
+        // 4. Ship Anchor (Dịch vụ & Kinh tế biển đảo)
+        anchor: makePng(function (ctx) {
+          ctx.strokeStyle = '#C2410C';
+          ctx.beginPath(); ctx.arc(12, 5.2, 2.3, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, 7.5); ctx.lineTo(12, 20.5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8, 10.5); ctx.lineTo(16, 10.5); ctx.stroke();
+          ctx.beginPath(); ctx.arc(12, 13.5, 7, 0.08 * Math.PI, 0.92 * Math.PI); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(3.6, 14.5); ctx.lineTo(6.2, 14.5); ctx.moveTo(17.8, 14.5); ctx.lineTo(20.4, 14.5); ctx.stroke();
+        }),
+        // 5. Scissors for A4 center cut line
+        scissors: makePng(function (ctx) {
+          ctx.strokeStyle = '#B45309';
+          ctx.beginPath(); ctx.arc(6.5, 6.5, 2.8, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(6.5, 17.5, 2.8, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8.5, 15.5); ctx.lineTo(20, 4.5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8.5, 8.5); ctx.lineTo(12.2, 12.2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(14.5, 14.5); ctx.lineTo(20, 19.5); ctx.stroke();
+        })
+      };
+    })();
+
+    function cornerIconImg(key, title, pxSize) {
+      const sz = pxSize || 16;
+      const src = ICON_PNGS[key];
+      if (src) {
+        return \`<img src="\${src}" alt="\${esc(title)}" width="\${sz}" height="\${sz}" style="position:relative;z-index:10;display:block;width:\${sz}px;height:\${sz}px;object-fit:contain;" />\`;
+      }
+      // Explicit-dimension inline SVG fallback
+      const svgs = {
+        people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.5a3.5 3.5 0 0 1 0 6.8"/>',
+        rice: '<path d="M12 21V6"/><path d="M12 16c-3.5 0-6-2.2-6-5.5 3.3 0 6 2 6 5.5Z"/><path d="M12 13c3.5 0 6-2.2 6-5.5-3.3 0-6 2-6 5.5Z"/><path d="M12 10c-2.6 0-4.5-1.7-4.5-4.2 2.5 0 4.5 1.5 4.5 4.2Z"/>',
+        factory: '<path d="M2 20h20"/><path d="M4 20V9l5 3V9l5 3V6h6v14"/>',
+        anchor: '<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/><path d="M8.5 10.5h7"/><path d="M5 14a7 7 0 0 0 14 0"/>',
+        scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>'
+      };
+      const stroke = (key === 'factory' || key === 'anchor') ? '#C2410C' : '#B45309';
+      return \`<svg xmlns="http://www.w3.org/2000/svg" width="\${sz}" height="\${sz}" viewBox="0 0 24 24" fill="none" stroke="\${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;z-index:10;display:block;width:\${sz}px;height:\${sz}px;">\${svgs[key] || ''}</svg>\`;
+    }
+
     function qrCornersHtml(compact) {
-      const box = compact ? 'h-6 w-6' : 'h-8 w-8';
-      const ico = compact ? 'h-3 w-3' : 'h-4 w-4';
-      const ins = compact ? '-inset-2.5' : '-inset-4';
-      return \`<div class="pointer-events-none absolute \${ins}">
-        <div title="Dân cư & Lao động" class="absolute left-0 top-0 flex \${box} items-center justify-center rounded-full border border-amber-300 bg-white text-amber-700 shadow-sm">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="\${ico}"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.5a3.5 3.5 0 0 1 0 6.8"/></svg>
-        </div>
-        <div title="Nông – Lâm nghiệp" class="absolute right-0 top-0 flex \${box} items-center justify-center rounded-full border border-amber-300 bg-white text-amber-700 shadow-sm">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="\${ico}"><path d="M12 21V6"/><path d="M12 16c-3.5 0-6-2.2-6-5.5 3.3 0 6 2 6 5.5Z"/><path d="M12 13c3.5 0 6-2.2 6-5.5-3.3 0-6 2-6 5.5Z"/><path d="M12 10c-2.6 0-4.5-1.7-4.5-4.2 2.5 0 4.5 1.5 4.5 4.2Z"/><path d="M12 7.5c2.4 0 4.2-1.5 4.2-3.8-2.3 0-4.2 1.3-4.2 3.8Z"/></svg>
-        </div>
-        <div title="Công nghiệp & Đô thị" class="absolute bottom-0 left-0 flex \${box} items-center justify-center rounded-full border border-amber-300 bg-white text-orange-700 shadow-sm">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="\${ico}"><path d="M2 20h20"/><path d="M4 20V9l5 3V9l5 3V6h6v14"/><path d="M8 16h.01"/><path d="M12 16h.01"/><path d="M17 12h.01"/><path d="M17 16h.01"/></svg>
-        </div>
-        <div title="Dịch vụ & Kinh tế biển đảo" class="absolute bottom-0 right-0 flex \${box} items-center justify-center rounded-full border border-amber-300 bg-white text-orange-700 shadow-sm">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="\${ico}"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/><path d="M8.5 10.5h7"/><path d="M5 14a7 7 0 0 0 14 0"/><path d="M3.5 14h2.5"/><path d="M18 14h2.5"/></svg>
-        </div>
-      </div>\`;
+      const circlePx = compact ? 24 : 34;
+      const icoPx = compact ? 13 : 18;
+      const baseStyle = \`position:absolute;z-index:20;display:flex;align-items:center;justify-content:center;width:\${circlePx}px;height:\${circlePx}px;border-radius:9999px;border:1.5px solid #FCD34D;background:#FFFFFF;box-shadow:0 1px 3px rgba(146,64,14,0.16);\`;
+      return \`
+        <div title="Dân cư & Lao động" style="\${baseStyle}top:0;left:0;">\${cornerIconImg('people', 'Dân cư & Lao động', icoPx)}</div>
+        <div title="Nông – Lâm nghiệp" style="\${baseStyle}top:0;right:0;">\${cornerIconImg('rice', 'Nông – Lâm nghiệp', icoPx)}</div>
+        <div title="Công nghiệp & Đô thị" style="\${baseStyle}bottom:0;left:0;">\${cornerIconImg('factory', 'Công nghiệp & Đô thị', icoPx)}</div>
+        <div title="Dịch vụ & Kinh tế biển đảo" style="\${baseStyle}bottom:0;right:0;">\${cornerIconImg('anchor', 'Dịch vụ & Kinh tế biển đảo', icoPx)}</div>
+      \`;
     }
 
     // ==================== THEMATIC SELF-CONTAINED SVG ARTWORKS ====================
@@ -480,6 +598,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       printOpen: false,
       videoFeedback: null,
       pdfBusy: false,
+      pdfStatus: '',
       toast: ''
     };
 
@@ -593,6 +712,14 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
           colorLight: '#FFFFFF',
           correctLevel: window.QRCode.CorrectLevel.M
         });
+        // Convert qrcodejs canvas immediately to a crisp synchronous PNG <img> so html2canvas never misses it
+        const cv = el.querySelector('canvas');
+        if (cv) {
+          try {
+            const dataUrl = cv.toDataURL('image/png');
+            el.innerHTML = \`<img src="\${dataUrl}" alt="Mã QR" width="\${size}" height="\${size}" style="display:block;width:\${size}px;height:\${size}px;position:relative;z-index:5;" />\`;
+          } catch (e) {}
+        }
       }
     }
 
@@ -600,25 +727,25 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     function buildA4SheetHtml(card, qrDomId, isPreview) {
       const boxCls = isPreview
         ? 'w-full aspect-[297/210] p-3 sm:p-4 bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden'
-        : 'a4-sheet';
+        : 'pdf-page';
       const padH = isPreview ? 'px-2.5 py-1.5' : 'px-5 py-3';
       const brandSz = isPreview ? 'text-[7px] sm:text-[8px]' : 'text-[11px]';
       const idSz = isPreview ? 'text-[8px] sm:text-[10px]' : 'text-[14px]';
-      const imgWrap = isPreview ? 'mx-2.5 mt-2 h-[34%]' : 'mx-6 mt-5 h-[225px]';
-      const bodyPad = isPreview ? 'px-2.5 pb-2 pt-2' : 'px-6 pb-5 pt-5';
+      const imgWrap = isPreview ? 'mx-2.5 mt-2 h-[34%]' : 'mx-6 mt-5 h-[220px]';
+      const bodyPad = isPreview ? 'px-2.5 pb-2 pt-2' : 'px-6 pb-5 pt-4';
       const titleSz = isPreview ? 'text-[10px] sm:text-[13px]' : 'text-[22px]';
       const regSz = isPreview ? 'text-[7px] sm:text-[9px] line-clamp-1' : 'text-[13px]';
       const descSz = isPreview ? 'text-[7px] sm:text-[9px] line-clamp-3' : 'text-[14px]';
-      const keyWrap = isPreview ? 'mt-1.5 px-2 py-1.5' : 'mt-4 px-4 py-3.5';
+      const keyWrap = isPreview ? 'mt-1.5 px-2 py-1.5' : 'mt-4 px-4 py-3';
       const keyLbl = isPreview ? 'text-[7px] sm:text-[8px]' : 'text-[12px]';
       const keyTxt = isPreview ? 'text-[7px] sm:text-[8.5px] line-clamp-2' : 'text-[13.5px]';
-      const qrBox = isPreview ? 'h-20 w-20 sm:h-28 sm:w-28' : 'h-[220px] w-[220px]';
-      const qrPad = isPreview ? 'p-2 my-3' : 'p-5 my-7';
+      const qrBox = isPreview ? 'h-20 w-20 sm:h-28 sm:w-28' : 'h-[216px] w-[216px]';
+      const qrOuterPad = isPreview ? 'padding:11px;margin:8px 0;' : 'padding:17px;margin:20px 0;';
 
-      return \`<div class="\${boxCls}" style="background:#FFFFFF;color:#2B1B0E;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
-        <div class="relative flex h-full w-full items-stretch">
+      return \`<div class="\${boxCls}" style="background:#FFFFFF;color:#2B1B0E;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
+        <div class="pdf-card-pair" style="break-inside:avoid;page-break-inside:avoid;">
           <!-- LEFT HALF: FRONT -->
-          <div class="card-front-surface relative flex w-1/2 flex-col overflow-hidden rounded-l-2xl border border-amber-400/55">
+          <div class="card-front-surface relative flex w-1/2 flex-col overflow-hidden rounded-l-2xl border border-amber-400/55" style="break-inside:avoid;page-break-inside:avoid;">
             \${FRONT_WM}
             <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-300/75 bg-white/80 \${padH}">
               <span class="truncate font-bold tracking-wider text-amber-900 \${brandSz}">\${esc(BRAND_LABEL)}</span>
@@ -640,7 +767,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                 <div class="font-bold text-orange-900 \${keyLbl}">Ghi nhớ trọng tâm</div>
                 <p class="mt-0.5 font-medium leading-snug text-[#3B2412] \${keyTxt}">\${esc(card.keyTakeaway)}</p>
               </div>
-              <div class="flex items-center justify-between text-amber-900/75 \${isPreview ? 'mt-1 text-[6.5px] sm:text-[8px]' : 'mt-2.5 text-[11px]'}">
+              <div class="flex items-center justify-between text-amber-900/75 \${isPreview ? 'mt-1 text-[6.5px] sm:text-[8px]' : 'mt-2 text-[11px]'}">
                 <span>Mặt trước · Thẻ #\${card.id}/30</span>
                 <span>\${esc(card.topic)}</span>
               </div>
@@ -650,22 +777,22 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
           <!-- CENTER DASHED CUT/FOLD LINE + SCISSORS -->
           <div class="relative z-20 flex w-0 flex-col items-center justify-center">
             <div class="h-full border-l-2 border-dashed border-amber-700/55"></div>
-            <div class="absolute top-5 flex items-center justify-center rounded-full border border-amber-400 bg-white \${isPreview ? 'p-1' : 'p-2'}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="\${isPreview ? 'h-3 w-3' : 'h-4 w-4'}"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            <div style="position:absolute;top:20px;z-index:25;display:flex;align-items:center;justify-content:center;width:\${isPreview ? 22 : 32}px;height:\${isPreview ? 22 : 32}px;border-radius:9999px;border:1.5px solid #F59E0B;background:#FFFFFF;">
+              \${cornerIconImg('scissors', 'Đường cắt gập đôi', isPreview ? 12 : 16)}
             </div>
           </div>
 
           <!-- RIGHT HALF: BACK -->
-          <div class="card-back-surface relative flex w-1/2 flex-col overflow-hidden rounded-r-2xl border border-l-0 border-amber-400/60">
+          <div class="card-back-surface relative flex w-1/2 flex-col overflow-hidden rounded-r-2xl border border-l-0 border-amber-400/60" style="break-inside:avoid;page-break-inside:avoid;">
             \${BACK_WM}
             <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-400/50 bg-white/70 \${padH}">
               <span class="truncate font-bold tracking-wider text-amber-900 \${brandSz}">\${esc(BRAND_LABEL)}</span>
               <span class="font-mono-num shrink-0 font-bold text-orange-700 \${idSz}">#\${card.id}</span>
             </div>
-            <div class="relative z-10 flex flex-1 flex-col items-center justify-center text-center \${isPreview ? 'px-3 py-2' : 'px-8 py-5'}">
+            <div class="relative z-10 flex flex-1 flex-col items-center justify-center text-center \${isPreview ? 'px-3 py-2' : 'px-8 py-4'}">
               <div class="font-semibold text-amber-900 \${isPreview ? 'text-[7px] sm:text-[9px]' : 'text-[13px]'}">\${esc(card.topic)}</div>
-              <div class="relative \${qrPad}">
-                <div class="rounded-2xl border-2 border-amber-500 bg-white \${isPreview ? 'p-2' : 'p-4'}">
+              <div style="position:relative;display:inline-block;\${qrOuterPad}">
+                <div class="rounded-2xl border-2 border-amber-500 bg-white \${isPreview ? 'p-2' : 'p-4'}" style="position:relative;z-index:5;">
                   <div id="\${qrDomId}" class="flex items-center justify-center \${qrBox}"></div>
                 </div>
                 \${qrCornersHtml(isPreview)}
@@ -878,28 +1005,90 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
           return;
         }
         state.pdfBusy = true;
+        state.pdfStatus = scope === 'single'
+          ? 'Đang đóng gói PDF thẻ #' + currentId + '...'
+          : 'Đang chuẩn bị xuất 30 trang PDF A4 ngang...';
         render();
+
         preparePrintArea(scope);
         const area = document.getElementById('print-area');
         area.style.display = 'block';
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        area.style.top = '0';
+        area.style.width = '297mm';
+        area.style.zIndex = '-1';
+
+        const pages = Array.prototype.slice.call(area.querySelectorAll('.pdf-page'));
+        const filename = scope === 'single'
+          ? 'tri-dia-the-TN' + currentId + '-A4.pdf'
+          : 'tri-dia-bo-30-the-ktxh-viet-nam-A4.pdf';
+
+        const pdfOpt = {
+          margin: 0,
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            width: 1122,
+            height: 790,
+            windowWidth: 1122,
+            scrollX: 0,
+            scrollY: 0,
+            backgroundColor: '#FFFFFF'
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+
         setTimeout(function () {
-          window.html2pdf().set({
-            margin: 0,
-            filename: scope === 'single' ? 'tri-dia-the-TN' + currentId + '-A4.pdf' : 'tri-dia-bo-30-the-ktxh-viet-nam-A4.pdf',
-            image: { type: 'jpeg', quality: 0.94 },
-            html2canvas: { scale: 1.6, useCORS: true, logging: false },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-          }).from(area).save().then(function () {
-            area.style.display = 'none';
+          if (!pages.length) {
+            area.removeAttribute('style');
             state.pdfBusy = false;
             render();
-            showToast('Đã xuất tệp PDF khổ A4 ngang thành công!');
-          }).catch(function () {
-            area.style.display = 'none';
-            state.pdfBusy = false;
-            render();
-          });
-        }, 320);
+            return;
+          }
+
+          // Render strictly 1 .pdf-page per PDF page to guarantee zero card slicing and avoid browser max-canvas-height limits
+          (async function () {
+            try {
+              if (pages.length === 1) {
+                await window.html2pdf().set(pdfOpt).from(pages[0]).save();
+              } else {
+                const statusEl0 = document.getElementById('pdf-status-text');
+                if (statusEl0) {
+                  statusEl0.textContent = 'Đang xuất trang 1 / ' + pages.length + ' (khổ A4 ngang)...';
+                }
+                const pdf = await window.html2pdf().set(pdfOpt).from(pages[0]).toPdf().get('pdf');
+                for (let i = 1; i < pages.length; i++) {
+                  const statusEl = document.getElementById('pdf-status-text');
+                  if (statusEl) {
+                    statusEl.textContent = 'Đang xuất trang ' + (i + 1) + ' / ' + pages.length + ' (khổ A4 ngang)...';
+                  }
+                  const canvas = await window.html2pdf().set(pdfOpt).from(pages[i]).toCanvas().get('canvas');
+                  const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                  const imgHeight = Math.min(210, (canvas.height * 297) / canvas.width);
+                  pdf.addPage('a4', 'landscape');
+                  pdf.addImage(imgData, 'JPEG', 0, 0, 297, imgHeight);
+                }
+                pdf.save(filename);
+              }
+              area.removeAttribute('style');
+              state.pdfBusy = false;
+              state.pdfStatus = '';
+              render();
+              showToast('Đã xuất tệp PDF khổ A4 ngang thành công!');
+            } catch (err) {
+              area.removeAttribute('style');
+              state.pdfBusy = false;
+              state.pdfStatus = '';
+              render();
+              showToast('Có lỗi khi tạo PDF, vui lòng thử nút In trực tiếp.');
+            }
+          })();
+        }, 350);
       },
       downloadHtmlCopy: function () {
         const clone = document.documentElement.cloneNode(true);
@@ -1096,8 +1285,8 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                         </div>
                         <div class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-4 text-center">
                           <div class="text-xs font-semibold text-amber-900/80">\${esc(card.topic)}</div>
-                          <div class="relative my-6">
-                            <div class="rounded-2xl border-2 border-amber-500/85 bg-white p-4 shadow-sm">
+                          <div style="position:relative;display:inline-block;padding:17px;margin:10px 0;">
+                            <div class="rounded-2xl border-2 border-amber-500/85 bg-white p-4 shadow-sm" style="position:relative;z-index:5;">
                               <div id="live-qr" class="flex h-[196px] w-[196px] items-center justify-center"></div>
                             </div>
                             \${qrCornersHtml(false)}
@@ -1369,7 +1558,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                   <span>297 × 210 mm · Giữ nguyên màu nền &amp; họa tiết</span>
                 </div>
                 \${buildA4SheetHtml(card, 'preview-qr', true)}
-                \${state.pdfBusy ? '<div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-950">Đang đóng gói tệp PDF khổ A4 ngang, vui lòng đợi trong giây lát...</div>' : ''}
+                \${state.pdfBusy ? \`<div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-950"><span id="pdf-status-text">\${esc(state.pdfStatus || 'Đang đóng gói tệp PDF khổ A4 ngang, vui lòng đợi trong giây lát...')}</span></div>\` : ''}
                 <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div class="rounded-xl border border-amber-200 bg-white p-4">
                     <h3 class="font-display text-sm font-bold text-[#2B1B0E]">In trực tiếp / Lưu PDF từ trình duyệt</h3>
