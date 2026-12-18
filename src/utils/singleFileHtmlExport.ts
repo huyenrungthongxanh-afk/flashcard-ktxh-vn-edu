@@ -111,16 +111,19 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     #print-area {
       display: none;
       width: 297mm;
-      margin: 0;
+      margin: 0 auto;
       padding: 0;
       background: #FFFFFF;
     }
     .pdf-page {
       width: 297mm;
-      height: 209mm;
-      margin: 0;
-      padding: 7mm;
+      height: 210mm;
+      margin: 0 auto;
+      padding: 10mm;
       box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       overflow: hidden;
       position: relative;
       background: #FFFFFF;
@@ -139,8 +142,11 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       width: 100%;
       height: 100%;
       display: flex;
+      flex-direction: row;
       align-items: stretch;
+      justify-content: center;
       position: relative;
+      box-sizing: border-box;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -158,13 +164,17 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       #print-area {
         display: block !important;
         width: 297mm !important;
+        margin: 0 auto !important;
       }
       .pdf-page {
         width: 297mm !important;
         height: 210mm !important;
-        margin: 0 !important;
-        padding: 7mm !important;
+        margin: 0 auto !important;
+        padding: 10mm !important;
         box-sizing: border-box !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         page-break-after: always !important;
@@ -197,7 +207,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     const BASE_CARDS = ${cardsJson};
 
     // ==================== SVG WATERMARKS & CORNER ICONS ====================
-    const FRONT_WM = \`<svg aria-hidden="true" viewBox="0 0 420 580" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full select-none">
+    const FRONT_WM = \`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="580" aria-hidden="true" viewBox="0 0 420 580" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full select-none">
       <g fill="none" stroke="#B45309" stroke-opacity="0.075" stroke-width="1.2">
         <path d="M-30 95 C45 65, 110 130, 195 102 C275 76, 330 35, 445 68" />
         <path d="M-30 122 C55 92, 120 156, 205 128 C288 100, 342 62, 445 96" />
@@ -227,7 +237,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       </g>
     </svg>\`;
 
-    const BACK_WM = \`<svg aria-hidden="true" viewBox="0 0 420 580" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full select-none">
+    const BACK_WM = \`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="580" aria-hidden="true" viewBox="0 0 420 580" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full select-none">
       <g fill="none" stroke="#B45309" stroke-opacity="0.08" stroke-width="0.9">
         <line x1="0" y1="90" x2="420" y2="90" stroke-dasharray="4 5" />
         <line x1="0" y1="190" x2="420" y2="190" stroke-dasharray="4 5" />
@@ -359,101 +369,185 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       \`;
     }
 
-    // ==================== THEMATIC SELF-CONTAINED SVG ARTWORKS ====================
+    // ==================== THEMATIC CANVAS ARTWORK DATA URLs (100% PDF / CORS SAFE) ====================
+    const THEME_ARTWORK_CACHE = {};
+    function getThemeArtworkPng(cat) {
+      const key = cat || 'bien-dao-lien-ket';
+      if (THEME_ARTWORK_CACHE[key]) return THEME_ARTWORK_CACHE[key];
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 880;
+        cv.height = 420;
+        const ctx = cv.getContext('2d');
+        ctx.scale(2, 2); // coordinate space: 440 x 210
+
+        const drawSky = function (c0, c1, c2) {
+          const g = ctx.createLinearGradient(0, 0, 440, 210);
+          g.addColorStop(0, c0);
+          g.addColorStop(0.52, c1);
+          g.addColorStop(1, c2);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 440, 210);
+        };
+
+        if (key === 'dan-cu') {
+          drawSky('#FFF7ED', '#FED7AA', '#EA580C');
+          // Soft sun glow
+          const sg = ctx.createRadialGradient(348, 54, 6, 348, 54, 64);
+          sg.addColorStop(0, 'rgba(255,251,235,0.92)');
+          sg.addColorStop(0.55, 'rgba(254,243,199,0.45)');
+          sg.addColorStop(1, 'rgba(254,243,199,0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath(); ctx.arc(348, 54, 64, 0, Math.PI * 2); ctx.fill();
+          // Distant hills
+          ctx.fillStyle = 'rgba(194,65,12,0.22)';
+          ctx.beginPath(); ctx.moveTo(0, 164); ctx.quadraticCurveTo(120, 130, 230, 154); ctx.quadraticCurveTo(335, 172, 440, 142); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          // Urban skyline silhouette
+          ctx.fillStyle = 'rgba(124,45,18,0.78)';
+          const bldgs = [[30,104,28,72],[64,82,36,94],[108,64,28,112],[146,96,42,80],[198,70,40,106],[246,108,32,68],[286,86,44,90],[338,112,38,64],[384,96,30,80]];
+          bldgs.forEach(function (b) { ctx.fillRect(b[0], b[1], b[2], b[3]); });
+          // Landmark spire
+          ctx.beginPath(); ctx.moveTo(122, 40); ctx.lineTo(112, 64); ctx.lineTo(132, 64); ctx.closePath(); ctx.fill();
+          // Warm lit windows
+          ctx.fillStyle = 'rgba(253,230,138,0.82)';
+          [[72,94,7,7],[86,94,7,7],[72,110,7,7],[86,110,7,7],[72,126,7,7],[206,82,7,7],[222,82,7,7],[206,98,7,7],[222,98,7,7],[206,114,7,7],[296,98,7,7],[312,98,7,7],[296,114,7,7],[312,114,7,7]].forEach(function (w) {
+            ctx.fillRect(w[0], w[1], w[2], w[3]);
+          });
+          // Foreground riverfront promenade
+          ctx.fillStyle = 'rgba(67,20,7,0.72)';
+          ctx.fillRect(0, 174, 440, 36);
+          ctx.strokeStyle = 'rgba(254,243,199,0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(18, 188); ctx.lineTo(160, 188); ctx.moveTo(210, 194); ctx.lineTo(390, 194); ctx.stroke();
+        } else if (key === 'nong-lam-thuy') {
+          drawSky('#FEFCE8', '#FDE68A', '#D97706');
+          ctx.fillStyle = 'rgba(255,255,255,0.8)';
+          ctx.beginPath(); ctx.arc(356, 48, 30, 0, Math.PI * 2); ctx.fill();
+          // Layered misty ridges & terraced fields
+          ctx.fillStyle = 'rgba(101,163,13,0.36)';
+          ctx.beginPath(); ctx.moveTo(0, 120); ctx.quadraticCurveTo(95, 62, 195, 108); ctx.quadraticCurveTo(315, 146, 440, 86); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(77,124,15,0.52)';
+          ctx.beginPath(); ctx.moveTo(0, 138); ctx.quadraticCurveTo(115, 92, 225, 130); ctx.quadraticCurveTo(335, 160, 440, 112); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(202,138,4,0.74)';
+          ctx.beginPath(); ctx.moveTo(0, 158); ctx.quadraticCurveTo(130, 122, 250, 152); ctx.quadraticCurveTo(350, 174, 440, 140); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          // Golden contour terrace lines
+          ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(12, 176); ctx.quadraticCurveTo(140, 146, 265, 174); ctx.quadraticCurveTo(355, 192, 440, 166); ctx.stroke();
+          ctx.strokeStyle = 'rgba(254,249,195,0.8)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, 192); ctx.quadraticCurveTo(150, 168, 280, 190); ctx.quadraticCurveTo(365, 204, 440, 184); ctx.stroke();
+          // Alluvial river ribbon
+          ctx.fillStyle = 'rgba(14,165,233,0.48)';
+          ctx.beginPath(); ctx.moveTo(176, 210); ctx.quadraticCurveTo(235, 162, 298, 148); ctx.quadraticCurveTo(265, 176, 246, 210); ctx.closePath(); ctx.fill();
+        } else if (key === 'cong-nghiep') {
+          drawSky('#FFF7ED', '#FDBA74', '#C2410C');
+          ctx.fillStyle = 'rgba(254,243,199,0.85)';
+          ctx.beginPath(); ctx.arc(330, 54, 32, 0, Math.PI * 2); ctx.fill();
+          // Mountain range
+          ctx.fillStyle = 'rgba(154,52,18,0.3)';
+          ctx.beginPath(); ctx.moveTo(0, 136); ctx.lineTo(110, 82); ctx.lineTo(210, 130); ctx.lineTo(320, 96); ctx.lineTo(440, 132); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          // Wind turbines
+          ctx.strokeStyle = '#7C2D12'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+          [[295,158,295,76,270,56,324,66,288,106],[358,158,358,88,338,72,382,82,352,112]].forEach(function (t) {
+            ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(t[2], t[3]); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(t[2], t[3]); ctx.lineTo(t[4], t[5]); ctx.moveTo(t[2], t[3]); ctx.lineTo(t[6], t[7]); ctx.moveTo(t[2], t[3]); ctx.lineTo(t[8], t[9]); ctx.stroke();
+          });
+          // Industrial factory sawtooth & plant
+          ctx.fillStyle = 'rgba(67,20,7,0.82)';
+          ctx.beginPath(); ctx.moveTo(36, 168); ctx.lineTo(36, 116); ctx.lineTo(76, 134); ctx.lineTo(76, 116); ctx.lineTo(116, 134); ctx.lineTo(116, 102); ctx.lineTo(164, 102); ctx.lineTo(164, 168); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(124,45,18,0.75)';
+          ctx.fillRect(176, 136, 84, 32);
+          ctx.fillStyle = 'rgba(253,230,138,0.75)';
+          [52, 92, 132, 190, 214, 238].forEach(function (x) { ctx.fillRect(x, 146, 10, 9); });
+          ctx.fillStyle = 'rgba(67,20,7,0.68)';
+          ctx.fillRect(0, 168, 440, 42);
+        } else if (key === 'dich-vu') {
+          drawSky('#FFFBEB', '#FDE68A', '#0284C7');
+          ctx.fillStyle = 'rgba(255,255,255,0.8)';
+          ctx.beginPath(); ctx.arc(92, 52, 28, 0, Math.PI * 2); ctx.fill();
+          // Karst bay islets
+          ctx.fillStyle = 'rgba(15,118,110,0.58)';
+          ctx.beginPath(); ctx.moveTo(228, 144); ctx.quadraticCurveTo(255, 94, 286, 144); ctx.quadraticCurveTo(314, 100, 346, 144); ctx.quadraticCurveTo(376, 106, 412, 144); ctx.closePath(); ctx.fill();
+          // Coastal water
+          ctx.fillStyle = 'rgba(3,105,161,0.64)';
+          ctx.fillRect(0, 144, 440, 66);
+          // Cable-stayed bridge
+          ctx.strokeStyle = '#7C2D12'; ctx.lineWidth = 3.8;
+          ctx.beginPath(); ctx.moveTo(126, 154); ctx.lineTo(126, 48); ctx.moveTo(256, 154); ctx.lineTo(256, 58); ctx.stroke();
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(0, 138); ctx.lineTo(440, 138); ctx.stroke();
+          ctx.strokeStyle = 'rgba(146,64,14,0.78)'; ctx.lineWidth = 1.3;
+          [[126,56,54,136],[126,68,80,136],[126,56,196,136],[256,64,188,136],[256,64,324,136]].forEach(function (c) {
+            ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(c[2], c[3]); ctx.stroke();
+          });
+          // Water ripples
+          ctx.strokeStyle = 'rgba(224,242,254,0.72)'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let wx = 20; wx < 420; wx += 80) {
+            ctx.moveTo(wx, 176); ctx.quadraticCurveTo(wx + 20, 168, wx + 40, 176); ctx.quadraticCurveTo(wx + 60, 184, wx + 80, 176);
+          }
+          ctx.stroke();
+        } else if (key === 'vung-kinh-te') {
+          drawSky('#FFF7ED', '#FDE68A', '#B45309');
+          ctx.fillStyle = 'rgba(255,251,235,0.88)';
+          ctx.beginPath(); ctx.arc(344, 48, 30, 0, Math.PI * 2); ctx.fill();
+          // Highland mountain peaks
+          ctx.fillStyle = 'rgba(146,64,14,0.32)';
+          ctx.beginPath(); ctx.moveTo(0, 132); ctx.lineTo(82, 72); ctx.lineTo(166, 116); ctx.lineTo(258, 64); ctx.lineTo(352, 114); ctx.lineTo(440, 78); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          // Lush green valleys
+          ctx.fillStyle = 'rgba(21,128,61,0.5)';
+          ctx.beginPath(); ctx.moveTo(0, 154); ctx.quadraticCurveTo(110, 108, 220, 144); ctx.quadraticCurveTo(330, 174, 440, 128); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          // Rich highland basalt & delta plain
+          ctx.fillStyle = 'rgba(154,52,18,0.68)';
+          ctx.beginPath(); ctx.moveTo(0, 176); ctx.quadraticCurveTo(140, 142, 280, 172); ctx.quadraticCurveTo(360, 188, 440, 162); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(254,243,199,0.72)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(36, 192); ctx.quadraticCurveTo(150, 168, 250, 190); ctx.quadraticCurveTo(335, 206, 424, 184); ctx.stroke();
+        } else {
+          drawSky('#FFFBEB', '#FDE68A', '#0284C7');
+          ctx.fillStyle = 'rgba(255,255,255,0.86)';
+          ctx.beginPath(); ctx.arc(96, 52, 30, 0, Math.PI * 2); ctx.fill();
+          // Sea horizon
+          ctx.fillStyle = 'rgba(2,132,199,0.68)';
+          ctx.fillRect(0, 130, 440, 80);
+          // Islands
+          ctx.fillStyle = 'rgba(15,118,110,0.74)';
+          ctx.beginPath(); ctx.moveTo(36, 130); ctx.quadraticCurveTo(76, 80, 118, 130); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(15,118,110,0.66)';
+          ctx.beginPath(); ctx.moveTo(284, 130); ctx.quadraticCurveTo(332, 74, 382, 130); ctx.closePath(); ctx.fill();
+          // Maritime vessel
+          ctx.fillStyle = '#7C2D12';
+          ctx.beginPath(); ctx.moveTo(166, 148); ctx.lineTo(246, 148); ctx.lineTo(234, 164); ctx.lineTo(178, 164); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(192, 132, 28, 16);
+          ctx.fillStyle = '#EA580C';
+          ctx.fillRect(202, 124, 8, 8);
+          // Ocean waves
+          ctx.strokeStyle = 'rgba(224,242,254,0.8)'; ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let x = 0; x < 440; x += 80) {
+            ctx.moveTo(x, 174); ctx.quadraticCurveTo(x + 20, 165, x + 40, 174); ctx.quadraticCurveTo(x + 60, 183, x + 80, 174);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(186,230,253,0.72)'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 0; x < 440; x += 80) {
+            ctx.moveTo(x, 192); ctx.quadraticCurveTo(x + 20, 184, x + 40, 192); ctx.quadraticCurveTo(x + 60, 200, x + 80, 192);
+          }
+          ctx.stroke();
+        }
+        THEME_ARTWORK_CACHE[key] = cv.toDataURL('image/png');
+        return THEME_ARTWORK_CACHE[key];
+      } catch (e) {
+        return '';
+      }
+    }
+    window.__getThemeArt = getThemeArtworkPng;
+
     function themeArtworkSvg(card) {
-      const cat = card.category;
-      if (cat === 'dan-cu') {
-        return \`<svg viewBox="0 0 440 210" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="g-dc-\${card.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF7ED"/><stop offset="55%" stop-color="#FED7AA"/><stop offset="100%" stop-color="#EA580C"/></linearGradient></defs>
-          <rect width="440" height="210" fill="url(#g-dc-\${card.id})"/>
-          <circle cx="348" cy="54" r="34" fill="#FFFBEB" fill-opacity="0.72"/>
-          <path d="M0 164 Q120 132 230 156 T440 144 L440 210 L0 210 Z" fill="#C2410C" fill-opacity="0.2"/>
-          <g fill="#7C2D12" fill-opacity="0.72">
-            <rect x="34" y="102" width="28" height="72" rx="2"/><rect x="68" y="82" width="34" height="92" rx="2"/>
-            <rect x="110" y="64" width="26" height="110" rx="2"/><polygon points="123,44 114,64 132,64"/>
-            <rect x="148" y="96" width="42" height="78" rx="2"/><rect x="200" y="72" width="38" height="102" rx="2"/>
-            <rect x="246" y="108" width="30" height="66" rx="2"/><rect x="286" y="88" width="44" height="86" rx="2"/>
-            <rect x="340" y="114" width="36" height="60" rx="2"/>
-          </g>
-          <g fill="#FDE68A" fill-opacity="0.7">
-            <rect x="76" y="94" width="6" height="6"/><rect x="88" y="94" width="6" height="6"/><rect x="76" y="110" width="6" height="6"/><rect x="88" y="110" width="6" height="6"/>
-            <rect x="208" y="84" width="7" height="7"/><rect x="222" y="84" width="7" height="7"/><rect x="208" y="100" width="7" height="7"/><rect x="222" y="100" width="7" height="7"/>
-            <rect x="296" y="100" width="7" height="7"/><rect x="312" y="100" width="7" height="7"/>
-          </g>
-          <path d="M0 174 H440 V210 H0 Z" fill="#431407" fill-opacity="0.65"/>
-        </svg>\`;
+      const src = getThemeArtworkPng(card.category);
+      if (src) {
+        return \`<img src="\${src}" alt="\${esc(card.title)}" crossorigin="anonymous" class="h-full w-full object-cover" style="display:block;width:100%;height:100%;object-fit:cover;" />\`;
       }
-      if (cat === 'nong-lam-thuy') {
-        return \`<svg viewBox="0 0 440 210" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="g-nl-\${card.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEFCE8"/><stop offset="50%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs>
-          <rect width="440" height="210" fill="url(#g-nl-\${card.id})"/>
-          <circle cx="356" cy="48" r="30" fill="#FFFFFF" fill-opacity="0.72"/>
-          <path d="M0 120 Q95 62 195 108 T440 86 L440 210 L0 210 Z" fill="#65A30D" fill-opacity="0.32"/>
-          <path d="M0 138 Q115 92 225 130 T440 112 L440 210 L0 210 Z" fill="#4D7C0F" fill-opacity="0.45"/>
-          <path d="M0 158 Q130 122 250 152 T440 140 L440 210 L0 210 Z" fill="#CA8A04" fill-opacity="0.68"/>
-          <path d="M20 176 Q140 148 265 174 T440 166" fill="none" stroke="#FEF08A" stroke-width="2.5" stroke-opacity="0.8"/>
-          <path d="M0 190 Q150 168 280 190 T440 184" fill="none" stroke="#FEF9C3" stroke-width="2" stroke-opacity="0.75"/>
-          <path d="M180 210 Q235 162 295 148 Q265 176 245 210 Z" fill="#0EA5E9" fill-opacity="0.42"/>
-        </svg>\`;
-      }
-      if (cat === 'cong-nghiep') {
-        return \`<svg viewBox="0 0 440 210" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="g-cn-\${card.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF7ED"/><stop offset="52%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#C2410C"/></linearGradient></defs>
-          <rect width="440" height="210" fill="url(#g-cn-\${card.id})"/>
-          <circle cx="330" cy="54" r="32" fill="#FEF3C7" fill-opacity="0.8"/>
-          <path d="M0 136 L110 82 L210 130 L320 96 L440 132 L440 210 L0 210 Z" fill="#9A3412" fill-opacity="0.28"/>
-          <g stroke="#7C2D12" stroke-width="3" fill="none" stroke-linecap="round">
-            <line x1="295" y1="158" x2="295" y2="76"/>
-            <line x1="295" y1="76" x2="270" y2="56"/><line x1="295" y1="76" x2="324" y2="66"/><line x1="295" y1="76" x2="288" y2="106"/>
-            <line x1="358" y1="158" x2="358" y2="88"/>
-            <line x1="358" y1="88" x2="338" y2="72"/><line x1="358" y1="88" x2="382" y2="82"/><line x1="358" y1="88" x2="352" y2="112"/>
-          </g>
-          <path d="M36 168 V116 L76 134 V116 L116 134 V102 H164 V168 Z" fill="#431407" fill-opacity="0.78"/>
-          <rect x="176" y="136" width="84" height="32" rx="3" fill="#7C2D12" fill-opacity="0.7"/>
-          <path d="M0 168 H440 V210 H0 Z" fill="#431407" fill-opacity="0.62"/>
-        </svg>\`;
-      }
-      if (cat === 'dich-vu') {
-        return \`<svg viewBox="0 0 440 210" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="g-dv-\${card.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="55%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs>
-          <rect width="440" height="210" fill="url(#g-dv-\${card.id})"/>
-          <circle cx="92" cy="52" r="28" fill="#FFFFFF" fill-opacity="0.7"/>
-          <path d="M230 144 Q255 96 286 144 Q314 102 346 144 Q374 108 408 144 Z" fill="#0F766E" fill-opacity="0.52"/>
-          <path d="M0 144 H440 V210 H0 Z" fill="#0369A1" fill-opacity="0.58"/>
-          <g stroke="#7C2D12" stroke-width="3.5" fill="none">
-            <line x1="126" y1="154" x2="126" y2="48"/><line x1="256" y1="154" x2="256" y2="58"/>
-            <line x1="0" y1="138" x2="440" y2="138" stroke-width="5"/>
-          </g>
-          <g stroke="#92400E" stroke-width="1.2" stroke-opacity="0.75">
-            <line x1="126" y1="56" x2="54" y2="136"/><line x1="126" y1="68" x2="80" y2="136"/><line x1="126" y1="56" x2="196" y2="136"/>
-            <line x1="256" y1="64" x2="188" y2="136"/><line x1="256" y1="64" x2="324" y2="136"/>
-          </g>
-          <path d="M24 176 Q74 166 124 176 T224 176 T324 176 T424 176" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-opacity="0.7"/>
-        </svg>\`;
-      }
-      if (cat === 'vung-kinh-te') {
-        return \`<svg viewBox="0 0 440 210" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="g-vk-\${card.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF7ED"/><stop offset="52%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#B45309"/></linearGradient></defs>
-          <rect width="440" height="210" fill="url(#g-vk-\${card.id})"/>
-          <circle cx="344" cy="48" r="30" fill="#FFFBEB" fill-opacity="0.8"/>
-          <path d="M0 132 L82 72 L166 116 L258 64 L352 114 L440 78 L440 210 L0 210 Z" fill="#92400E" fill-opacity="0.28"/>
-          <path d="M0 154 Q110 108 220 144 T440 128 L440 210 L0 210 Z" fill="#15803D" fill-opacity="0.45"/>
-          <path d="M0 176 Q140 142 280 172 T440 162 L440 210 L0 210 Z" fill="#9A3412" fill-opacity="0.62"/>
-          <path d="M40 192 Q150 168 250 190 T420 184" fill="none" stroke="#FEF3C7" stroke-width="2" stroke-opacity="0.65"/>
-        </svg>\`;
-      }
-      return \`<svg viewBox="0 0 440 210" class="h-full w-full" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="g-bd-\${card.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="48%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs>
-        <rect width="440" height="210" fill="url(#g-bd-\${card.id})"/>
-        <circle cx="96" cy="52" r="30" fill="#FFFFFF" fill-opacity="0.8"/>
-        <path d="M0 130 H440 V210 H0 Z" fill="#0284C7" fill-opacity="0.64"/>
-        <path d="M36 130 Q76 82 118 130 Z" fill="#0F766E" fill-opacity="0.68"/>
-        <path d="M284 130 Q332 76 382 130 Z" fill="#0F766E" fill-opacity="0.62"/>
-        <path d="M168 148 L244 148 L234 164 L178 164 Z" fill="#7C2D12"/>
-        <rect x="192" y="132" width="28" height="16" rx="2" fill="#FFFFFF"/>
-        <path d="M0 172 Q40 162 80 172 T160 172 T240 172 T320 172 T400 172 T480 172" fill="none" stroke="#E0F2FE" stroke-width="2.2" stroke-opacity="0.75"/>
-        <path d="M0 190 Q40 180 80 190 T160 190 T240 190 T320 190 T400 190 T480 190" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-opacity="0.65"/>
-      </svg>\`;
+      return \`<div style="width:100%;height:100%;background:linear-gradient(135deg,#FFF7ED,#FDBA74,#EA580C);"></div>\`;
     }
 
     // ==================== HELPERS ====================
@@ -694,7 +788,11 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
 
     function renderMediaHtml(card, cls) {
       if (card.image && isSafeImageUrl(card.image)) {
-        return \`<img src="\${esc(card.image)}" alt="\${esc(card.title)}" referrerpolicy="no-referrer" class="h-full w-full object-cover \${cls || ''}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none" class="h-full w-full">\${themeArtworkSvg(card)}</div>\`;
+        return \`<img src="\${esc(card.image)}" alt="\${esc(card.title)}" crossorigin="anonymous" referrerpolicy="no-referrer" data-fallback-cat="\${esc(card.category)}" data-orig-src="\${esc(card.image)}" class="card-media-img h-full w-full object-cover \${cls || ''}" style="display:block;width:100%;height:100%;object-fit:cover;" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.removeAttribute('crossorigin');this.src=this.dataset.origSrc;}else if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__getThemeArt(this.dataset.fallbackCat);}" />\`;
+      }
+      const artSrc = getThemeArtworkPng(card.category);
+      if (artSrc) {
+        return \`<img src="\${artSrc}" alt="\${esc(card.title)}" crossorigin="anonymous" data-fallback-cat="\${esc(card.category)}" class="card-media-img h-full w-full object-cover \${cls || ''}" style="display:block;width:100%;height:100%;object-fit:cover;" />\`;
       }
       return themeArtworkSvg(card);
     }
@@ -726,38 +824,46 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     // ==================== A4 PRINT & PDF BUILDER ====================
     function buildA4SheetHtml(card, qrDomId, isPreview) {
       const boxCls = isPreview
-        ? 'w-full aspect-[297/210] p-3 sm:p-4 bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden'
+        ? 'w-full aspect-[297/210] p-3 sm:p-4 bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden flex items-center justify-center'
         : 'pdf-page';
+      const pageInline = isPreview
+        ? 'background:#FFFFFF;color:#2B1B0E;box-sizing:border-box;display:flex;justify-content:center;align-items:center;'
+        : 'width:297mm;height:210mm;margin:0 auto;padding:10mm;box-sizing:border-box;display:flex;justify-content:center;align-items:center;overflow:hidden;background:#FFFFFF;color:#2B1B0E;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+      const pairInline = isPreview
+        ? 'width:100%;height:100%;display:flex;flex-direction:row;align-items:stretch;position:relative;'
+        : 'width:277mm;height:190mm;display:flex;flex-direction:row;align-items:stretch;justify-content:center;position:relative;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;';
       const padH = isPreview ? 'px-2.5 py-1.5' : 'px-5 py-3';
       const brandSz = isPreview ? 'text-[7px] sm:text-[8px]' : 'text-[11px]';
       const idSz = isPreview ? 'text-[8px] sm:text-[10px]' : 'text-[14px]';
-      const imgWrap = isPreview ? 'mx-2.5 mt-2 h-[34%]' : 'mx-6 mt-5 h-[220px]';
+      const imgWrapStyle = isPreview
+        ? 'position:relative;z-index:10;overflow:hidden;border-radius:10px;border:1px solid rgba(252,211,77,0.7);margin:8px 10px 0;height:34%;flex-shrink:0;'
+        : 'position:relative;z-index:10;overflow:hidden;border-radius:12px;border:1px solid rgba(252,211,77,0.75);margin:18px 22px 0;height:208px;flex-shrink:0;';
       const bodyPad = isPreview ? 'px-2.5 pb-2 pt-2' : 'px-6 pb-5 pt-4';
-      const titleSz = isPreview ? 'text-[10px] sm:text-[13px]' : 'text-[22px]';
+      const titleSz = isPreview ? 'text-[10px] sm:text-[13px]' : 'text-[21px]';
       const regSz = isPreview ? 'text-[7px] sm:text-[9px] line-clamp-1' : 'text-[13px]';
-      const descSz = isPreview ? 'text-[7px] sm:text-[9px] line-clamp-3' : 'text-[14px]';
-      const keyWrap = isPreview ? 'mt-1.5 px-2 py-1.5' : 'mt-4 px-4 py-3';
+      const descSz = isPreview ? 'text-[7px] sm:text-[9px] line-clamp-3' : 'text-[13.5px]';
+      const keyWrap = isPreview ? 'mt-1.5 px-2 py-1.5' : 'mt-3.5 px-4 py-3';
       const keyLbl = isPreview ? 'text-[7px] sm:text-[8px]' : 'text-[12px]';
-      const keyTxt = isPreview ? 'text-[7px] sm:text-[8.5px] line-clamp-2' : 'text-[13.5px]';
-      const qrBox = isPreview ? 'h-20 w-20 sm:h-28 sm:w-28' : 'h-[216px] w-[216px]';
-      const qrOuterPad = isPreview ? 'padding:11px;margin:8px 0;' : 'padding:17px;margin:20px 0;';
+      const keyTxt = isPreview ? 'text-[7px] sm:text-[8.5px] line-clamp-2' : 'text-[13px]';
+      const qrBox = isPreview ? 'h-20 w-20 sm:h-28 sm:w-28' : 'h-[212px] w-[212px]';
+      const qrOuterPad = isPreview ? 'padding:11px;margin:8px 0;' : 'padding:17px;margin:18px 0;';
 
-      return \`<div class="\${boxCls}" style="background:#FFFFFF;color:#2B1B0E;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
-        <div class="pdf-card-pair" style="break-inside:avoid;page-break-inside:avoid;">
+      return \`<div class="\${boxCls}" style="\${pageInline}">
+        <div class="pdf-card-pair" style="\${pairInline}">
           <!-- LEFT HALF: FRONT -->
-          <div class="card-front-surface relative flex w-1/2 flex-col overflow-hidden rounded-l-2xl border border-amber-400/55" style="break-inside:avoid;page-break-inside:avoid;">
+          <div class="card-front-surface rounded-l-2xl border border-amber-400/55" style="position:relative;width:50%;height:100%;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;">
             \${FRONT_WM}
-            <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-300/75 bg-white/80 \${padH}">
+            <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-300/75 bg-white/80 \${padH}" style="flex-shrink:0;">
               <span class="truncate font-bold tracking-wider text-amber-900 \${brandSz}">\${esc(BRAND_LABEL)}</span>
               <span class="font-mono-num shrink-0 font-bold text-orange-700 \${idSz}">#\${card.id}</span>
             </div>
-            <div class="relative z-10 overflow-hidden rounded-xl border border-amber-300/70 \${imgWrap}">
+            <div style="\${imgWrapStyle}">
               \${renderMediaHtml(card)}
-              <div class="absolute inset-x-0 bottom-0 \${isPreview ? 'px-2 py-1' : 'px-4 py-2'}" style="background:linear-gradient(to top, rgba(28,25,23,0.78), rgba(28,25,23,0))">
+              <div style="position:absolute;left:0;right:0;bottom:0;z-index:5;padding:\${isPreview ? '4px 8px' : '8px 14px'};background:linear-gradient(to top, rgba(28,25,23,0.78), rgba(28,25,23,0));">
                 <span class="font-semibold text-amber-100 \${brandSz}">\${esc(card.topic)}</span>
               </div>
             </div>
-            <div class="relative z-10 flex flex-1 flex-col justify-between \${bodyPad}">
+            <div class="relative z-10 flex flex-1 flex-col justify-between \${bodyPad}" style="min-height:0;">
               <div>
                 <h3 class="font-display font-bold leading-snug text-[#2B1B0E] \${titleSz}">\${esc(card.title)}</h3>
                 <p class="mt-1 font-medium text-orange-900 \${regSz}">Phạm vi: \${esc(card.region)}</p>
@@ -775,17 +881,17 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
           </div>
 
           <!-- CENTER DASHED CUT/FOLD LINE + SCISSORS -->
-          <div class="relative z-20 flex w-0 flex-col items-center justify-center">
-            <div class="h-full border-l-2 border-dashed border-amber-700/55"></div>
+          <div style="position:relative;z-index:20;display:flex;width:0;height:100%;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="height:100%;border-left:2px dashed rgba(180,83,9,0.55);"></div>
             <div style="position:absolute;top:20px;z-index:25;display:flex;align-items:center;justify-content:center;width:\${isPreview ? 22 : 32}px;height:\${isPreview ? 22 : 32}px;border-radius:9999px;border:1.5px solid #F59E0B;background:#FFFFFF;">
               \${cornerIconImg('scissors', 'Đường cắt gập đôi', isPreview ? 12 : 16)}
             </div>
           </div>
 
           <!-- RIGHT HALF: BACK -->
-          <div class="card-back-surface relative flex w-1/2 flex-col overflow-hidden rounded-r-2xl border border-l-0 border-amber-400/60" style="break-inside:avoid;page-break-inside:avoid;">
+          <div class="card-back-surface rounded-r-2xl border border-l-0 border-amber-400/60" style="position:relative;width:50%;height:100%;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;">
             \${BACK_WM}
-            <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-400/50 bg-white/70 \${padH}">
+            <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-400/50 bg-white/70 \${padH}" style="flex-shrink:0;">
               <span class="truncate font-bold tracking-wider text-amber-900 \${brandSz}">\${esc(BRAND_LABEL)}</span>
               <span class="font-mono-num shrink-0 font-bold text-orange-700 \${idSz}">#\${card.id}</span>
             </div>
@@ -800,7 +906,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
               <h4 class="font-display max-w-[85%] font-bold leading-snug text-[#2B1B0E] \${isPreview ? 'text-[9.5px] sm:text-[12px]' : 'text-[20px]'}">\${esc(card.title)}</h4>
               <p class="mt-1.5 max-w-[82%] leading-relaxed text-[#5C3D22] \${isPreview ? 'text-[7px] sm:text-[8.5px]' : 'text-[13px]'}">Quét mã QR bằng điện thoại để xem kiến thức trọng tâm, video minh họa và làm trắc nghiệm tương tác.</p>
             </div>
-            <div class="relative z-10 flex items-center justify-between border-t border-amber-400/40 bg-white/55 text-amber-900/80 \${isPreview ? 'px-2.5 py-1 text-[6.5px] sm:text-[8px]' : 'px-6 py-2.5 text-[11px]'}">
+            <div class="relative z-10 flex items-center justify-between border-t border-amber-400/40 bg-white/55 text-amber-900/80 \${isPreview ? 'px-2.5 py-1 text-[6.5px] sm:text-[8px]' : 'px-6 py-2.5 text-[11px]'}" style="flex-shrink:0;">
               <span class="truncate font-mono-num">flashcard-KTXH-vn-edu.pages.dev/?card=TN\${card.id}</span>
               <span class="font-mono-num font-bold">#\${card.id}</span>
             </div>
@@ -816,8 +922,109 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         return buildA4SheetHtml(c, 'print-qr-' + c.id, false);
       }).join('');
       list.forEach(function (c) {
-        renderQrInto('print-qr-' + c.id, getShareUrl(c, true), 216);
+        renderQrInto('print-qr-' + c.id, getShareUrl(c, true), 212);
       });
+    }
+
+    // Wait for every <img> in the PDF container to load completely and convert external images to CORS-safe Data URLs (with Canvas artwork fallback)
+    function convertUrlToSafeDataUrl(url, fallbackCat) {
+      return new Promise(function (resolve) {
+        let settled = false;
+        const finish = function (res) {
+          if (!settled) { settled = true; resolve(res); }
+        };
+        const timer = setTimeout(function () {
+          finish(getThemeArtworkPng(fallbackCat));
+        }, 6000);
+
+        const drawCropped = function (imageEl) {
+          try {
+            const w = 880, h = 420;
+            const cv = document.createElement('canvas');
+            cv.width = w;
+            cv.height = h;
+            const ctx = cv.getContext('2d');
+            const iw = imageEl.naturalWidth || w;
+            const ih = imageEl.naturalHeight || h;
+            const scale = Math.max(w / iw, h / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            ctx.drawImage(imageEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+            clearTimeout(timer);
+            finish(cv.toDataURL('image/jpeg', 0.92));
+          } catch (e) {
+            clearTimeout(timer);
+            finish(getThemeArtworkPng(fallbackCat));
+          }
+        };
+
+        const probe = new Image();
+        probe.crossOrigin = 'anonymous';
+        probe.onload = function () { drawCropped(probe); };
+        probe.onerror = function () {
+          // Second attempt via fetch CORS -> Blob -> DataURL
+          fetch(url, { mode: 'cors' })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP'); return r.blob(); })
+            .then(function (blob) {
+              const fr = new FileReader();
+              fr.onloadend = function () {
+                if (typeof fr.result === 'string' && fr.result.startsWith('data:image/')) {
+                  clearTimeout(timer);
+                  finish(fr.result);
+                } else {
+                  clearTimeout(timer);
+                  finish(getThemeArtworkPng(fallbackCat));
+                }
+              };
+              fr.onerror = function () { clearTimeout(timer); finish(getThemeArtworkPng(fallbackCat)); };
+              fr.readAsDataURL(blob);
+            })
+            .catch(function () {
+              clearTimeout(timer);
+              finish(getThemeArtworkPng(fallbackCat));
+            });
+        };
+        probe.src = url;
+      });
+    }
+
+    function waitSingleImg(img) {
+      return new Promise(function (resolve) {
+        if (img.complete && img.naturalWidth > 0) {
+          if (typeof img.decode === 'function') {
+            img.decode().then(resolve).catch(resolve);
+          } else {
+            resolve();
+          }
+          return;
+        }
+        let done = false;
+        const fin = function () { if (!done) { done = true; resolve(); } };
+        const t = setTimeout(fin, 5000);
+        img.addEventListener('load', function () { clearTimeout(t); fin(); }, { once: true });
+        img.addEventListener('error', function () { clearTimeout(t); fin(); }, { once: true });
+      });
+    }
+
+    async function preparePdfImages(containerEl) {
+      const imgs = Array.prototype.slice.call(containerEl.querySelectorAll('img'));
+      // 1. Convert any external http(s) card images into untainted Base64 Data URLs (or fallback Canvas artwork if CORS-blocked)
+      await Promise.all(imgs.map(async function (img) {
+        img.setAttribute('crossorigin', 'anonymous');
+        const src = img.getAttribute('src') || '';
+        const cat = img.getAttribute('data-fallback-cat') || 'bien-dao-lien-ket';
+        if (src.startsWith('http://') || src.startsWith('https://')) {
+          const safeDataUrl = await convertUrlToSafeDataUrl(src, cat);
+          if (safeDataUrl) {
+            img.src = safeDataUrl;
+          }
+        }
+        await waitSingleImg(img);
+        if (img.naturalWidth === 0 && img.classList.contains('card-media-img')) {
+          img.src = getThemeArtworkPng(cat);
+          await waitSingleImg(img);
+        }
+      }));
     }
 
     // ==================== GLOBAL HANDLERS ====================
@@ -1005,9 +1212,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
           return;
         }
         state.pdfBusy = true;
-        state.pdfStatus = scope === 'single'
-          ? 'Đang đóng gói PDF thẻ #' + currentId + '...'
-          : 'Đang chuẩn bị xuất 30 trang PDF A4 ngang...';
+        state.pdfStatus = 'Đang tải và chuẩn hóa hình ảnh mặt trước thẻ...';
         render();
 
         preparePrintArea(scope);
@@ -1017,6 +1222,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         area.style.left = '-9999px';
         area.style.top = '0';
         area.style.width = '297mm';
+        area.style.margin = '0 auto';
         area.style.zIndex = '-1';
 
         const pages = Array.prototype.slice.call(area.querySelectorAll('.pdf-page'));
@@ -1027,68 +1233,70 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         const pdfOpt = {
           margin: 0,
           filename: filename,
-          image: { type: 'jpeg', quality: 0.95 },
+          image: { type: 'jpeg', quality: 0.96 },
           html2canvas: {
             scale: 2,
             useCORS: true,
-            logging: false,
-            width: 1122,
-            height: 790,
-            windowWidth: 1122,
+            allowTaint: false,
             scrollX: 0,
             scrollY: 0,
-            backgroundColor: '#FFFFFF'
+            backgroundColor: '#FFFFFF',
+            logging: false
           },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
           pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
         };
 
-        setTimeout(function () {
-          if (!pages.length) {
+        (async function () {
+          try {
+            if (!pages.length) throw new Error('No pages');
+
+            // 1. Wait for ALL <img> elements (complete + CORS-safe Data URL / Canvas fallback) before capturing
+            await preparePdfImages(area);
+            await new Promise(function (r) { setTimeout(r, 150); });
+
+            // 2. Obtain clean A4 landscape jsPDF instance from html2pdf so orientation & dimensions stay 100% synced
+            const seedEl = document.createElement('div');
+            seedEl.style.width = '10px';
+            seedEl.style.height = '10px';
+            const seedPdf = await window.html2pdf().set(pdfOpt).from(seedEl).toPdf().get('pdf');
+            const pdf = new seedPdf.constructor({ unit: 'mm', format: 'a4', orientation: 'landscape' });
+            const pageW = pdf.internal.pageSize.getWidth();  // 297mm
+            const pageH = pdf.internal.pageSize.getHeight(); // 210mm
+
+            // 3. Capture each .pdf-page individually & place dead-center on A4 landscape page
+            for (let i = 0; i < pages.length; i++) {
+              const statusEl = document.getElementById('pdf-status-text');
+              if (statusEl) {
+                statusEl.textContent = pages.length === 1
+                  ? 'Đang đóng gói PDF thẻ #' + currentId + ' (khổ A4 ngang)...'
+                  : 'Đang xuất trang ' + (i + 1) + ' / ' + pages.length + ' (khổ A4 ngang)...';
+              }
+              const canvas = await window.html2pdf().set(pdfOpt).from(pages[i]).toCanvas().get('canvas');
+              const imgData = canvas.toDataURL('image/jpeg', 0.96);
+              if (i > 0) pdf.addPage('a4', 'landscape');
+              const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+              const drawW = canvas.width * ratio;
+              const drawH = canvas.height * ratio;
+              const offsetX = (pageW - drawW) / 2;
+              const offsetY = (pageH - drawH) / 2;
+              pdf.addImage(imgData, 'JPEG', offsetX, offsetY, drawW, drawH);
+            }
+
+            pdf.save(filename);
             area.removeAttribute('style');
             state.pdfBusy = false;
+            state.pdfStatus = '';
             render();
-            return;
+            showToast('Đã xuất tệp PDF khổ A4 ngang thành công!');
+          } catch (err) {
+            area.removeAttribute('style');
+            state.pdfBusy = false;
+            state.pdfStatus = '';
+            render();
+            showToast('Có lỗi khi tạo PDF, vui lòng thử nút In trực tiếp.');
           }
-
-          // Render strictly 1 .pdf-page per PDF page to guarantee zero card slicing and avoid browser max-canvas-height limits
-          (async function () {
-            try {
-              if (pages.length === 1) {
-                await window.html2pdf().set(pdfOpt).from(pages[0]).save();
-              } else {
-                const statusEl0 = document.getElementById('pdf-status-text');
-                if (statusEl0) {
-                  statusEl0.textContent = 'Đang xuất trang 1 / ' + pages.length + ' (khổ A4 ngang)...';
-                }
-                const pdf = await window.html2pdf().set(pdfOpt).from(pages[0]).toPdf().get('pdf');
-                for (let i = 1; i < pages.length; i++) {
-                  const statusEl = document.getElementById('pdf-status-text');
-                  if (statusEl) {
-                    statusEl.textContent = 'Đang xuất trang ' + (i + 1) + ' / ' + pages.length + ' (khổ A4 ngang)...';
-                  }
-                  const canvas = await window.html2pdf().set(pdfOpt).from(pages[i]).toCanvas().get('canvas');
-                  const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                  const imgHeight = Math.min(210, (canvas.height * 297) / canvas.width);
-                  pdf.addPage('a4', 'landscape');
-                  pdf.addImage(imgData, 'JPEG', 0, 0, 297, imgHeight);
-                }
-                pdf.save(filename);
-              }
-              area.removeAttribute('style');
-              state.pdfBusy = false;
-              state.pdfStatus = '';
-              render();
-              showToast('Đã xuất tệp PDF khổ A4 ngang thành công!');
-            } catch (err) {
-              area.removeAttribute('style');
-              state.pdfBusy = false;
-              state.pdfStatus = '';
-              render();
-              showToast('Có lỗi khi tạo PDF, vui lòng thử nút In trực tiếp.');
-            }
-          })();
-        }, 350);
+        })();
       },
       downloadHtmlCopy: function () {
         const clone = document.documentElement.cloneNode(true);
