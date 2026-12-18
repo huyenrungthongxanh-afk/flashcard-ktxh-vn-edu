@@ -1,0 +1,6 @@
+{
+  "name": "Trí Địa — Kinh tế - xã hội Việt Nam",
+  "description": "Bộ 30 thẻ học tập tương tác 3D chủ đề Kinh tế - xã hội Việt Nam tích hợp mã QR, video minh họa, trắc nghiệm và in A4 hai mặt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
