@@ -82,8 +82,8 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
 
           {/* Image Banner */}
           <div
-            className={`relative z-10 overflow-hidden rounded-xl border border-[#FCD34D]/70 ${
-              isPreview ? 'mx-2.5 mt-2 h-[34%]' : 'mx-6 mt-5 h-[225px]'
+            className={`relative z-10 shrink-0 overflow-hidden rounded-xl border border-[#FCD34D]/70 ${
+              isPreview ? 'mx-2.5 mt-1.5 h-[26%]' : 'mx-5 mt-3 h-[152px]'
             }`}
           >
             <CardMediaImage
@@ -95,7 +95,7 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
             />
             <div
               className={`absolute inset-x-0 bottom-0 ${
-                isPreview ? 'px-2 py-1' : 'px-4 py-2.5'
+                isPreview ? 'px-2 py-1' : 'px-4 py-2'
               }`}
               style={{
                 background:
@@ -104,7 +104,7 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
             >
               <span
                 className={`font-semibold text-[#FEF3C7] ${
-                  isPreview ? 'text-[7px] sm:text-[8px]' : 'text-[12px]'
+                  isPreview ? 'text-[7px] sm:text-[8.5px]' : 'text-[11.5px]'
                 }`}
               >
                 {card.topic}
@@ -114,28 +114,28 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
 
           {/* Front Content */}
           <div
-            className={`relative z-10 flex flex-1 flex-col justify-between ${
-              isPreview ? 'px-2.5 pb-2 pt-2' : 'px-6 pb-5 pt-5'
+            className={`relative z-10 flex min-h-0 flex-1 flex-col justify-between ${
+              isPreview ? 'px-2.5 pb-2 pt-1.5' : 'px-5 pb-3.5 pt-3'
             }`}
           >
             <div>
               <h3
-                className={`font-display font-bold leading-snug text-[#2B1B0E] ${
-                  isPreview ? 'text-[10px] sm:text-[13px]' : 'text-[22px]'
+                className={`font-display font-bold leading-tight text-[#2B1B0E] ${
+                  isPreview ? 'text-[10.5px] sm:text-[13px]' : 'text-[22px]'
                 }`}
               >
                 {card.title}
               </h3>
               <p
-                className={`mt-1 font-medium text-[#9A3412] ${
-                  isPreview ? 'text-[7px] sm:text-[9px] line-clamp-1' : 'text-[13px]'
+                className={`mt-1 font-medium leading-snug text-[#9A3412] ${
+                  isPreview ? 'text-[7.5px] sm:text-[9px] line-clamp-1' : 'text-[15px]'
                 }`}
               >
                 Phạm vi: {card.region}
               </p>
               <p
-                className={`mt-2 leading-relaxed text-[#4A321F] ${
-                  isPreview ? 'text-[7px] sm:text-[9px] line-clamp-3' : 'text-[14px]'
+                className={`mt-1.5 text-[#4A321F] ${
+                  isPreview ? 'text-[8.5px] sm:text-[10.5px] leading-snug line-clamp-4' : 'text-[18px] leading-[1.34]'
                 }`}
               >
                 {card.shortDesc}
@@ -145,19 +145,19 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
             {/* Key Takeaway */}
             <div
               className={`rounded-lg border border-[#F59E0B]/70 border-l-4 border-l-[#EA580C] bg-[#FFFBEB] ${
-                isPreview ? 'mt-1.5 px-2 py-1.5' : 'mt-4 px-4 py-3.5'
+                isPreview ? 'mt-1.5 px-2 py-1.5' : 'mt-2.5 px-3.5 py-2.5'
               }`}
             >
               <div
                 className={`font-bold text-[#9A3412] ${
-                  isPreview ? 'text-[7px] sm:text-[8px]' : 'text-[12px]'
+                  isPreview ? 'text-[7.5px] sm:text-[8.5px]' : 'text-[14px]'
                 }`}
               >
                 Ghi nhớ trọng tâm
               </div>
               <p
-                className={`mt-0.5 font-medium leading-snug text-[#3B2412] ${
-                  isPreview ? 'text-[7px] sm:text-[8.5px] line-clamp-2' : 'text-[13.5px]'
+                className={`mt-0.5 font-medium text-[#3B2412] ${
+                  isPreview ? 'text-[8.5px] sm:text-[10px] leading-snug line-clamp-3' : 'text-[18px] leading-[1.3]'
                 }`}
               >
                 {card.keyTakeaway}
@@ -166,7 +166,7 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
 
             <div
               className={`flex items-center justify-between text-[#78350F]/80 ${
-                isPreview ? 'mt-1 text-[6.5px] sm:text-[8px]' : 'mt-3 text-[11px]'
+                isPreview ? 'mt-1 text-[6.5px] sm:text-[8px]' : 'mt-1.5 text-[12px]'
               }`}
             >
               <span>Mặt trước · Thẻ #{card.id}/30</span>
@@ -241,21 +241,21 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
           {/* Center QR with 4 Corner Vector Icons */}
           <div
             className={`relative z-10 flex flex-1 flex-col items-center justify-center text-center ${
-              isPreview ? 'px-3 py-2' : 'px-8 py-6'
+              isPreview ? 'px-3 py-2' : 'px-6 py-4'
             }`}
           >
             <div
               className={`font-semibold text-[#92400E] ${
-                isPreview ? 'text-[7px] sm:text-[9px]' : 'text-[13px]'
+                isPreview ? 'text-[8px] sm:text-[10px]' : 'text-[15px]'
               }`}
             >
               {card.topic}
             </div>
 
-            <div className={`relative ${isPreview ? 'my-3' : 'my-8'}`}>
+            <div className={`relative ${isPreview ? 'my-2.5' : 'my-5'}`}>
               <div
                 className={`rounded-2xl border-2 border-[#F59E0B] bg-[#FFFFFF] ${
-                  isPreview ? 'p-2' : 'p-5'
+                  isPreview ? 'p-2' : 'p-4'
                 }`}
               >
                 {qrDataUrl ? (
@@ -265,13 +265,13 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
                     className={
                       isPreview
                         ? 'h-20 w-20 sm:h-28 sm:w-28 object-contain'
-                        : 'h-[235px] w-[235px] object-contain'
+                        : 'h-[196px] w-[196px] object-contain'
                     }
                   />
                 ) : (
                   <div
                     className={`flex items-center justify-center bg-[#FFFBEB] text-[#92400E] ${
-                      isPreview ? 'h-20 w-20 text-[8px]' : 'h-[235px] w-[235px] text-xs'
+                      isPreview ? 'h-20 w-20 text-[8px]' : 'h-[196px] w-[196px] text-xs'
                     }`}
                   >
                     QR #{card.id}
@@ -345,16 +345,16 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
             </div>
 
             <h4
-              className={`font-display max-w-[85%] font-bold leading-snug text-[#2B1B0E] ${
-                isPreview ? 'text-[9.5px] sm:text-[12px]' : 'text-[21px]'
+              className={`font-display max-w-[90%] font-bold leading-snug text-[#2B1B0E] ${
+                isPreview ? 'text-[10.5px] sm:text-[13px]' : 'text-[22px]'
               }`}
             >
               {card.title}
             </h4>
 
             <p
-              className={`mt-1.5 max-w-[82%] leading-relaxed text-[#5C3D22] ${
-                isPreview ? 'text-[7px] sm:text-[8.5px]' : 'text-[13px]'
+              className={`mt-2 max-w-[88%] text-[#5C3D22] ${
+                isPreview ? 'text-[8.5px] sm:text-[10.5px] leading-snug' : 'text-[18px] leading-[1.38]'
               }`}
             >
               Quét mã QR bằng điện thoại để xem kiến thức trọng tâm, video minh họa và làm trắc nghiệm tương tác.
