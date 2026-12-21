@@ -113,16 +113,22 @@ export default function App() {
     });
   }, [effectiveCards, activeCategory, searchQuery]);
 
-  // Keep browser URL cleanly synced when switching cards or editing (without reloading)
+  // Keep root URL clean in teacher mode so refresh stays in full 30-card view,
+  // while QR single-card mode preserves ?card=XX.
   useEffect(() => {
-    if (isQrMode) return;
-    const shareWithoutQr = buildCardShareUrl(activeBaseCard, activeCard, false);
     try {
-      window.history.replaceState(null, '', shareWithoutQr);
+      if (isQrMode) {
+        const desired = `?card=${activeCard.id}`;
+        if (window.location.search !== desired) {
+          window.history.replaceState(null, '', desired);
+        }
+      } else if (window.location.search) {
+        window.history.replaceState(null, '', window.location.pathname || '/');
+      }
     } catch {
       // Ignore history restrictions in sandboxed iframes
     }
-  }, [activeBaseCard, activeCard, isQrMode]);
+  }, [activeCard.id, isQrMode]);
 
   // Keyboard shortcuts (Left/Right arrows to change card)
   useEffect(() => {
@@ -545,9 +551,9 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setIsQrMode(false)}
-                        className="font-semibold text-orange-700 hover:underline whitespace-nowrap"
+                        className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 font-semibold text-orange-700 transition-colors hover:bg-amber-50 whitespace-nowrap"
                       >
-                        Mở đầy đủ 30 thẻ
+                        Xem tất cả 30 thẻ
                       </button>
                     </div>
                   )}

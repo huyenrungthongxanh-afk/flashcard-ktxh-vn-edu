@@ -209,7 +209,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     // CẤU HÌNH TÊN MIỀN CÔNG KHAI CHO MÃ QR (Dán tên miền Cloudflare của bạn vào đây trước khi đẩy lên GitHub)
     // =========================================================================
     const BASE_URL = 'https://flashcard-ktxh-vn-edu.tai-lieu-dia-li-edu.workers.dev';
-    const CLEAN_BASE_URL = String(BASE_URL || 'https://flashcard-ktxh-vn-edu.pages.dev').trim().replace(/\\/+$/, '');
+    const CLEAN_BASE_URL = String(BASE_URL || 'https://flashcard-ktxh-vn-edu.tai-lieu-dia-li-edu.workers.dev').trim().replace(/\\/+$/, '');
     const DISPLAY_HOST = CLEAN_BASE_URL.replace(/^https?:\\/\\//i, '');
 
     const BRAND_LABEL = ${JSON.stringify(CARD_BRAND_LABEL)};
@@ -592,10 +592,11 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     } catch (e) {}
 
     const urlParams = new URLSearchParams(window.location.search);
-    let isQrMode = urlParams.get('view') === 'qr';
-    const rawCardParam = (urlParams.get('card') || '').trim().replace(/^tn/i, '');
-    let currentId = /^\\d+$/.test(rawCardParam) ? rawCardParam.padStart(2, '0') : '01';
-    if (!BASE_CARDS.some(function (c) { return c.id === currentId; })) currentId = '01';
+    const rawCardParam = (urlParams.get('card') || urlParams.get('id') || '').trim().replace(/^tn/i, '');
+    const parsedCardId = /^\\d+$/.test(rawCardParam) ? String(parseInt(rawCardParam, 10)).padStart(2, '0') : '';
+    const hasValidCardParam = Boolean(parsedCardId && BASE_CARDS.some(function (c) { return c.id === parsedCardId; }));
+    let isQrMode = hasValidCardParam || urlParams.get('view') === 'qr';
+    let currentId = hasValidCardParam ? parsedCardId : '01';
 
     // Apply URL-encoded edits (?v=... & ?p=...) so QR scans always restore teacher edits without a server
     (function hydrateFromUrl() {
@@ -698,7 +699,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       const safeId = BASE_CARDS.some(function (c) { return c.id === cleanId; }) ? cleanId : '01';
       let base = CLEAN_BASE_URL;
       if (!/^https:\\/\\/[a-zA-Z0-9.-]+(?::\\d+)?(\\/[a-zA-Z0-9._~/-]*)?$/.test(base)) {
-        base = 'https://flashcard-ktxh-vn-edu.pages.dev';
+        base = 'https://flashcard-ktxh-vn-edu.tai-lieu-dia-li-edu.workers.dev';
       }
       base = base.replace(/\\/+$/, '');
       const candidate = base + '/?card=' + safeId;
@@ -708,7 +709,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         if (/[\\s#]/.test(parsed.href) || /[^\\x21-\\x7E]/.test(parsed.href)) throw new Error('Invalid chars');
         return parsed.href;
       } catch (e) {
-        return 'https://flashcard-ktxh-vn-edu.pages.dev/?card=' + safeId;
+        return 'https://flashcard-ktxh-vn-edu.tai-lieu-dia-li-edu.workers.dev/?card=' + safeId;
       }
     }
 
@@ -722,10 +723,18 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     }
 
     function syncBrowserAddressBar() {
-      if (isQrMode) return;
+      // Keep clean root URL in teacher mode so reloading stays in full 30-card view,
+      // while Single-Card QR view preserves ?card=XX for direct sharing/reloading.
       try {
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          window.history.replaceState(null, '', '?card=' + currentId);
+          if (isQrMode) {
+            const desired = '?card=' + currentId;
+            if (window.location.search !== desired) {
+              window.history.replaceState(null, '', desired);
+            }
+          } else if (window.location.search) {
+            window.history.replaceState(null, '', window.location.pathname || '/');
+          }
         }
       } catch (e) {}
     }
@@ -1030,7 +1039,8 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         render();
       },
       setQrMode: function (val) {
-        isQrMode = val;
+        isQrMode = Boolean(val);
+        syncBrowserAddressBar();
         render();
       },
       selectCard: function (id) {
@@ -1884,9 +1894,9 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                   </section>
 
                   \${isQrMode ? \`
-                  <div class="mt-5 flex items-center justify-between rounded-xl border border-amber-200/75 bg-amber-50/50 px-4 py-3 text-xs text-[#5C3D22]">
+                  <div class="mt-5 flex items-center justify-between gap-3 rounded-xl border border-amber-200/75 bg-amber-50/50 px-4 py-3 text-xs text-[#5C3D22]">
                     <span>Đang xem trực tiếp thẻ #\${card.id} qua mã QR.</span>
-                    <button type="button" onclick="appActions.setQrMode(false)" class="font-semibold text-orange-700 hover:underline whitespace-nowrap">Mở đầy đủ 30 thẻ</button>
+                    <button type="button" onclick="appActions.setQrMode(false)" class="rounded-lg border border-amber-300 bg-white px-3 py-1.5 font-semibold text-orange-700 transition-colors hover:bg-amber-50 whitespace-nowrap">Xem tất cả 30 thẻ</button>
                   </div>\` : ''}
                 </div>
               </div>
@@ -2163,8 +2173,16 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       renderToast();
     }
 
-    syncBrowserAddressBar();
-    render();
+    function bootApp() {
+      syncBrowserAddressBar();
+      render();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
   })();
   </script>
 </body>

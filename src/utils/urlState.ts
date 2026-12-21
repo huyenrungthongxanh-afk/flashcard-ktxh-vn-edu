@@ -189,9 +189,9 @@ export interface InitialUrlState {
 
 export function readInitialUrlState(): InitialUrlState {
   const params = new URLSearchParams(window.location.search);
-  const rawCard = params.get('card');
-  const cardId = rawCard ? rawCard.trim().replace(/^tn/i, '').padStart(2, '0') : null;
-  const isQrMode = params.get('view') === 'qr';
+  const rawCard = (params.get('card') || params.get('id') || '').trim().replace(/^tn/i, '');
+  const cardId = /^\d+$/.test(rawCard) ? String(parseInt(rawCard, 10)).padStart(2, '0') : null;
+  const isQrMode = Boolean(cardId) || params.get('view') === 'qr';
 
   const override: CardOverride = {};
   const vParam = params.get('v');
