@@ -29,7 +29,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Việt Nam là quốc gia đa dân tộc gồm 54 dân tộc anh em cùng chung sống đoàn kết, tạo nên bản sắc văn hóa phong phú và thống nhất.',
     keyTakeaway: '54 dân tộc bình đẳng, đoàn kết; dân tộc Kinh chiếm khoảng 85,3% dân số, các dân tộc thiểu số giàu truyền thống sản xuất và văn hóa.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/fafXjsIaN-o',
     knowledge: [
       {
         label: 'Cơ cấu thành phần dân tộc',
@@ -83,7 +83,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Quy mô dân số đông (trên 100 triệu người), đang trong thời kì cơ cấu dân số vàng nhưng bước vào xu hướng già hóa, phân bố không đều giữa các vùng.',
     keyTakeaway: 'Dân số đông mang lại thị trường lớn và nguồn lao động dồi dào; mật độ dân số cao nhất ở Đồng bằng sông Hồng, thấp nhất ở Tây Nguyên và miền núi.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/yLvaWkVC34g',
     knowledge: [
       {
         label: 'Quy mô và gia tăng dân số',
@@ -142,7 +142,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Nguồn lao động dồi dào, cần cù và tiếp thu nhanh công nghệ mới; cơ cấu lao động đang chuyển dịch mạnh theo hướng hiện đại.',
     keyTakeaway: 'Tỉ lệ lao động đã qua đào tạo tăng dần; giải pháp trọng tâm là phát triển đa dạng ngành nghề, đào tạo nghề gắn với nhu cầu thị trường.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Xkwi1dR4uiQ',
     knowledge: [
       {
         label: 'Quy mô và chất lượng nguồn lao động',
@@ -206,7 +206,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Quá trình đô thị hóa diễn ra ngày càng nhanh với số lượng đô thị tăng, quy mô mở rộng và vai trò dẫn dắt tăng trưởng kinh tế ngày càng lớn.',
     keyTakeaway: 'Tỉ lệ dân thành thị gần 40%; Hà Nội và TP. Hồ Chí Minh là hai đô thị đặc biệt đóng vai trò trung tâm kinh tế, văn hóa, khoa học lớn nhất.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/0WFSQaINp6I',
     knowledge: [
       {
         label: 'Tốc độ và tỉ lệ dân thành thị',
@@ -228,7 +228,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     quiz: [
       {
         question: 'Hai đô thị loại đặc biệt của Việt Nam là những thành phố nào?',
-        options: ['Đà Nẵng và Hải Phòng', 'Hà Nội và Thành phố Hồ Chí Minh', 'Cần Thơ và Huế', 'Biên Hòa và Nha Trang'],
+        options: ['Đà Nẵng và Hải Phòng', 'Hà Nội và Thành phố Hồ Chí Minh', 'Cần Thơ và Huế', 'Quảng Ninh và Khánh Hòa'],
         correctIndex: 1,
         explanation: 'Hà Nội và Thành phố Hồ Chí Minh là hai đô thị loại đặc biệt giữ vai trò đầu tàu về chính trị, kinh tế, tài chính và khoa học công nghệ.',
       },
@@ -265,7 +265,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Nông nghiệp Việt Nam phát triển đa dạng nhờ nền tảng đất phù sa, đất đỏ ba-dan, khí hậu nhiệt đới ẩm gió mùa cùng tiến bộ khoa học công nghệ.',
     keyTakeaway: 'Tự nhiên quy định cơ cấu cây trồng nhiệt đới đa dạng; kinh tế - xã hội (chính sách, thị trường, công nghệ) quyết định hướng sản xuất hàng hóa.',
     image: IMG_AGRI,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/rGiE0EpFVj0',
     knowledge: [
       {
         label: 'Đất đai và địa hình',
@@ -319,7 +319,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Trồng trọt giữ tỉ trọng cao với lúa gạo, cây công nghiệp và cây ăn quả xuất khẩu chủ lực; chăn nuôi chuyển mạnh sang quy mô trang trại công nghiệp.',
     keyTakeaway: 'ĐBSCL và ĐBSH là hai vùng trọng điểm lúa; Tây Nguyên và Đông Nam Bộ dẫn đầu cây công nghiệp lâu năm; chăn nuôi phát triển mạnh lợn, gia cầm, bò sữa.',
     image: IMG_AGRI,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/uwLwArQFuXg',
     knowledge: [
       {
         label: 'Sản xuất cây lương thực (lúa gạo)',
@@ -378,7 +378,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Lâm nghiệp vừa khai thác bền vững gỗ và lâm sản phục vụ công nghiệp chế biến, vừa đóng vai trò lá phổi xanh bảo vệ đất, nước và đa dạng sinh học.',
     keyTakeaway: 'Rừng được chia làm 3 loại: rừng đặc dụng, rừng phòng hộ và rừng sản xuất; trồng rừng và cấp chứng chỉ rừng bền vững là hướng đi trọng tâm.',
     image: IMG_HIGHLANDS,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Ix0JBGtIA2g',
     knowledge: [
       {
         label: 'Ba loại rừng và chức năng sinh thái',
@@ -432,11 +432,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Ngành kinh tế mũi nhọn với sản lượng khai thác và nuôi trồng tăng trưởng vượt bậc, đưa Việt Nam vào nhóm quốc gia xuất khẩu thủy sản hàng đầu thế giới.',
     keyTakeaway: 'Nuôi trồng thủy sản (tôm, cá tra) chiếm tỉ trọng ngày càng lớn; khai thác hướng mạnh ra xa bờ gắn với chống đánh bắt bất hợp pháp (IUU).',
     image: IMG_MARITIME,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/A41uoWGbpLE',
     knowledge: [
       {
         label: 'Tiềm năng tự nhiên phong phú',
-        detail: 'Đường bờ biển dài 3.260 km, vùng biển rộng lớn có 4 ngư trường trọng điểm (Hải Phòng – Quảng Ninh, Hoàng Sa – Trường Sa, Ninh Thuận – Bình Thuận – Bà Rịa – Vũng Tàu, Cà Mau – Kiên Giang) cùng nhiều đầm phá, sông ngòi.',
+        detail: 'Đường bờ biển dài 3.260 km, vùng biển rộng lớn có 4 ngư trường trọng điểm (Hải Phòng – Quảng Ninh, Hoàng Sa – Trường Sa, Khánh Hòa – Lâm Đồng – TP. Hồ Chí Minh, Cà Mau – An Giang) cùng nhiều đầm phá, sông ngòi.',
       },
       {
         label: 'Khai thác thủy sản xa bờ',
@@ -471,9 +471,9 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         question: 'Ngư trường nào sau đây là một trong 4 ngư trường trọng điểm của Việt Nam?',
-        options: ['Ngư trường Cà Mau – Kiên Giang', 'Hồ Hòa Bình', 'Sông Hồng thượng lưu', 'Cao nguyên Đắk Lắk'],
+        options: ['Ngư trường Cà Mau – An Giang', 'Hồ thủy điện Sơn La', 'Sông Hồng thượng lưu', 'Cao nguyên Đắk Lắk'],
         correctIndex: 0,
-        explanation: 'Cà Mau – Kiên Giang là một trong 4 ngư trường trọng điểm giàu nguồn lợi hải sản nhất của nước ta.',
+        explanation: 'Cà Mau – An Giang là một trong 4 ngư trường trọng điểm giàu nguồn lợi hải sản nhất của nước ta.',
       },
     ],
   },
@@ -486,7 +486,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Công nghiệp là động lực thúc đẩy hiện đại hóa đất nước, chuyển dịch mạnh từ khai khoáng sang công nghiệp chế biến, chế tạo có giá trị gia tăng cao.',
     keyTakeaway: 'Cơ cấu công nghiệp ngày càng hiện đại: công nghiệp chế biến, chế tạo chiếm tỉ trọng lớn nhất nhờ nguồn lao động trẻ, vốn FDI và khoa học công nghệ.',
     image: IMG_INDUSTRY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/w0VWagvrqgM',
     knowledge: [
       {
         label: 'Nhân tố tự nhiên tạo nền tảng',
@@ -550,7 +550,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Ngành năng lượng bảo đảm an ninh năng lượng quốc gia, đang chuyển dịch mạnh mẽ từ nhiệt điện hóa thạch sang thủy điện, điện gió và điện mặt trời.',
     keyTakeaway: 'Than tập trung ở Quảng Ninh, dầu khí ở thềm lục địa phía Nam; thủy điện lớn ở sông Đà; điện gió và điện mặt trời bứt phá tại Nam Trung Bộ và Tây Nguyên.',
     image: IMG_INDUSTRY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/ndnaFD0NuAQ',
     knowledge: [
       {
         label: 'Khai thác than và khoáng sản kim loại',
@@ -566,7 +566,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Bứt phá năng lượng tái tạo',
-        detail: 'Điện mặt trời và điện gió phát triển rất nhanh tại Duyên hải Nam Trung Bộ (Ninh Thuận, Bình Thuận), Tây Nguyên và ven biển ĐBSCL nhằm giảm phát thải khí nhà kính.',
+        detail: 'Điện mặt trời và điện gió phát triển rất nhanh tại Duyên hải Nam Trung Bộ và Tây Nguyên (đặc biệt Khánh Hòa, Lâm Đồng, Gia Lai, Đắk Lắk) và ven biển ĐBSCL nhằm giảm phát thải khí nhà kính.',
       },
     ],
     quiz: [
@@ -591,7 +591,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
           'Các thung lũng khuất gió Tây Bắc',
         ],
         correctIndex: 0,
-        explanation: 'Duyên hải Nam Trung Bộ (đặc biệt Ninh Thuận, Bình Thuận) và Tây Nguyên có số giờ nắng cao và tốc độ gió ổn định quanh năm.',
+        explanation: 'Duyên hải Nam Trung Bộ và Tây Nguyên (đặc biệt Khánh Hòa, Lâm Đồng) có số giờ nắng cao và tốc độ gió ổn định quanh năm.',
       },
     ],
   },
@@ -600,11 +600,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'cong-nghiep',
     topic: TOPIC_NAME,
     title: 'Công nghiệp chế biến, chế tạo',
-    region: 'Bắc Ninh, Thái Nguyên, Hải Phòng, TP.HCM, Bình Dương, Đồng Nai',
+    region: 'Bắc Ninh, Thái Nguyên, Hải Phòng, Hà Nội, TP.HCM, Đồng Nai',
     shortDesc: 'Ngành trụ cột tạo ra nguồn hàng xuất khẩu chủ lực gồm điện tử – máy vi tính, dệt may – giày dép và chế biến thực phẩm, đồ uống.',
     keyTakeaway: 'Sản xuất sản phẩm điện tử dẫn đầu kim ngạch xuất khẩu; công nghiệp chế biến thực phẩm tận dụng nguồn nông thủy sản phong phú tại chỗ.',
     image: IMG_INDUSTRY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Jvn0k4kFdf0',
     knowledge: [
       {
         label: 'Sản xuất sản phẩm điện tử, máy vi tính',
@@ -620,7 +620,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Cơ khí, ô tô và công nghiệp hỗ trợ',
-        detail: 'Từng bước nâng cao tỉ lệ nội địa hóa trong sản xuất lắp ráp ô tô (Quảng Nam, Hải Phòng, Ninh Bình), thiết bị điện và linh kiện chính xác.',
+        detail: 'Từng bước nâng cao tỉ lệ nội địa hóa trong sản xuất lắp ráp ô tô (Đà Nẵng, Hải Phòng, Ninh Bình), thiết bị điện và linh kiện chính xác.',
       },
     ],
     quiz: [
@@ -664,11 +664,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'cong-nghiep',
     topic: TOPIC_NAME,
     title: 'Các trung tâm công nghiệp lớn',
-    region: 'TP.HCM, Hà Nội, Hải Phòng, Bình Dương, Đồng Nai, Đà Nẵng, Cần Thơ',
+    region: 'TP.HCM, Hà Nội, Hải Phòng, Đồng Nai, Bắc Ninh, Đà Nẵng, Cần Thơ',
     shortDesc: 'Hệ thống trung tâm công nghiệp và khu công nghiệp phân bố gắn với các đầu mối giao thông, cảng biển và đô thị lớn, hướng tới mô hình khu công nghiệp sinh thái.',
     keyTakeaway: 'TP. Hồ Chí Minh và Hà Nội là hai trung tâm công nghiệp quy mô lớn nhất; xu hướng mới là phát triển khu công nghiệp xanh, công nghệ cao.',
     image: IMG_INDUSTRY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/szni50ymo8w',
     knowledge: [
       {
         label: 'Hai trung tâm công nghiệp lớn nhất cả nước',
@@ -676,7 +676,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Các trung tâm công nghiệp năng động ở phía Bắc và phía Nam',
-        detail: 'Phía Bắc nổi bật với Hải Phòng, Bắc Ninh, Thái Nguyên, Quảng Ninh; phía Nam phát triển mạnh chuỗi công nghiệp Bình Dương, Đồng Nai (Biên Hòa), Bà Rịa – Vũng Tàu.',
+        detail: 'Phía Bắc nổi bật với Hải Phòng, Bắc Ninh, Thái Nguyên, Phú Thọ, Quảng Ninh; phía Nam phát triển mạnh chuỗi công nghiệp TP. Hồ Chí Minh, Đồng Nai và Tây Ninh.',
       },
       {
         label: 'Các trung tâm công nghiệp miền Trung và ĐBSCL',
@@ -690,7 +690,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     quiz: [
       {
         question: 'Hai trung tâm công nghiệp có quy mô lớn nhất và cơ cấu ngành đa dạng nhất nước ta là đâu?',
-        options: ['Đà Nẵng và Cần Thơ', 'Hà Nội và TP. Hồ Chí Minh', 'Vinh và Quy Nhơn', 'Việt Trì và Hạ Long'],
+        options: ['Đà Nẵng và Cần Thơ', 'Hà Nội và TP. Hồ Chí Minh', 'Nghệ An và Gia Lai', 'Phú Thọ và Quảng Ninh'],
         correctIndex: 1,
         explanation: 'Hà Nội và TP. Hồ Chí Minh là hai cực tăng trưởng công nghiệp hàng đầu nhờ thị trường lớn, nhân lực trình độ cao và hạ tầng đồng bộ.',
       },
@@ -727,7 +727,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Mạng lưới giao thông đủ các loại hình đang được đầu tư hiện đại hóa mạnh mẽ với cao tốc Bắc – Nam, cảng biển nước sâu và các cảng hàng không quốc tế.',
     keyTakeaway: 'Đường bộ vận chuyển khối lượng lớn nhất; đường biển giữ vai trò chủ lực trong xuất nhập khẩu; trục xương sống là Quốc lộ 1 và cao tốc Bắc – Nam.',
     image: IMG_SERVICE,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/NL3CR0cyjTk',
     knowledge: [
       {
         label: 'Đường bộ — mạng lưới phủ khắp toàn quốc',
@@ -739,7 +739,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Đường biển — cửa ngõ giao thương quốc tế',
-        detail: 'Đảm nhận phần lớn khối lượng hàng hóa xuất nhập khẩu; các cụm cảng cửa ngõ lớn gồm Hải Phòng (Lạch Huyện), Đà Nẵng, Quy Nhơn và TP.HCM – Cái Mép – Thị Vải.',
+        detail: 'Đảm nhận phần lớn khối lượng hàng hóa xuất nhập khẩu; các cụm cảng cửa ngõ lớn gồm Hải Phòng (Lạch Huyện), Đà Nẵng, cảng Quy Nhơn (Gia Lai) và TP.HCM (Cái Mép – Thị Vải).',
       },
       {
         label: 'Đường hàng không hiện đại hóa nhanh',
@@ -761,7 +761,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         question: 'Hai đầu mối giao thông vận tải lớn nhất cả nước là những thành phố nào?',
-        options: ['Huế và Nha Trang', 'Hà Nội và Thành phố Hồ Chí Minh', 'Cần Thơ và Buôn Ma Thuột', 'Vinh và Lào Cai'],
+        options: ['Huế và Khánh Hòa', 'Hà Nội và Thành phố Hồ Chí Minh', 'Cần Thơ và Đắk Lắk', 'Nghệ An và Lào Cai'],
         correctIndex: 1,
         explanation: 'Hà Nội và TP. Hồ Chí Minh là hai đầu mối hội tụ đầy đủ đường bộ, đường sắt, đường hàng không và kết nối trực tiếp các cụm cảng biển lớn.',
       },
@@ -776,7 +776,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Ngành phát triển với tốc độ rất nhanh, chuyển từ dịch vụ truyền thống sang hạ tầng viễn thông băng rộng, điện toán đám mây và dịch vụ số toàn diện.',
     keyTakeaway: 'Mạng di động 4G/5G, cáp quang và vệ tinh VINASAT tạo nền tảng cho kinh tế số, thương mại điện tử và dịch vụ công trực tuyến.',
     image: IMG_SERVICE,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/6ZqFKa2Nzwc',
     knowledge: [
       {
         label: 'Dịch vụ bưu chính hiện đại gắn với thương mại điện tử',
@@ -840,7 +840,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Nội thương sôi động với hệ thống siêu thị, chợ và thương mại điện tử; ngoại thương bứt phá với quy mô xuất nhập khẩu thuộc nhóm lớn trên thế giới.',
     keyTakeaway: 'Việt Nam duy trì xuất siêu nhiều năm liên tiếp; mặt hàng xuất khẩu chủ lực là công nghiệp chế biến, nông – thủy sản; đối tác lớn là Hoa Kỳ, Trung Quốc, EU, ASEAN.',
     image: IMG_SERVICE,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Y4asXerwt0M',
     knowledge: [
       {
         label: 'Nội thương phát triển đa dạng, hiện đại',
@@ -887,7 +887,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
         options: [
           'Đông Nam Bộ và Đồng bằng sông Hồng',
           'Vùng núi cao Tây Bắc',
-          'Các huyện đảo xa bờ',
+          'Các đặc khu biển đảo xa bờ',
           'Vùng sâu phía Tây Bắc Trung Bộ',
         ],
         correctIndex: 0,
@@ -904,11 +904,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Du lịch là ngành kinh tế mũi nhọn dựa trên tài nguyên thiên nhiên kì thú và kho tàng di sản văn hóa – lịch sử giàu bản sắc.',
     keyTakeaway: 'Tài nguyên đa dạng gồm di sản thiên nhiên (Vịnh Hạ Long, Phong Nha – Kẻ Bàng) và văn hóa (Huế, Hội An, Mỹ Sơn, Tràng An); hướng tới du lịch xanh, bền vững.',
     image: IMG_SERVICE,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/nae-7rrvK_8',
     knowledge: [
       {
         label: 'Tài nguyên du lịch tự nhiên đặc sắc',
-        detail: 'Hơn 3.260 km bờ biển với nhiều bãi tắm đẹp (Phú Quốc, Nha Trang, Đà Nẵng, Quy Nhơn), hệ thống hang động kì vĩ (Sơn Đoòng, Phong Nha), Vịnh Hạ Long và các vườn quốc gia.',
+        detail: 'Hơn 3.260 km bờ biển với nhiều bãi tắm đẹp (đảo Phú Quốc – An Giang, vịnh Nha Trang – Khánh Hòa, Đà Nẵng, vịnh Quy Nhơn – Gia Lai), hệ thống hang động kì vĩ (Sơn Đoòng, Phong Nha – Quảng Trị), Vịnh Hạ Long (Quảng Ninh) và các vườn quốc gia.',
       },
       {
         label: 'Tài nguyên du lịch văn hóa giàu bản sắc',
@@ -916,7 +916,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Các trung tâm và loại hình du lịch chính',
-        detail: 'Các trung tâm lớn: Hà Nội, TP.HCM, Hạ Long, Đà Nẵng, Nha Trang, Huế, Cần Thơ, Phú Quốc; phát triển đa dạng du lịch biển đảo, văn hóa, sinh thái, cộng đồng và MICE.',
+        detail: 'Các trung tâm lớn: Hà Nội, TP.HCM, Quảng Ninh, Đà Nẵng, Khánh Hòa, Huế, Cần Thơ, An Giang; phát triển đa dạng du lịch biển đảo, văn hóa, sinh thái, cộng đồng và MICE.',
       },
       {
         label: 'Hướng phát triển du lịch xanh và thông minh',
@@ -953,16 +953,16 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     id: '17',
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
-    title: 'Trung du và miền núi Bắc Bộ: Tự nhiên & Dân cư',
-    region: '14 tỉnh phía Bắc — diện tích lớn nhất cả nước',
-    shortDesc: 'Vùng có diện tích lớn nhất Việt Nam, địa hình núi cao hùng vĩ, giàu khoáng sản và thủy năng nhất cả nước, nơi hội tụ nhiều dân tộc anh em.',
-    keyTakeaway: 'Gồm Đông Bắc và Tây Bắc; giàu khoáng sản, trữ năng thủy điện lớn nhất nước, có mùa đông lạnh; dân cư đa dạng văn hóa các dân tộc thiểu số.',
+    title: 'Trung du và miền núi phía Bắc: Tự nhiên & Dân cư',
+    region: '9 tỉnh phía Bắc — địa hình núi cao, giàu khoáng sản & thủy năng',
+    shortDesc: 'Vùng Trung du và miền núi phía Bắc có diện tích rộng lớn, địa hình núi cao hùng vĩ, giàu khoáng sản và thủy năng hàng đầu cả nước, nơi hội tụ nhiều dân tộc anh em.',
+    keyTakeaway: 'Trung du và miền núi phía Bắc gồm Đông Bắc và Tây Bắc; giàu khoáng sản, trữ năng thủy điện lớn nhất nước, có mùa đông lạnh; dân cư đa dạng văn hóa các dân tộc thiểu số.',
     image: IMG_HIGHLANDS,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/_CObNccwA5o',
     knowledge: [
       {
         label: 'Vị trí chiến lược và phạm vi rộng lớn',
-        detail: 'Chiếm gần 29% diện tích cả nước, giáp Trung Quốc và Lào, có nhiều cửa khẩu quốc tế quan trọng (Lạng Sơn, Lào Cai, Cao Bằng) và liền kề Đồng bằng sông Hồng.',
+        detail: 'Chiếm khoảng 28% diện tích cả nước (gồm 9 tỉnh: Cao Bằng, Lạng Sơn, Tuyên Quang, Lào Cai, Điện Biên, Lai Châu, Sơn La, Thái Nguyên, Phú Thọ), giáp Trung Quốc và Lào, có nhiều cửa khẩu quốc tế quan trọng và liền kề Đồng bằng sông Hồng.',
       },
       {
         label: 'Phân hóa địa hình Đông Bắc và Tây Bắc',
@@ -979,15 +979,15 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     ],
     quiz: [
       {
-        question: 'Đặc điểm nổi bật về diện tích của vùng Trung du và miền núi Bắc Bộ là gì?',
+        question: 'Đặc điểm nổi bật về vị trí và phạm vi lãnh thổ của vùng Trung du và miền núi phía Bắc là gì?',
         options: [
-          'Nhỏ nhất trong 7 vùng',
-          'Lớn nhất trong 7 vùng kinh tế - xã hội của cả nước',
           'Chỉ gồm các đồng bằng ven biển',
+          'Gồm 9 tỉnh phía Bắc có diện tích rộng lớn, giáp cả Trung Quốc và Lào',
           'Không có đường biên giới trên bộ',
+          'Nằm hoàn toàn ở phía Nam vĩ tuyến 16',
         ],
         correctIndex: 1,
-        explanation: 'Trung du và miền núi Bắc Bộ có diện tích khoảng 95 nghìn km², lớn nhất trong 7 vùng kinh tế - xã hội Việt Nam.',
+        explanation: 'Trung du và miền núi phía Bắc gồm 9 tỉnh (Cao Bằng, Lạng Sơn, Tuyên Quang, Lào Cai, Điện Biên, Lai Châu, Sơn La, Thái Nguyên, Phú Thọ) với diện tích trên 92 nghìn km², giáp Trung Quốc và Lào.',
       },
       {
         question: 'Sông nào mang lại nguồn trữ năng thủy điện lớn nhất cho vùng Tây Bắc và cả nước?',
@@ -996,7 +996,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
         explanation: 'Sông Đà chảy qua địa hình núi cao dốc, lưu lượng nước lớn, tập trung chuỗi nhà máy thủy điện lớn như Sơn La, Hòa Bình, Lai Châu.',
       },
       {
-        question: 'Khó khăn tự nhiên chủ yếu đối với giao thông và sản xuất ở Trung du và miền núi Bắc Bộ là gì?',
+        question: 'Khó khăn tự nhiên chủ yếu đối với giao thông và sản xuất ở Trung du và miền núi phía Bắc là gì?',
         options: [
           'Xâm nhập mặn quanh năm',
           'Địa hình chia cắt mạnh, sạt lở đất, lũ quét và rét đậm rét hại',
@@ -1012,42 +1012,42 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     id: '18',
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
-    title: 'Trung du và miền núi Bắc Bộ: Kinh tế trọng tâm',
-    region: 'Thái Nguyên, Phú Thọ, Sơn La, Lào Cai, Lạng Sơn, Bắc Giang...',
-    shortDesc: 'Vùng phát triển nổi bật công nghiệp thủy điện, khai khoáng – luyện kim, công nghiệp điện tử (Thái Nguyên, Bắc Giang), chè, cây ăn quả và du lịch núi cao.',
-    keyTakeaway: 'Thế mạnh hàng đầu: thủy điện, khai khoáng – chế biến, trồng chè lớn nhất nước, chăn nuôi đại gia súc và du lịch sinh thái – văn hóa vùng cao.',
+    title: 'Trung du và miền núi phía Bắc: Kinh tế trọng tâm',
+    region: 'Thái Nguyên, Phú Thọ, Sơn La, Lào Cai, Tuyên Quang, Lạng Sơn...',
+    shortDesc: 'Vùng Trung du và miền núi phía Bắc phát triển nổi bật công nghiệp thủy điện, khai khoáng – luyện kim, công nghiệp điện tử (Thái Nguyên, Phú Thọ), chè, cây ăn quả và du lịch núi cao.',
+    keyTakeaway: 'Thế mạnh hàng đầu của Trung du và miền núi phía Bắc: thủy điện, khai khoáng – chế biến, trồng chè lớn nhất nước, chăn nuôi đại gia súc và du lịch sinh thái – văn hóa vùng cao.',
     image: IMG_AGRI,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/g62AK-rUzmQ',
     knowledge: [
       {
         label: 'Công nghiệp năng lượng, khai khoáng và điện tử',
-        detail: 'Trung tâm thủy điện lớn nhất cả nước (Sơn La, Hòa Bình, Lai Châu, Tuyên Quang); khai khoáng luyện kim, hóa chất (Thái Nguyên, Lào Cai); công nghiệp điện tử phát triển mạnh tại Thái Nguyên và Bắc Giang.',
+        detail: 'Trung tâm thủy điện lớn nhất cả nước (Sơn La, Hòa Bình, Lai Châu, Tuyên Quang); khai khoáng luyện kim, hóa chất (Thái Nguyên, Lào Cai); công nghiệp điện tử, ô tô phát triển mạnh tại Thái Nguyên và Phú Thọ.',
       },
       {
         label: 'Vùng trồng chè và cây ăn quả lớn hàng đầu',
-        detail: 'Dẫn đầu cả nước về diện tích và sản lượng chè (Thái Nguyên, Phú Thọ, Tuyên Quang, Hà Giang); nổi tiếng với vải thiều Bắc Giang, mận, xoài, nhãn Sơn La và cây dược liệu.',
+        detail: 'Dẫn đầu cả nước về diện tích và sản lượng chè (Thái Nguyên, Phú Thọ, Tuyên Quang, Lào Cai); nổi tiếng với mận, xoài, nhãn Sơn La, cam Tuyên Quang, hồi Lạng Sơn và cây dược liệu.',
       },
       {
         label: 'Chăn nuôi gia súc lớn và lâm nghiệp',
-        detail: 'Chiếm tỉ trọng cao về đàn trâu và phát triển mạnh bò sữa (Mộc Châu), bò thịt, lợn; trồng rừng đầu nguồn gắn với chế biến gỗ và lâm sản.',
+        detail: 'Chiếm tỉ trọng cao về đàn trâu và phát triển mạnh bò sữa (cao nguyên Mộc Châu – Sơn La), bò thịt, lợn; trồng rừng đầu nguồn gắn với chế biến gỗ và lâm sản.',
       },
       {
         label: 'Kinh tế cửa khẩu và du lịch đặc sắc',
-        detail: 'Hoạt động thương mại biên giới sôi động qua cửa khẩu Hữu Nghị, Lào Cai; du lịch phát triển mạnh tại Sa Pa, Cao nguyên đá Đồng Văn, Mộc Châu, Điện Biên Phủ, Đền Hùng.',
+        detail: 'Hoạt động thương mại biên giới sôi động qua cửa khẩu Hữu Nghị (Lạng Sơn), Lào Cai; du lịch phát triển mạnh tại khu du lịch Sa Pa (Lào Cai), Cao nguyên đá Đồng Văn (Tuyên Quang), Mộc Châu (Sơn La), Điện Biên và Khu di tích Đền Hùng (Phú Thọ).',
       },
     ],
     quiz: [
       {
-        question: 'Loại cây công nghiệp nào giúp Trung du và miền núi Bắc Bộ giữ vị trí đứng đầu cả nước?',
+        question: 'Loại cây công nghiệp nào giúp Trung du và miền núi phía Bắc giữ vị trí đứng đầu cả nước?',
         options: ['Cao su', 'Chè', 'Hồ tiêu', 'Điều'],
         correctIndex: 1,
-        explanation: 'Nhờ đất feralit đồi núi và khí hậu có mùa đông lạnh, Trung du và miền núi Bắc Bộ là vùng trồng chè lớn nhất Việt Nam.',
+        explanation: 'Nhờ đất feralit đồi núi và khí hậu có mùa đông lạnh, Trung du và miền núi phía Bắc là vùng trồng chè lớn nhất Việt Nam.',
       },
       {
-        question: 'Hai địa phương trong vùng nổi lên mạnh mẽ về công nghiệp sản xuất điện tử, linh kiện hiện nay là đâu?',
-        options: ['Lai Châu và Điện Biên', 'Thái Nguyên và Bắc Giang', 'Cao Bằng và Bắc Kạn', 'Hà Giang và Sơn La'],
+        question: 'Hai địa phương trong vùng nổi lên mạnh mẽ về công nghiệp sản xuất điện tử, linh kiện và chế tạo hiện nay là đâu?',
+        options: ['Lai Châu và Điện Biên', 'Thái Nguyên và Phú Thọ', 'Cao Bằng và Lạng Sơn', 'Tuyên Quang và Sơn La'],
         correctIndex: 1,
-        explanation: 'Nhờ vị trí giáp Đồng bằng sông Hồng và thu hút vốn FDI lớn, Thái Nguyên và Bắc Giang trở thành cứ điểm công nghiệp điện tử quan trọng.',
+        explanation: 'Nhờ vị trí giáp Đồng bằng sông Hồng và thu hút vốn FDI lớn, Thái Nguyên và Phú Thọ trở thành cứ điểm công nghiệp điện tử, chế tạo quan trọng của vùng.',
       },
       {
         question: 'Cao nguyên Mộc Châu (Sơn La) nổi tiếng cả nước với sản phẩm nông nghiệp đặc trưng nào?',
@@ -1062,11 +1062,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
     title: 'Đồng bằng sông Hồng: Vị trí, Dân cư & Đô thị',
-    region: '11 tỉnh, thành phố — trung tâm Thủ đô Hà Nội & Hải Phòng',
+    region: '6 tỉnh, thành phố — trung tâm Thủ đô Hà Nội & Hải Phòng',
     shortDesc: 'Cái nôi văn minh lúa nước lâu đời, có vị trí chiến lược nối đất liền với vịnh Bắc Bộ, mật độ dân số cao nhất và nguồn nhân lực trình độ cao hàng đầu cả nước.',
     keyTakeaway: 'Mật độ dân số cao nhất cả nước; Hà Nội là trung tâm chính trị – văn hóa – khoa học, Hải Phòng và Quảng Ninh là cửa ngõ biển năng động.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/-usjNZHU2y4',
     knowledge: [
       {
         label: 'Vị trí cầu nối và cửa ngõ hướng biển',
@@ -1082,7 +1082,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Mạng lưới đô thị dày đặc',
-        detail: 'Tỉ lệ đô thị hóa tăng nhanh xung quanh đô thị đặc biệt Hà Nội, thành phố cảng Hải Phòng và chuỗi đô thị Hạ Long, Bắc Ninh, Hưng Yên, Hải Dương.',
+        detail: 'Tỉ lệ đô thị hóa tăng nhanh xung quanh đô thị đặc biệt Hà Nội, thành phố cảng Hải Phòng và các tỉnh Quảng Ninh, Bắc Ninh, Hưng Yên, Ninh Bình.',
       },
     ],
     quiz: [
@@ -1120,11 +1120,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Vùng kinh tế phát triển hàng đầu phía Bắc với công nghiệp điện tử – cơ khí, dịch vụ tài chính – logistics hiện đại và nông nghiệp thâm canh năng suất cao.',
     keyTakeaway: 'Kinh tế chuyển dịch mạnh sang công nghiệp công nghệ cao và dịch vụ; dẫn đầu năng suất lúa cả nước và phát triển mạnh vụ đông giá trị cao.',
     image: IMG_SERVICE,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/pnRidsh7dt0',
     knowledge: [
       {
         label: 'Công nghiệp công nghệ cao bứt phá',
-        detail: 'Phát triển mạnh sản xuất điện tử, bán dẫn, ô tô, đóng tàu, cơ khí chế tạo và vật liệu xây dựng tập trung tại Hà Nội, Bắc Ninh, Hải Phòng, Vĩnh Phúc, Hải Dương.',
+        detail: 'Phát triển mạnh sản xuất điện tử, bán dẫn, ô tô, đóng tàu, cơ khí chế tạo và vật liệu xây dựng tập trung tại Hà Nội, Bắc Ninh, Hải Phòng, Hưng Yên, Ninh Bình và Quảng Ninh.',
       },
       {
         label: 'Dịch vụ thương mại, tài chính và cảng biển',
@@ -1143,10 +1143,10 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       {
         question: 'Ba địa phương tạo nên tam giác tăng trưởng kinh tế năng động nhất vùng Đồng bằng sông Hồng là gì?',
         options: [
-          'Thái Bình – Nam Định – Ninh Bình',
+          'Hưng Yên – Ninh Bình – Bắc Ninh',
           'Hà Nội – Hải Phòng – Quảng Ninh',
-          'Hà Nam – Hưng Yên – Vĩnh Phúc',
-          'Bắc Ninh – Hà Nam – Thái Bình',
+          'Bắc Ninh – Hưng Yên – Phú Thọ',
+          'Ninh Bình – Hưng Yên – Thanh Hóa',
         ],
         correctIndex: 1,
         explanation: 'Tam giác Hà Nội – Hải Phòng – Quảng Ninh kết nối trung tâm hành chính – tài chính, cảng biển công nghiệp và du lịch – năng lượng.',
@@ -1180,11 +1180,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
     title: 'Bắc Trung Bộ: Đặc điểm & Kinh tế',
-    region: '6 tỉnh: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị, Thừa Thiên Huế',
+    region: '5 tỉnh, thành phố: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, TP. Huế',
     shortDesc: 'Vùng đất hẹp ngang giữ vai trò cầu nối Bắc – Nam và cửa ngõ ra biển của Lào, có cấu trúc lãnh thổ đồng bộ rừng – đồng bằng – biển đảo.',
     keyTakeaway: 'Tỉnh nào cũng có đủ núi, đồng bằng và biển; phát triển kinh tế liên hoàn lâm nghiệp – nông nghiệp – công nghiệp ven biển (lọc dầu, thép, xi măng) và du lịch di sản.',
     image: IMG_TRANSPORT_FALLBACK_REF(),
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Ft8fXXXTxy0',
     knowledge: [
       {
         label: 'Cấu trúc lãnh thổ 3 dải từ tây sang đông',
@@ -1205,15 +1205,15 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     ],
     quiz: [
       {
-        question: 'Đặc điểm hình thể và cấu trúc địa hình rất đặc trưng của tất cả 6 tỉnh Bắc Trung Bộ là gì?',
+        question: 'Đặc điểm hình thể và cấu trúc địa hình rất đặc trưng của tất cả 5 tỉnh, thành phố Bắc Trung Bộ là gì?',
         options: [
           'Hoàn toàn không giáp biển',
-          'Từ tây sang đông tỉnh nào cũng có núi – gò đồi, đồng bằng và biển',
+          'Từ tây sang đông tỉnh, thành phố nào cũng có núi – gò đồi, đồng bằng và biển',
           'Chỉ toàn đồng bằng châu thổ rộng lớn',
           'Không có đường biên giới với Lào',
         ],
         correctIndex: 1,
-        explanation: 'Cấu trúc 3 dải địa hình giúp mỗi tỉnh Bắc Trung Bộ phát triển cơ cấu nông – lâm – ngư nghiệp liên hoàn và gắn kết miền núi với ven biển.',
+        explanation: 'Cấu trúc 3 dải địa hình giúp mỗi tỉnh, thành phố Bắc Trung Bộ phát triển cơ cấu nông – lâm – ngư nghiệp liên hoàn và gắn kết miền núi với ven biển.',
       },
       {
         question: 'Hai khu kinh tế ven biển đóng vai trò động lực công nghiệp lớn ở Bắc Trung Bộ hiện nay là đâu?',
@@ -1243,33 +1243,33 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     id: '22',
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
-    title: 'Duyên hải Nam Trung Bộ: Đặc điểm & Kinh tế biển',
-    region: '8 tỉnh, thành từ Đà Nẵng đến Bình Thuận',
-    shortDesc: 'Vùng đất sở hữu đường bờ biển khúc khuỷu với nhiều vũng vịnh nước sâu, bãi biển đẹp, hai quần đảo Hoàng Sa – Trường Sa và nguồn nắng gió dồi dào.',
-    keyTakeaway: 'Thế mạnh vượt trội về kinh tế biển tổng hợp: cảng nước sâu, đánh bắt – nuôi trồng hải sản, nghề muối, du lịch biển đẳng cấp và trung tâm năng lượng tái tạo.',
+    title: 'Duyên hải Nam Trung Bộ và Tây Nguyên: Đặc điểm & Kinh tế biển',
+    region: '6 tỉnh, thành phố: TP. Đà Nẵng, Quảng Ngãi, Gia Lai, Đắk Lắk, Khánh Hòa, Lâm Đồng',
+    shortDesc: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên sở hữu đường bờ biển dài khúc khuỷu với nhiều vũng vịnh nước sâu, kết nối trực tiếp cao nguyên với Biển Đông, hai quần đảo Hoàng Sa – Trường Sa và nguồn nắng gió dồi dào.',
+    keyTakeaway: 'Thế mạnh vượt trội của Duyên hải Nam Trung Bộ và Tây Nguyên về kinh tế biển tổng hợp: cảng nước sâu, hải sản, nghề muối, du lịch biển – cao nguyên và năng lượng tái tạo.',
     image: IMG_MARITIME,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Sx9Ppob4O8U',
     knowledge: [
       {
         label: 'Bờ biển khúc khuỷu giàu vũng vịnh và đảo',
-        detail: 'Nhiều vũng vịnh kín gió, nước sâu lí tưởng xây cảng biển (Đà Nẵng, Dung Quất, Quy Nhơn, Vân Phong, Cam Ranh); gắn liền hai quần đảo Hoàng Sa và Trường Sa.',
+        detail: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên có nhiều vũng vịnh kín gió, nước sâu lí tưởng xây cảng biển (Đà Nẵng, Dung Quất – Quảng Ngãi, cảng Quy Nhơn – Gia Lai, Vân Phong và Cam Ranh – Khánh Hòa); gắn liền hai quần đảo Hoàng Sa và Trường Sa.',
       },
       {
-        label: 'Du lịch biển đảo và di sản hàng đầu',
-        detail: 'Nổi tiếng toàn cầu với Đà Nẵng, Phố cổ Hội An, Thánh địa Mỹ Sơn, Quy Nhơn, Nha Trang, Mũi Né; kết nối chặt chẽ với Tây Nguyên tạo tuyến du lịch "Rừng – Biển".',
+        label: 'Du lịch biển đảo, di sản và cao nguyên hàng đầu',
+        detail: 'Nổi tiếng toàn cầu với TP. Đà Nẵng (cùng Phố cổ Hội An, Thánh địa Mỹ Sơn), biển Quy Nhơn (Gia Lai), vịnh Nha Trang (Khánh Hòa), Mũi Né (Lâm Đồng); kết nối trực tiếp với không gian cao nguyên tạo tuyến du lịch "Rừng – Biển" đặc sắc.',
       },
       {
         label: 'Thủy sản, nghề muối và công nghiệp ven biển',
-        detail: 'Phát triển mạnh đánh bắt cá ngừ đại dương, nuôi tôm hùm, làm muối nổi tiếng (Sa Huỳnh, Cà Ná); các trung tâm công nghiệp Đà Nẵng, Chu Lai (ô tô), Dung Quất (lọc dầu).',
+        detail: 'Phát triển mạnh đánh bắt cá ngừ đại dương, nuôi tôm hùm, làm muối nổi tiếng (Sa Huỳnh – Quảng Ngãi, Cà Ná – Khánh Hòa); các trung tâm công nghiệp lớn như Đà Nẵng (khu kinh tế Chu Lai), Dung Quất (Quảng Ngãi).',
       },
       {
         label: 'Trung tâm năng lượng tái tạo quốc gia',
-        detail: 'Tận dụng khí hậu nắng nhiều, gió mạnh quanh năm ở Ninh Thuận, Bình Thuận để phát triển điện mặt trời và điện gió trên bờ, gần bờ.',
+        detail: 'Tận dụng khí hậu nắng nhiều, gió mạnh quanh năm tại Khánh Hòa, Lâm Đồng, Gia Lai, Đắk Lắk để phát triển điện mặt trời và điện gió trên bờ, gần bờ.',
       },
     ],
     quiz: [
       {
-        question: 'Lợi thế tự nhiên lớn nhất để Duyên hải Nam Trung Bộ xây dựng hàng loạt cảng biển nước sâu là gì?',
+        question: 'Lợi thế tự nhiên lớn nhất để vùng Duyên hải Nam Trung Bộ và Tây Nguyên xây dựng hàng loạt cảng biển nước sâu là gì?',
         options: [
           'Bờ biển có nhiều vũng vịnh sâu, kín gió gần tuyến hàng hải quốc tế',
           'Hệ thống sông lớn giàu phù sa bồi lấp mạnh',
@@ -1277,29 +1277,29 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
           'Không có đảo ven bờ',
         ],
         correctIndex: 0,
-        explanation: 'Nhiều nhánh núi đâm ngang ra biển tạo các vũng vịnh nước sâu như Đà Nẵng, Quy Nhơn, Vân Phong, Cam Ranh rất thuận lợi lập cảng biển lớn.',
+        explanation: 'Nhiều nhánh núi đâm ngang ra biển tạo các vũng vịnh nước sâu tại Đà Nẵng, Quảng Ngãi, Gia Lai và Khánh Hòa rất thuận lợi lập cảng biển lớn.',
       },
       {
-        question: 'Hai địa phương nổi tiếng về sản xuất muối công nghiệp và phát triển mạnh điện gió, điện mặt trời của vùng là đâu?',
+        question: 'Hai tỉnh thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên nổi tiếng hàng đầu về sản xuất muối công nghiệp, điện gió và điện mặt trời là đâu?',
         options: [
-          'Đà Nẵng và Quảng Nam',
-          'Ninh Thuận và Bình Thuận',
-          'Quảng Ngãi và Bình Định',
-          'Phú Yên và Khánh Hòa',
+          'Đà Nẵng và Quảng Ngãi',
+          'Khánh Hòa và Lâm Đồng',
+          'Quảng Ngãi và Gia Lai',
+          'Đắk Lắk và Đà Nẵng',
         ],
         correctIndex: 1,
-        explanation: 'Ninh Thuận và Bình Thuận có lượng mưa ít nhất cả nước, số giờ nắng rất cao và gió mạnh ổn định, lí tưởng cho nghề muối và năng lượng tái tạo.',
+        explanation: 'Khánh Hòa và Lâm Đồng có những vùng ven biển nắng nhiều nhất cả nước với số giờ nắng cao và gió mạnh ổn định, lí tưởng cho nghề muối và năng lượng tái tạo.',
       },
       {
-        question: 'Vai trò chiến lược của Duyên hải Nam Trung Bộ đối với vùng Tây Nguyên là gì?',
+        question: 'Lợi thế chiến lược về không gian phát triển của vùng Duyên hải Nam Trung Bộ và Tây Nguyên khi gắn kết dải ven biển với khu vực cao nguyên là gì?',
         options: [
-          'Cung cấp nguồn đất đỏ ba-dan cho Tây Nguyên',
-          'Làm cửa ngõ thông ra biển và kết nối cảng biển, giao thương cho Tây Nguyên',
-          'Thay thế Tây Nguyên trồng cà phê',
-          'Ngăn cách Tây Nguyên với giao thông cả nước',
+          'Cắt đứt giao thương giữa cao nguyên và vùng biển',
+          'Kết nối trực tiếp vùng nguyên liệu cao nguyên với hệ thống cảng biển nước sâu và giao thương quốc tế',
+          'Chỉ tập trung phát triển duy nhất nghề đánh bắt ven bờ',
+          'Ngăn cách miền Trung với giao thông cả nước',
         ],
         correctIndex: 1,
-        explanation: 'Thông qua các tuyến quốc lộ ngang (QL19, QL24, QL26, QL27), Duyên hải Nam Trung Bộ là cửa ngõ xuất khẩu nông sản ra biển thuận lợi nhất của Tây Nguyên.',
+        explanation: 'Thông qua các tuyến quốc lộ và cao tốc Đông – Tây (QL19, QL24, QL26, QL27...), dải ven biển của vùng Duyên hải Nam Trung Bộ và Tây Nguyên là cửa ngõ xuất khẩu nông sản cao nguyên ra Biển Đông thuận lợi nhất.',
       },
     ],
   },
@@ -1307,24 +1307,24 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     id: '23',
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
-    title: 'Tây Nguyên: Đất đỏ ba-dan & Tài nguyên rừng',
-    region: '5 tỉnh: Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông, Lâm Đồng',
-    shortDesc: 'Vùng duy nhất ở Việt Nam không giáp biển, gồm các cao nguyên xếp tầng phủ đất đỏ ba-dan màu mỡ, giàu tài nguyên rừng và đậm đà bản sắc văn hóa cồng chiêng.',
-    keyTakeaway: 'Vị trí chiến lược ngã ba Đông Dương; đất đỏ ba-dan tầng dày, khí hậu cận xích đạo hai mùa rõ rệt, giàu trữ lượng bô-xít và văn hóa các dân tộc tại chỗ.',
+    title: 'Duyên hải Nam Trung Bộ và Tây Nguyên: Đất đỏ ba-dan & Tài nguyên rừng',
+    region: 'Khu vực cao nguyên thuộc Quảng Ngãi, Gia Lai, Đắk Lắk, Lâm Đồng',
+    shortDesc: 'Khu vực cao nguyên của vùng Duyên hải Nam Trung Bộ và Tây Nguyên nổi bật với các cao nguyên xếp tầng phủ đất đỏ ba-dan màu mỡ, giàu tài nguyên rừng và đậm đà bản sắc văn hóa cồng chiêng.',
+    keyTakeaway: 'Vị trí chiến lược ngã ba Đông Dương nối liền ra Biển Đông; đất đỏ ba-dan tầng dày, khí hậu phân hóa theo độ cao, giàu bô-xít, tài nguyên rừng và văn hóa các dân tộc tại chỗ.',
     image: IMG_HIGHLANDS,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/ku-0NsMCsnw',
     knowledge: [
       {
         label: 'Vị trí chiến lược đặc biệt',
-        detail: 'Vùng duy nhất không giáp biển, giáp Lào và Cam-pu-chia ở phía tây, kề cận Đông Nam Bộ và Duyên hải Nam Trung Bộ — giữ vị trí trọng yếu về quốc phòng, an ninh và liên kết vùng.',
+        detail: 'Phía tây vùng Duyên hải Nam Trung Bộ và Tây Nguyên giáp Lào và Cam-pu-chia ở ngã ba Đông Dương, phía nam kề cận Đông Nam Bộ và phía đông mở rộng ra Biển Đông — giữ vị trí trọng yếu về quốc phòng, an ninh và liên kết vùng.',
       },
       {
         label: 'Các cao nguyên xếp tầng và đất đỏ ba-dan',
-        detail: 'Gồm các cao nguyên Kon Tum, Pleiku, Đắk Lắk, Mơ Nông, Lâm Viên, Di Linh với diện tích đất đỏ ba-dan màu mỡ lớn nhất cả nước, rất phù hợp lập vùng chuyên canh lớn.',
+        detail: 'Gồm các cao nguyên Pleiku (Gia Lai), Đắk Lắk, Mơ Nông, Lâm Viên, Di Linh (Lâm Đồng) và vùng cao nguyên phía tây Quảng Ngãi với diện tích đất đỏ ba-dan màu mỡ lớn nhất cả nước, rất phù hợp lập vùng chuyên canh lớn.',
       },
       {
         label: 'Khí hậu cận xích đạo phân hóa theo độ cao',
-        detail: 'Có hai mùa mưa – khô rõ rệt; các cao nguyên cao trên 1.000 m như Đà Lạt có khí hậu mát mẻ quanh năm thuận lợi cho rau hoa ôn đới và du lịch nghỉ dưỡng.',
+        detail: 'Khu vực cao nguyên có hai mùa mưa – khô rõ rệt; các cao nguyên cao trên 1.000 m thuộc tỉnh Lâm Đồng có khí hậu mát mẻ quanh năm thuận lợi cho rau hoa ôn đới và du lịch nghỉ dưỡng.',
       },
       {
         label: 'Tài nguyên rừng và văn hóa cồng chiêng',
@@ -1333,18 +1333,18 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     ],
     quiz: [
       {
-        question: 'Điểm khác biệt duy nhất về vị trí của Tây Nguyên so với 6 vùng còn lại của Việt Nam là gì?',
+        question: 'Điểm nổi bật về vị trí chiến lược của vùng Duyên hải Nam Trung Bộ và Tây Nguyên là gì?',
         options: [
-          'Có đường bờ biển dài nhất nước',
-          'Là vùng duy nhất không giáp biển',
+          'Chỉ giáp biển, không có đường biên giới trên bộ',
+          'Phía tây giáp Lào và Cam-pu-chia ở ngã ba Đông Dương, phía đông giáp Biển Đông rộng lớn',
           'Nằm hoàn toàn ở phía Bắc vĩ tuyến 20',
-          'Không có đường biên giới quốc tế',
+          'Không tiếp giáp với Đông Nam Bộ',
         ],
         correctIndex: 1,
-        explanation: 'Tây Nguyên là vùng duy nhất trong 7 vùng kinh tế - xã hội Việt Nam không giáp biển, nằm ở khu vực ngã ba biên giới Việt Nam – Lào – Cam-pu-chia.',
+        explanation: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên hội tụ lợi thế chiến lược kép: phía tây giáp Lào, Cam-pu-chia ở ngã ba Đông Dương và phía đông sở hữu bờ biển dài với nhiều cảng nước sâu.',
       },
       {
-        question: 'Khó khăn lớn nhất về khí hậu đối với sản xuất nông nghiệp ở Tây Nguyên là gì?',
+        question: 'Khó khăn lớn nhất về khí hậu đối với sản xuất nông nghiệp tại khu vực cao nguyên của vùng Duyên hải Nam Trung Bộ và Tây Nguyên là gì?',
         options: [
           'Mùa đông có băng tuyết kéo dài',
           'Mùa khô kéo dài dễ gây thiếu nước tưới và nguy cơ cháy rừng',
@@ -1352,10 +1352,10 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
           'Độ ẩm không khí luôn bão hòa cả năm',
         ],
         correctIndex: 1,
-        explanation: 'Mùa khô sâu sắc kéo dài 4–5 tháng làm mực nước ngầm hạ thấp, đòi hỏi xây dựng hồ thủy lợi, tưới tiết kiệm nước và bảo vệ rừng giữ nguồn nước.',
+        explanation: 'Mùa khô sâu sắc kéo dài 4–5 tháng ở khu vực cao nguyên làm mực nước ngầm hạ thấp, đòi hỏi xây dựng hồ thủy lợi, tưới tiết kiệm nước và bảo vệ rừng giữ nguồn nước.',
       },
       {
-        question: 'Di sản văn hóa nổi tiếng của các dân tộc Tây Nguyên được UNESCO ghi danh là gì?',
+        question: 'Di sản văn hóa nổi tiếng của các dân tộc tại vùng Duyên hải Nam Trung Bộ và Tây Nguyên được UNESCO ghi danh là gì?',
         options: [
           'Dân ca Quan họ',
           'Không gian văn hóa Cồng chiêng Tây Nguyên',
@@ -1363,7 +1363,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
           'Nhã nhạc cung đình Huế',
         ],
         correctIndex: 1,
-        explanation: 'Không gian văn hóa Cồng chiêng Tây Nguyên gắn bó mật thiết với đời sống cộng đồng của các dân tộc Ba Na, Gia Rai, Ê Đê, Cơ Ho, Mơ Nông...',
+        explanation: 'Không gian văn hóa Cồng chiêng Tây Nguyên gắn bó mật thiết với đời sống cộng đồng của các dân tộc Ba Na, Gia Rai, Ê Đê, Cơ Ho, Mơ Nông... trong vùng Duyên hải Nam Trung Bộ và Tây Nguyên.',
       },
     ],
   },
@@ -1371,48 +1371,48 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     id: '24',
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
-    title: 'Tây Nguyên: Cây công nghiệp & Năng lượng',
-    region: 'Thủ phủ cà phê, hồ tiêu, sầu riêng, bô-xít & thủy điện',
-    shortDesc: 'Vùng chuyên canh cây công nghiệp lâu năm và cây ăn quả giá trị cao hàng đầu cả nước, đồng thời là trung tâm thủy điện, điện gió và khai thác bô-xít lớn.',
-    keyTakeaway: 'Đứng đầu cả nước về cà phê và hồ tiêu; phát triển mạnh sầu riêng, chanh dây, rau hoa Đà Lạt; kết hợp thủy điện bậc thang, điện gió và công nghiệp a-lu-min.',
+    title: 'Duyên hải Nam Trung Bộ và Tây Nguyên: Cây công nghiệp & Năng lượng',
+    region: 'Thủ phủ cà phê, hồ tiêu, sầu riêng, bô-xít & năng lượng sạch',
+    shortDesc: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên dẫn đầu cả nước về cây công nghiệp lâu năm và cây ăn quả giá trị cao, đồng thời là trung tâm thủy điện, điện gió, điện mặt trời và khai thác bô-xít lớn.',
+    keyTakeaway: 'Duyên hải Nam Trung Bộ và Tây Nguyên đứng đầu cả nước về cà phê và hồ tiêu; phát triển mạnh sầu riêng, chanh dây, rau hoa công nghệ cao Lâm Đồng; kết hợp thủy điện bậc thang, điện gió và công nghiệp a-lu-min.',
     image: IMG_HIGHLANDS,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/-Ou3Xmjq3g4',
     knowledge: [
       {
         label: 'Vùng chuyên canh cây công nghiệp lâu năm số 1',
-        detail: 'Chiếm phần lớn diện tích và sản lượng cà phê (đặc biệt Đắk Lắk, Lâm Đồng, Gia Lai), hồ tiêu và diện tích lớn cao su, chè; sản phẩm xuất khẩu đi khắp thế giới.',
+        detail: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên chiếm phần lớn diện tích và sản lượng cà phê (đặc biệt Đắk Lắk, Lâm Đồng, Gia Lai), hồ tiêu và diện tích lớn cao su, chè; sản phẩm xuất khẩu đi khắp thế giới.',
       },
       {
         label: 'Cây ăn quả đặc sản và nông nghiệp công nghệ cao',
-        detail: 'Phát triển nhanh sầu riêng, bơ, chanh dây, mắc ca; Lâm Đồng (Đà Lạt) dẫn đầu cả nước về nông nghiệp ứng dụng công nghệ cao trồng rau, hoa và dâu tây.',
+        detail: 'Phát triển nhanh sầu riêng, bơ, chanh dây, mắc ca; tỉnh Lâm Đồng (cao nguyên Lâm Viên) dẫn đầu cả nước về nông nghiệp ứng dụng công nghệ cao trồng rau, hoa và dâu tây.',
       },
       {
         label: 'Thủy điện bậc thang và năng lượng tái tạo',
-        detail: 'Các bậc thang thủy điện trên hệ thống sông Xê Xan (Yaly, Sê San 3–4), sông Xrê Pôk (Buôn Kuốp) và sông Đồng Nai kết hợp làn sóng đầu tư điện gió, điện mặt trời.',
+        detail: 'Các bậc thang thủy điện trên hệ thống sông Xê Xan (Yaly, Sê San 3–4), sông Xrê Pôk (Buôn Kuốp) và sông Đồng Nai kết hợp làn sóng đầu tư điện gió, điện mặt trời quy mô lớn toàn vùng.',
       },
       {
         label: 'Khai thác bô-xít và du lịch sinh thái – văn hóa',
-        detail: 'Phát triển công nghiệp khai thác, chế biến bô-xít – a-lu-min (Tân Rai, Nhân Cơ) gắn với bảo vệ môi trường; du lịch phát triển mạnh tại Đà Lạt, Buôn Ma Thuột, Măng Đen.',
+        detail: 'Phát triển công nghiệp khai thác, chế biến bô-xít – a-lu-min (Tân Rai, Nhân Cơ tại tỉnh Lâm Đồng) gắn với bảo vệ môi trường; du lịch sinh thái – nghỉ dưỡng phát triển mạnh tại Lâm Đồng, Đắk Lắk, Gia Lai, Quảng Ngãi.',
       },
     ],
     quiz: [
       {
-        question: 'Tây Nguyên đứng đầu cả nước về sản lượng hai loại cây công nghiệp lâu năm nào?',
+        question: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên đứng đầu cả nước về sản lượng hai loại cây công nghiệp lâu năm nào?',
         options: ['Chè và đay', 'Cà phê và hồ tiêu', 'Mía và lạc', 'Dừa và cói'],
         correctIndex: 1,
-        explanation: 'Nhờ đất đỏ ba-dan màu mỡ và khí hậu thuận lợi, Tây Nguyên chiếm phần lớn sản lượng cà phê và hồ tiêu của Việt Nam.',
+        explanation: 'Nhờ đất đỏ ba-dan màu mỡ và khí hậu thuận lợi, vùng Duyên hải Nam Trung Bộ và Tây Nguyên chiếm phần lớn sản lượng cà phê và hồ tiêu của Việt Nam.',
       },
       {
-        question: 'Khoáng sản có trữ lượng hàng tỉ tấn tạo thế mạnh phát triển công nghiệp a-lu-min ở Tây Nguyên là gì?',
+        question: 'Khoáng sản có trữ lượng hàng tỉ tấn tạo thế mạnh phát triển công nghiệp a-lu-min ở vùng Duyên hải Nam Trung Bộ và Tây Nguyên là gì?',
         options: ['Than đá', 'Bô-xít', 'Dầu mỏ', 'A-pa-tít'],
         correctIndex: 1,
-        explanation: 'Tây Nguyên nắm giữ trữ lượng quặng bô-xít lớn nhất nước ta, đặc biệt tập trung tại Đắk Nông và Lâm Đồng.',
+        explanation: 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên nắm giữ trữ lượng quặng bô-xít lớn nhất nước ta, đặc biệt tập trung tại tỉnh Lâm Đồng.',
       },
       {
-        question: 'Địa phương nào ở Tây Nguyên nổi tiếng đi đầu cả nước về nông nghiệp công nghệ cao (rau, hoa trong nhà kính)?',
-        options: ['Lâm Đồng (Đà Lạt)', 'Kon Tum', 'Đắk Nông', 'Gia Lai'],
+        question: 'Tỉnh nào thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên nổi tiếng đi đầu cả nước về nông nghiệp công nghệ cao (rau, hoa trong nhà kính)?',
+        options: ['Lâm Đồng', 'Quảng Ngãi', 'Khánh Hòa', 'Gia Lai'],
         correctIndex: 0,
-        explanation: 'Cao nguyên Lâm Viên (Đà Lạt, Lâm Đồng) có khí hậu ôn hòa quanh năm và trình độ ứng dụng nông nghiệp công nghệ cao hàng đầu Việt Nam.',
+        explanation: 'Cao nguyên Lâm Viên thuộc tỉnh Lâm Đồng có khí hậu ôn hòa quanh năm và trình độ ứng dụng nông nghiệp công nghệ cao hàng đầu Việt Nam.',
       },
     ],
   },
@@ -1421,11 +1421,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
     title: 'Đông Nam Bộ: Đầu tàu kinh tế cả nước',
-    region: 'TP.HCM, Bình Dương, Đồng Nai, Bà Rịa – Vũng Tàu, Tây Ninh, Bình Phước',
+    region: '3 tỉnh, thành phố: TP. Hồ Chí Minh, Đồng Nai, Tây Ninh',
     shortDesc: 'Vùng có tốc độ phát triển năng động nhất, đóng góp tỉ trọng lớn nhất vào GDP, thu ngân sách, kim ngạch xuất khẩu và thu hút đầu tư nước ngoài của Việt Nam.',
     keyTakeaway: 'Dẫn đầu cả nước về quy mô GRDP, công nghiệp công nghệ cao, khai thác dầu khí, dịch vụ tài chính – logistics và diện tích cây cao su, điều.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/9VKJOlKi50A',
     knowledge: [
       {
         label: 'Vị trí bản lề và hạ tầng hiện đại nhất nước',
@@ -1433,7 +1433,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Trung tâm công nghiệp hàng đầu cả nước',
-        detail: 'Cơ cấu công nghiệp hiện đại: khai thác dầu khí ngoài khơi, điện tử, cơ khí, hóa dầu, chế biến thực phẩm và hàng tiêu dùng, tập trung tại TP.HCM, Bình Dương, Đồng Nai, Bà Rịa – Vũng Tàu.',
+        detail: 'Cơ cấu công nghiệp hiện đại: khai thác dầu khí ngoài khơi, điện tử, cơ khí, hóa dầu, chế biến thực phẩm và hàng tiêu dùng, tập trung tại TP. Hồ Chí Minh, Đồng Nai và Tây Ninh.',
       },
       {
         label: 'Đầu tàu dịch vụ, tài chính và thương mại',
@@ -1441,7 +1441,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Nông nghiệp hàng hóa và thách thức phát triển',
-        detail: 'Đứng đầu cả nước về diện tích cao su và điều (Bình Phước, Tây Ninh, Đồng Nai); đang tập trung giải quyết ùn tắc giao thông, ngập úng đô thị và ô nhiễm lưu vực sông Đồng Nai.',
+        detail: 'Đứng đầu cả nước về diện tích cao su và điều (Đồng Nai, Tây Ninh); đang tập trung giải quyết ùn tắc giao thông, ngập úng đô thị và ô nhiễm lưu vực sông Đồng Nai.',
       },
     ],
     quiz: [
@@ -1464,7 +1464,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         question: 'Cụm cảng biển nước sâu nào của Đông Nam Bộ đón được tàu container cỡ lớn đi thẳng châu Âu và Bắc Mỹ?',
-        options: ['Cảng Cái Mép – Thị Vải (Bà Rịa – Vũng Tàu)', 'Cảng Sông Hồng', 'Cảng Cần Thơ', 'Cảng Cửa Lò'],
+        options: ['Cảng Cái Mép – Thị Vải (TP. Hồ Chí Minh)', 'Cảng Sông Hồng', 'Cảng Cần Thơ', 'Cảng Cửa Lò'],
         correctIndex: 0,
         explanation: 'Cụm cảng Cái Mép – Thị Vải là cảng cửa ngõ quốc tế nước sâu hiện đại hàng đầu Việt Nam, đóng vai trò then chốt cho xuất nhập khẩu phía Nam.',
       },
@@ -1475,11 +1475,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'vung-kinh-te',
     topic: TOPIC_NAME,
     title: 'Đồng bằng sông Cửu Long: Vựa lúa & Thủy sản lớn nhất',
-    region: '13 tỉnh, thành phố miền Tây Nam Bộ — trung tâm TP. Cần Thơ',
+    region: '5 tỉnh, thành phố: TP. Cần Thơ, Đồng Tháp, Vĩnh Long, An Giang, Cà Mau',
     shortDesc: 'Đồng bằng châu thổ rộng lớn nhất nước ta, cung cấp hơn 50% sản lượng lúa, hơn 90% gạo xuất khẩu, khoảng 60% trái cây và phần lớn thủy sản xuất khẩu.',
     keyTakeaway: 'Thế mạnh số 1 về lúa gạo, trái cây nhiệt đới và thủy sản; chiến lược phát triển hiện nay là "thuận thiên", thích ứng biến đổi khí hậu và xâm nhập mặn.',
     image: IMG_AGRI,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/itY22HPJX8k',
     knowledge: [
       {
         label: 'Địa hình thấp phẳng, hệ thống sông Tiền – sông Hậu',
@@ -1491,7 +1491,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Công nghiệp chế biến, năng lượng sạch và du lịch sông nước',
-        detail: 'Phát triển mạnh chế biến lương thực – thủy sản, điện khí, điện gió ven biển (Bạc Liêu, Sóc Trăng, Trà Vinh) và du lịch miệt vườn, chợ nổi, đảo Phú Quốc.',
+        detail: 'Phát triển mạnh chế biến lương thực – thủy sản, điện khí, điện gió ven biển (Cà Mau, Cần Thơ, Vĩnh Long) và du lịch miệt vườn, chợ nổi, đảo Phú Quốc (An Giang).',
       },
       {
         label: 'Thích ứng biến đổi khí hậu theo hướng "thuận thiên"',
@@ -1538,7 +1538,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Những khu vực hội tụ lợi thế vượt trội về vị trí, hạ tầng, nhân lực và khoa học công nghệ, đóng vai trò đầu tàu dẫn dắt tăng trưởng cả nước.',
     keyTakeaway: '4 vùng kinh tế trọng điểm (trong đó Vùng kinh tế trọng điểm phía Nam và Bắc Bộ đóng góp lớn nhất) tạo động lực thu hút FDI, đổi mới sáng tạo và lan tỏa phát triển.',
     image: IMG_SOCIETY,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/Q0NlJY-uIds',
     knowledge: [
       {
         label: 'Đặc trưng của vùng kinh tế trọng điểm',
@@ -1566,7 +1566,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         question: 'Thành phố nào giữ vai trò hạt nhân trung tâm của Vùng kinh tế trọng điểm miền Trung?',
-        options: ['Đà Nẵng', 'Cần Thơ', 'Hải Phòng', 'Việt Trì'],
+        options: ['Đà Nẵng', 'Cần Thơ', 'Hải Phòng', 'Phú Thọ'],
         correctIndex: 0,
         explanation: 'Đà Nẵng là trung tâm kinh tế, du lịch, cảng biển và công nghệ thông tin hàng đầu của Vùng kinh tế trọng điểm miền Trung.',
       },
@@ -1592,7 +1592,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Liên kết vùng giúp phát huy thế mạnh bổ sung giữa các địa phương, tối ưu hóa hạ tầng dùng chung và khắc phục tình trạng đầu tư dàn trải.',
     keyTakeaway: 'Ba trụ cột liên kết vùng: kết nối hạ tầng giao thông – logistics, hình thành chuỗi giá trị sản xuất – tiêu thụ và phối hợp bảo vệ tài nguyên, ứng phó thiên tai.',
     image: IMG_SERVICE,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/B2NO7STinpA',
     knowledge: [
       {
         label: 'Tầm quan trọng của liên kết vùng',
@@ -1656,7 +1656,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     shortDesc: 'Phát triển bền vững kết hợp hài hòa ba trụ cột: tăng trưởng kinh tế hiệu quả, tiến bộ – công bằng xã hội và bảo vệ tài nguyên, môi trường cho thế hệ tương lai.',
     keyTakeaway: 'Kinh tế tuần hoàn, chuyển dịch năng lượng sạch và mục tiêu Net Zero 2050 là định hướng xuyên suốt giúp Việt Nam phát triển thịnh vượng và xanh.',
     image: IMG_AGRI,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/-Oob4XjCEx0',
     knowledge: [
       {
         label: 'Ba trụ cột của phát triển bền vững',
@@ -1711,11 +1711,11 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
     category: 'bien-dao-lien-ket',
     topic: TOPIC_NAME,
     title: 'Vùng biển đảo và kinh tế biển Việt Nam',
-    region: 'Vùng biển rộng ~1 triệu km², 28 tỉnh/TP ven biển, Hoàng Sa & Trường Sa',
+    region: 'Vùng biển rộng ~1 triệu km², 21 tỉnh/TP ven biển, Hoàng Sa & Trường Sa',
     shortDesc: 'Việt Nam là quốc gia biển giàu tiềm năng với hệ thống đảo ven bờ và hai quần đảo Hoàng Sa, Trường Sa; phát triển tổng hợp kinh tế biển gắn chặt với bảo vệ chủ quyền.',
     keyTakeaway: '4 ngành trụ cột kinh tế biển: thủy sản, du lịch biển đảo, hàng hải – cảng biển và khoáng sản – năng lượng biển, luôn gắn với bảo vệ môi trường và chủ quyền biển đảo.',
     image: IMG_MARITIME,
-    videoUrl: '',
+    videoUrl: 'https://youtu.be/A0tZo27ARuo',
     knowledge: [
       {
         label: 'Phạm vi vùng biển và hệ thống đảo, quần đảo',
@@ -1731,7 +1731,7 @@ export const INITIAL_FLASHCARDS: FlashCard[] = [
       },
       {
         label: 'Phát triển kinh tế gắn với bảo vệ chủ quyền biển đảo',
-        detail: 'Xây dựng đảo xanh, huyện đảo vững mạnh, hỗ trợ ngư dân vươn khơi bám biển và giữ vững chủ quyền, quyền chủ quyền thiêng liêng của Tổ quốc trên Biển Đông.',
+        detail: 'Xây dựng đảo xanh, đặc khu biển đảo vững mạnh, hỗ trợ ngư dân vươn khơi bám biển và giữ vững chủ quyền, quyền chủ quyền thiêng liêng của Tổ quốc trên Biển Đông.',
       },
     ],
     quiz: [

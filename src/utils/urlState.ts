@@ -1,7 +1,9 @@
 import { CardOverride, FlashCard, OverridesMap } from '../types/flashcard';
 
 export const STORAGE_KEY = 'tridia_ktxh_vn_overrides_v1';
-export const QR_BASE_URL = 'https://flashcard-KTXH-vn-edu.pages.dev/';
+export const BASE_URL = 'https://flashcard-ktxh-vn-edu.tai-lieu-dia-li-edu.workers.dev';
+export const QR_BASE_URL = BASE_URL.replace(/\/+$/, '');
+export const DISPLAY_HOST = QR_BASE_URL.replace(/^https?:\/\//i, '');
 
 export interface ParsedVideo {
   provider: 'youtube' | 'gdrive' | 'invalid';
@@ -131,7 +133,7 @@ export function isSafeImageUrl(url: string): boolean {
 }
 
 // UTF-8 safe Base64URL encoding for compact URL sharing
-function encodeBase64Url(input: string): string {
+export function encodeBase64Url(input: string): string {
   const bytes = new TextEncoder().encode(input);
   let binary = '';
   for (let i = 0; i < bytes.length; i++) {
@@ -168,54 +170,15 @@ interface CompactPatch {
  * so the QR code stays clean, lightweight, and works across any device with zero server.
  */
 export function buildCardShareUrl(
-  baseCard: FlashCard,
+  _baseCard: FlashCard,
   effectiveCard: FlashCard,
   includeQrView = true
 ): string {
-  const params = new URLSearchParams();
-  params.set('card', `TN${effectiveCard.id}`);
+  const safeId = effectiveCard.id.trim().replace(/^tn/i, '').replace(/\D/g, '').padStart(2, '0');
   if (includeQrView) {
-    params.set('view', 'qr');
+    return `${QR_BASE_URL}/?card=${safeId}`;
   }
-
-  // Video parameter (?v=yt:ID or gd:ID)
-  if (effectiveCard.videoUrl.trim()) {
-    const parsed = parseVideoUrl(effectiveCard.videoUrl);
-    if (parsed && parsed.provider !== 'invalid') {
-      params.set('v', parsed.compactToken);
-    }
-  }
-
-  // Compact diff patch only for fields that differ from baseCard
-  const patch: CompactPatch = {};
-  if (effectiveCard.title !== baseCard.title) patch.t = effectiveCard.title;
-  if (effectiveCard.region !== baseCard.region) patch.r = effectiveCard.region;
-  if (effectiveCard.shortDesc !== baseCard.shortDesc) patch.s = effectiveCard.shortDesc;
-  if (effectiveCard.keyTakeaway !== baseCard.keyTakeaway) patch.k = effectiveCard.keyTakeaway;
-  if (effectiveCard.image !== baseCard.image) patch.i = effectiveCard.image;
-
-  const knowledgeChanged = effectiveCard.knowledge.some(
-    (kp, idx) => kp.label !== baseCard.knowledge[idx].label || kp.detail !== baseCard.knowledge[idx].detail
-  );
-  if (knowledgeChanged) {
-    patch.n = effectiveCard.knowledge.map((kp) => [kp.label, kp.detail]);
-  }
-
-  if (Object.keys(patch).length > 0) {
-    const encoded = encodeBase64Url(JSON.stringify(patch));
-    // Guard against overly huge QR payloads if user pasted huge base64 data URI
-    if (encoded.length < 1400) {
-      params.set('p', encoded);
-    }
-  }
-
-  if (includeQrView) {
-    return `${QR_BASE_URL}?${params.toString()}`;
-  }
-
-  const origin = window.location.origin;
-  const pathname = window.location.pathname;
-  return `${origin}${pathname}?${params.toString()}`;
+  return `?card=${safeId}`;
 }
 
 export interface InitialUrlState {

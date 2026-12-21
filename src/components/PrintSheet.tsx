@@ -90,6 +90,7 @@ export const PrintSheet: React.FC<PrintSheetProps> = ({
               src={card.image}
               alt={card.title}
               title={card.title}
+              cardId={card.id}
               className="h-full w-full"
             />
             <div

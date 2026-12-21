@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getCardIllustrationDataUrl } from '../data/cardIllustrations';
 
 export const CARD_BRAND_LABEL = 'TRÍ ĐỊA - BỘ THẺ HỌC TẬP ĐỊA LÍ THÔNG MINH';
 
@@ -184,27 +185,31 @@ interface CardMediaImageProps {
   src: string;
   alt: string;
   title: string;
+  cardId?: string;
   className?: string;
 }
 
-export const CardMediaImage: React.FC<CardMediaImageProps> = ({ src, alt, title, className = '' }) => {
+export const CardMediaImage: React.FC<CardMediaImageProps> = ({
+  src,
+  alt,
+  cardId,
+  className = '',
+}) => {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setFailed(false);
   }, [src]);
 
-  if (!src || failed) {
+  const isCustomUserImage = Boolean(src && !src.startsWith('/src/assets/'));
+
+  if (!isCustomUserImage || failed) {
     return (
-      <div
-        className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200 text-amber-900 ${className}`}
-      >
-        <svg viewBox="0 0 120 72" className="h-14 w-24 opacity-45" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M8 58 L38 26 L62 46 L82 30 L112 58 Z" fill="currentColor" fillOpacity="0.14" />
-          <circle cx="90" cy="18" r="8" fill="currentColor" fillOpacity="0.2" />
-        </svg>
-        <span className="mt-1 max-w-[85%] truncate text-xs font-medium text-amber-900/80">{title}</span>
-      </div>
+      <img
+        src={getCardIllustrationDataUrl(cardId)}
+        alt={alt}
+        className={`object-cover ${className}`}
+      />
     );
   }
 

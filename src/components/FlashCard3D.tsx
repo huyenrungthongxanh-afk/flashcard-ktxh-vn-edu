@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, MapPin, RotateCw, Video } from 'lucide-react';
 import { FlashCard } from '../types/flashcard';
-import { parseVideoUrl } from '../utils/urlState';
+import { DISPLAY_HOST, parseVideoUrl } from '../utils/urlState';
 import {
   BackWatermarkSVG,
   CARD_BRAND_LABEL,
@@ -101,6 +101,7 @@ export const FlashCard3D: React.FC<FlashCard3DProps> = ({
                 src={card.image}
                 alt={card.title}
                 title={card.title}
+                cardId={card.id}
                 className="h-44 w-full sm:h-48"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/75 via-stone-950/25 to-transparent px-3.5 pb-2.5 pt-8">
@@ -225,7 +226,7 @@ export const FlashCard3D: React.FC<FlashCard3DProps> = ({
             {/* Quiet footer */}
             <div className="relative z-10 flex items-center justify-between gap-2 border-t border-amber-300/60 bg-white/45 px-4 py-2.5 text-[10.5px] text-amber-900/75">
               <span className="truncate font-mono-num">
-                flashcard-KTXH-vn-edu.pages.dev/?card=TN{card.id}
+                {DISPLAY_HOST}/?card={card.id}
               </span>
               <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-orange-700">
                 <RotateCw className="h-3 w-3" />

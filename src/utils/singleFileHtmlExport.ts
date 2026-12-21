@@ -1,4 +1,5 @@
 import { CATEGORIES } from '../data/flashcards';
+import { CARD_ILLUSTRATIONS } from '../data/cardIllustrations';
 import { FlashCard } from '../types/flashcard';
 import { CARD_BRAND_LABEL } from '../components/CardDecorations';
 
@@ -14,6 +15,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
 
   const cardsJson = JSON.stringify(portableCards).replace(/</g, '\\u003c');
   const categoriesJson = JSON.stringify(CATEGORIES).replace(/</g, '\\u003c');
+  const illustrationsJson = JSON.stringify(CARD_ILLUSTRATIONS).replace(/</g, '\\u003c');
 
   return `<!doctype html>
 <html lang="vi">
@@ -27,13 +29,14 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
       --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
@@ -46,6 +49,9 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     }
     h1, h2, h3, h4, .font-display {
       font-family: var(--font-display);
+    }
+    .font-serif-title {
+      font-family: var(--font-serif);
     }
     .font-mono-num {
       font-family: var(--font-mono);
@@ -199,12 +205,18 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
   (function () {
     'use strict';
 
+    // =========================================================================
+    // CẤU HÌNH TÊN MIỀN CÔNG KHAI CHO MÃ QR (Dán tên miền Cloudflare của bạn vào đây trước khi đẩy lên GitHub)
+    // =========================================================================
+    const BASE_URL = 'https://flashcard-ktxh-vn-edu.tai-lieu-dia-li-edu.workers.dev';
+    const CLEAN_BASE_URL = String(BASE_URL || 'https://flashcard-ktxh-vn-edu.pages.dev').trim().replace(/\\/+$/, '');
+    const DISPLAY_HOST = CLEAN_BASE_URL.replace(/^https?:\\/\\//i, '');
+
     const BRAND_LABEL = ${JSON.stringify(CARD_BRAND_LABEL)};
     const TOPIC_NAME = 'Kinh tế - xã hội Việt Nam';
-    const QR_BASE_URL = 'https://flashcard-KTXH-vn-edu.pages.dev/';
     const STORAGE_KEY = 'tridia_ktxh_vn_overrides_v1';
     const CATEGORIES = ${categoriesJson};
-    const BASE_CARDS = ${cardsJson};
+    const BASE_CARDS = /*__CARDS_START__*/${cardsJson}/*__CARDS_END__*/;
 
     // ==================== SVG WATERMARKS & CORNER ICONS ====================
     const FRONT_WM = \`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="580" aria-hidden="true" viewBox="0 0 420 580" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full select-none">
@@ -369,183 +381,69 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       \`;
     }
 
-    // ==================== THEMATIC CANVAS ARTWORK DATA URLs (100% PDF / CORS SAFE) ====================
-    const THEME_ARTWORK_CACHE = {};
-    function getThemeArtworkPng(cat) {
-      const key = cat || 'bien-dao-lien-ket';
-      if (THEME_ARTWORK_CACHE[key]) return THEME_ARTWORK_CACHE[key];
-      try {
-        const cv = document.createElement('canvas');
-        cv.width = 880;
-        cv.height = 420;
-        const ctx = cv.getContext('2d');
-        ctx.scale(2, 2); // coordinate space: 440 x 210
+    // ==================== PER-CARD BESPOKE SVG ILLUSTRATIONS (30 UNIQUE VECTOR ARTWORKS) ====================
+    const CARD_ILLUSTRATIONS = ${illustrationsJson};
+    const CARD_ARTWORK_CACHE = {};
+    const CARD_ARTWORK_PNG_CACHE = {};
 
-        const drawSky = function (c0, c1, c2) {
-          const g = ctx.createLinearGradient(0, 0, 440, 210);
-          g.addColorStop(0, c0);
-          g.addColorStop(0.52, c1);
-          g.addColorStop(1, c2);
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, 440, 210);
-        };
-
-        if (key === 'dan-cu') {
-          drawSky('#FFF7ED', '#FED7AA', '#EA580C');
-          // Soft sun glow
-          const sg = ctx.createRadialGradient(348, 54, 6, 348, 54, 64);
-          sg.addColorStop(0, 'rgba(255,251,235,0.92)');
-          sg.addColorStop(0.55, 'rgba(254,243,199,0.45)');
-          sg.addColorStop(1, 'rgba(254,243,199,0)');
-          ctx.fillStyle = sg;
-          ctx.beginPath(); ctx.arc(348, 54, 64, 0, Math.PI * 2); ctx.fill();
-          // Distant hills
-          ctx.fillStyle = 'rgba(194,65,12,0.22)';
-          ctx.beginPath(); ctx.moveTo(0, 164); ctx.quadraticCurveTo(120, 130, 230, 154); ctx.quadraticCurveTo(335, 172, 440, 142); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          // Urban skyline silhouette
-          ctx.fillStyle = 'rgba(124,45,18,0.78)';
-          const bldgs = [[30,104,28,72],[64,82,36,94],[108,64,28,112],[146,96,42,80],[198,70,40,106],[246,108,32,68],[286,86,44,90],[338,112,38,64],[384,96,30,80]];
-          bldgs.forEach(function (b) { ctx.fillRect(b[0], b[1], b[2], b[3]); });
-          // Landmark spire
-          ctx.beginPath(); ctx.moveTo(122, 40); ctx.lineTo(112, 64); ctx.lineTo(132, 64); ctx.closePath(); ctx.fill();
-          // Warm lit windows
-          ctx.fillStyle = 'rgba(253,230,138,0.82)';
-          [[72,94,7,7],[86,94,7,7],[72,110,7,7],[86,110,7,7],[72,126,7,7],[206,82,7,7],[222,82,7,7],[206,98,7,7],[222,98,7,7],[206,114,7,7],[296,98,7,7],[312,98,7,7],[296,114,7,7],[312,114,7,7]].forEach(function (w) {
-            ctx.fillRect(w[0], w[1], w[2], w[3]);
-          });
-          // Foreground riverfront promenade
-          ctx.fillStyle = 'rgba(67,20,7,0.72)';
-          ctx.fillRect(0, 174, 440, 36);
-          ctx.strokeStyle = 'rgba(254,243,199,0.35)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(18, 188); ctx.lineTo(160, 188); ctx.moveTo(210, 194); ctx.lineTo(390, 194); ctx.stroke();
-        } else if (key === 'nong-lam-thuy') {
-          drawSky('#FEFCE8', '#FDE68A', '#D97706');
-          ctx.fillStyle = 'rgba(255,255,255,0.8)';
-          ctx.beginPath(); ctx.arc(356, 48, 30, 0, Math.PI * 2); ctx.fill();
-          // Layered misty ridges & terraced fields
-          ctx.fillStyle = 'rgba(101,163,13,0.36)';
-          ctx.beginPath(); ctx.moveTo(0, 120); ctx.quadraticCurveTo(95, 62, 195, 108); ctx.quadraticCurveTo(315, 146, 440, 86); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = 'rgba(77,124,15,0.52)';
-          ctx.beginPath(); ctx.moveTo(0, 138); ctx.quadraticCurveTo(115, 92, 225, 130); ctx.quadraticCurveTo(335, 160, 440, 112); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = 'rgba(202,138,4,0.74)';
-          ctx.beginPath(); ctx.moveTo(0, 158); ctx.quadraticCurveTo(130, 122, 250, 152); ctx.quadraticCurveTo(350, 174, 440, 140); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          // Golden contour terrace lines
-          ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.moveTo(12, 176); ctx.quadraticCurveTo(140, 146, 265, 174); ctx.quadraticCurveTo(355, 192, 440, 166); ctx.stroke();
-          ctx.strokeStyle = 'rgba(254,249,195,0.8)'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(0, 192); ctx.quadraticCurveTo(150, 168, 280, 190); ctx.quadraticCurveTo(365, 204, 440, 184); ctx.stroke();
-          // Alluvial river ribbon
-          ctx.fillStyle = 'rgba(14,165,233,0.48)';
-          ctx.beginPath(); ctx.moveTo(176, 210); ctx.quadraticCurveTo(235, 162, 298, 148); ctx.quadraticCurveTo(265, 176, 246, 210); ctx.closePath(); ctx.fill();
-        } else if (key === 'cong-nghiep') {
-          drawSky('#FFF7ED', '#FDBA74', '#C2410C');
-          ctx.fillStyle = 'rgba(254,243,199,0.85)';
-          ctx.beginPath(); ctx.arc(330, 54, 32, 0, Math.PI * 2); ctx.fill();
-          // Mountain range
-          ctx.fillStyle = 'rgba(154,52,18,0.3)';
-          ctx.beginPath(); ctx.moveTo(0, 136); ctx.lineTo(110, 82); ctx.lineTo(210, 130); ctx.lineTo(320, 96); ctx.lineTo(440, 132); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          // Wind turbines
-          ctx.strokeStyle = '#7C2D12'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-          [[295,158,295,76,270,56,324,66,288,106],[358,158,358,88,338,72,382,82,352,112]].forEach(function (t) {
-            ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(t[2], t[3]); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(t[2], t[3]); ctx.lineTo(t[4], t[5]); ctx.moveTo(t[2], t[3]); ctx.lineTo(t[6], t[7]); ctx.moveTo(t[2], t[3]); ctx.lineTo(t[8], t[9]); ctx.stroke();
-          });
-          // Industrial factory sawtooth & plant
-          ctx.fillStyle = 'rgba(67,20,7,0.82)';
-          ctx.beginPath(); ctx.moveTo(36, 168); ctx.lineTo(36, 116); ctx.lineTo(76, 134); ctx.lineTo(76, 116); ctx.lineTo(116, 134); ctx.lineTo(116, 102); ctx.lineTo(164, 102); ctx.lineTo(164, 168); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = 'rgba(124,45,18,0.75)';
-          ctx.fillRect(176, 136, 84, 32);
-          ctx.fillStyle = 'rgba(253,230,138,0.75)';
-          [52, 92, 132, 190, 214, 238].forEach(function (x) { ctx.fillRect(x, 146, 10, 9); });
-          ctx.fillStyle = 'rgba(67,20,7,0.68)';
-          ctx.fillRect(0, 168, 440, 42);
-        } else if (key === 'dich-vu') {
-          drawSky('#FFFBEB', '#FDE68A', '#0284C7');
-          ctx.fillStyle = 'rgba(255,255,255,0.8)';
-          ctx.beginPath(); ctx.arc(92, 52, 28, 0, Math.PI * 2); ctx.fill();
-          // Karst bay islets
-          ctx.fillStyle = 'rgba(15,118,110,0.58)';
-          ctx.beginPath(); ctx.moveTo(228, 144); ctx.quadraticCurveTo(255, 94, 286, 144); ctx.quadraticCurveTo(314, 100, 346, 144); ctx.quadraticCurveTo(376, 106, 412, 144); ctx.closePath(); ctx.fill();
-          // Coastal water
-          ctx.fillStyle = 'rgba(3,105,161,0.64)';
-          ctx.fillRect(0, 144, 440, 66);
-          // Cable-stayed bridge
-          ctx.strokeStyle = '#7C2D12'; ctx.lineWidth = 3.8;
-          ctx.beginPath(); ctx.moveTo(126, 154); ctx.lineTo(126, 48); ctx.moveTo(256, 154); ctx.lineTo(256, 58); ctx.stroke();
-          ctx.lineWidth = 5;
-          ctx.beginPath(); ctx.moveTo(0, 138); ctx.lineTo(440, 138); ctx.stroke();
-          ctx.strokeStyle = 'rgba(146,64,14,0.78)'; ctx.lineWidth = 1.3;
-          [[126,56,54,136],[126,68,80,136],[126,56,196,136],[256,64,188,136],[256,64,324,136]].forEach(function (c) {
-            ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(c[2], c[3]); ctx.stroke();
-          });
-          // Water ripples
-          ctx.strokeStyle = 'rgba(224,242,254,0.72)'; ctx.lineWidth = 2;
-          ctx.beginPath();
-          for (let wx = 20; wx < 420; wx += 80) {
-            ctx.moveTo(wx, 176); ctx.quadraticCurveTo(wx + 20, 168, wx + 40, 176); ctx.quadraticCurveTo(wx + 60, 184, wx + 80, 176);
-          }
-          ctx.stroke();
-        } else if (key === 'vung-kinh-te') {
-          drawSky('#FFF7ED', '#FDE68A', '#B45309');
-          ctx.fillStyle = 'rgba(255,251,235,0.88)';
-          ctx.beginPath(); ctx.arc(344, 48, 30, 0, Math.PI * 2); ctx.fill();
-          // Highland mountain peaks
-          ctx.fillStyle = 'rgba(146,64,14,0.32)';
-          ctx.beginPath(); ctx.moveTo(0, 132); ctx.lineTo(82, 72); ctx.lineTo(166, 116); ctx.lineTo(258, 64); ctx.lineTo(352, 114); ctx.lineTo(440, 78); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          // Lush green valleys
-          ctx.fillStyle = 'rgba(21,128,61,0.5)';
-          ctx.beginPath(); ctx.moveTo(0, 154); ctx.quadraticCurveTo(110, 108, 220, 144); ctx.quadraticCurveTo(330, 174, 440, 128); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          // Rich highland basalt & delta plain
-          ctx.fillStyle = 'rgba(154,52,18,0.68)';
-          ctx.beginPath(); ctx.moveTo(0, 176); ctx.quadraticCurveTo(140, 142, 280, 172); ctx.quadraticCurveTo(360, 188, 440, 162); ctx.lineTo(440, 210); ctx.lineTo(0, 210); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = 'rgba(254,243,199,0.72)'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(36, 192); ctx.quadraticCurveTo(150, 168, 250, 190); ctx.quadraticCurveTo(335, 206, 424, 184); ctx.stroke();
-        } else {
-          drawSky('#FFFBEB', '#FDE68A', '#0284C7');
-          ctx.fillStyle = 'rgba(255,255,255,0.86)';
-          ctx.beginPath(); ctx.arc(96, 52, 30, 0, Math.PI * 2); ctx.fill();
-          // Sea horizon
-          ctx.fillStyle = 'rgba(2,132,199,0.68)';
-          ctx.fillRect(0, 130, 440, 80);
-          // Islands
-          ctx.fillStyle = 'rgba(15,118,110,0.74)';
-          ctx.beginPath(); ctx.moveTo(36, 130); ctx.quadraticCurveTo(76, 80, 118, 130); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = 'rgba(15,118,110,0.66)';
-          ctx.beginPath(); ctx.moveTo(284, 130); ctx.quadraticCurveTo(332, 74, 382, 130); ctx.closePath(); ctx.fill();
-          // Maritime vessel
-          ctx.fillStyle = '#7C2D12';
-          ctx.beginPath(); ctx.moveTo(166, 148); ctx.lineTo(246, 148); ctx.lineTo(234, 164); ctx.lineTo(178, 164); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(192, 132, 28, 16);
-          ctx.fillStyle = '#EA580C';
-          ctx.fillRect(202, 124, 8, 8);
-          // Ocean waves
-          ctx.strokeStyle = 'rgba(224,242,254,0.8)'; ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          for (let x = 0; x < 440; x += 80) {
-            ctx.moveTo(x, 174); ctx.quadraticCurveTo(x + 20, 165, x + 40, 174); ctx.quadraticCurveTo(x + 60, 183, x + 80, 174);
-          }
-          ctx.stroke();
-          ctx.strokeStyle = 'rgba(186,230,253,0.72)'; ctx.lineWidth = 2;
-          ctx.beginPath();
-          for (let x = 0; x < 440; x += 80) {
-            ctx.moveTo(x, 192); ctx.quadraticCurveTo(x + 20, 184, x + 40, 192); ctx.quadraticCurveTo(x + 60, 200, x + 80, 192);
-          }
-          ctx.stroke();
-        }
-        THEME_ARTWORK_CACHE[key] = cv.toDataURL('image/png');
-        return THEME_ARTWORK_CACHE[key];
-      } catch (e) {
-        return '';
-      }
+    function getCardIllustrationSvg(cardId) {
+      const key = String(cardId || '01').padStart(2, '0');
+      return CARD_ILLUSTRATIONS[key] || CARD_ILLUSTRATIONS['01'] || '';
     }
-    window.__getThemeArt = getThemeArtworkPng;
+
+    function getCardArtworkDataUrl(cardId) {
+      const key = String(cardId || '01').padStart(2, '0');
+      if (CARD_ARTWORK_CACHE[key]) return CARD_ARTWORK_CACHE[key];
+      const svg = getCardIllustrationSvg(key);
+      const dataUrl = svg ? ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)) : '';
+      CARD_ARTWORK_CACHE[key] = dataUrl;
+      return dataUrl;
+    }
+
+    function rasterizeSvgDataUrlToPng(svgDataUrl, cacheKey) {
+      return new Promise(function (resolve) {
+        if (cacheKey && CARD_ARTWORK_PNG_CACHE[cacheKey]) {
+          resolve(CARD_ARTWORK_PNG_CACHE[cacheKey]);
+          return;
+        }
+        if (!svgDataUrl || !svgDataUrl.startsWith('data:image/svg+xml')) {
+          resolve(svgDataUrl || '');
+          return;
+        }
+        let settled = false;
+        const finish = function (res) {
+          if (!settled) { settled = true; resolve(res); }
+        };
+        const timer = setTimeout(function () { finish(svgDataUrl); }, 3000);
+        const im = new Image();
+        im.onload = function () {
+          try {
+            const cv = document.createElement('canvas');
+            cv.width = 880;
+            cv.height = 420;
+            const ctx = cv.getContext('2d');
+            ctx.drawImage(im, 0, 0, 880, 420);
+            const pngUrl = cv.toDataURL('image/png');
+            if (cacheKey && pngUrl) CARD_ARTWORK_PNG_CACHE[cacheKey] = pngUrl;
+            clearTimeout(timer);
+            finish(pngUrl || svgDataUrl);
+          } catch (e) {
+            clearTimeout(timer);
+            finish(svgDataUrl);
+          }
+        };
+        im.onerror = function () { clearTimeout(timer); finish(svgDataUrl); };
+        im.src = svgDataUrl;
+      });
+    }
+
+    window.__getCardArt = getCardArtworkDataUrl;
+    window.__getThemeArt = getCardArtworkDataUrl;
 
     function themeArtworkSvg(card) {
-      const src = getThemeArtworkPng(card.category);
+      const src = getCardArtworkDataUrl(card && card.id);
       if (src) {
-        return \`<img src="\${src}" alt="\${esc(card.title)}" crossorigin="anonymous" class="h-full w-full object-cover" style="display:block;width:100%;height:100%;object-fit:cover;" />\`;
+        return \`<img src="\${src}" alt="\${esc(card.title)}" crossorigin="anonymous" data-card-id="\${esc(card.id)}" class="h-full w-full object-cover" style="display:block;width:100%;height:100%;object-fit:cover;" />\`;
       }
       return \`<div style="width:100%;height:100%;background:linear-gradient(135deg,#FFF7ED,#FDBA74,#EA580C);"></div>\`;
     }
@@ -557,8 +455,25 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       });
     }
 
+    function normalizeImageUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (s.startsWith('data:image/')) return s;
+      try {
+        const u = new URL(s);
+        if (u.hostname.toLowerCase().includes('drive.google.com')) {
+          const m = u.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);
+          const id = (m && m[1]) || u.searchParams.get('id') || '';
+          if (id && /^[a-zA-Z0-9_-]{10,80}$/.test(id)) {
+            return 'https://lh3.googleusercontent.com/d/' + id;
+          }
+        }
+      } catch (e) {}
+      return s;
+    }
+
     function isSafeImageUrl(url) {
-      const s = String(url || '').trim();
+      const s = normalizeImageUrl(url);
       if (!s) return false;
       if (s.startsWith('data:image/')) return true;
       try {
@@ -567,6 +482,43 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       } catch (e) {
         return false;
       }
+    }
+
+    function compressImageFileToDataUrl(file) {
+      return new Promise(function (resolve, reject) {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WebP...).'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = function () { reject(new Error('Không thể đọc tệp ảnh đã chọn.')); };
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const targetW = 880, targetH = 420;
+              const cv = document.createElement('canvas');
+              cv.width = targetW;
+              cv.height = targetH;
+              const ctx = cv.getContext('2d');
+              ctx.fillStyle = '#FFFDF9';
+              ctx.fillRect(0, 0, targetW, targetH);
+              const iw = img.naturalWidth || targetW;
+              const ih = img.naturalHeight || targetH;
+              const scale = Math.max(targetW / iw, targetH / ih);
+              const dw = iw * scale;
+              const dh = ih * scale;
+              ctx.drawImage(img, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
+              resolve(cv.toDataURL('image/jpeg', 0.84));
+            } catch (err) {
+              resolve(typeof reader.result === 'string' ? reader.result : '');
+            }
+          };
+          img.onerror = function () { reject(new Error('Không thể giải mã tệp ảnh này.')); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function parseVideoUrl(raw) {
@@ -641,7 +593,8 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
 
     const urlParams = new URLSearchParams(window.location.search);
     let isQrMode = urlParams.get('view') === 'qr';
-    let currentId = (urlParams.get('card') || '01').trim().replace(/^tn/i, '').padStart(2, '0');
+    const rawCardParam = (urlParams.get('card') || '').trim().replace(/^tn/i, '');
+    let currentId = /^\\d+$/.test(rawCardParam) ? rawCardParam.padStart(2, '0') : '01';
     if (!BASE_CARDS.some(function (c) { return c.id === currentId; })) currentId = '01';
 
     // Apply URL-encoded edits (?v=... & ?p=...) so QR scans always restore teacher edits without a server
@@ -689,6 +642,13 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       tab: 'knowledge', // 'knowledge' | 'video' | 'quiz'
       quizAns: {},
       editOpen: false,
+      editCardId: null,
+      editImageVal: '',
+      imgModalOpen: false,
+      imgModalCardId: null,
+      imgModalDraft: '',
+      imgModalSource: 'default',
+      quickImgTargetId: null,
       printOpen: false,
       videoFeedback: null,
       pdfBusy: false,
@@ -697,7 +657,13 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
     };
 
     function saveOverrides() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
+        return true;
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đã đầy — hãy dùng link URL ảnh hoặc nhấn Tải index.html để lưu bộ thẻ.');
+        return false;
+      }
     }
 
     function getBaseCard(id) {
@@ -708,12 +674,16 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       const base = getBaseCard(id);
       const ov = overrides[id];
       if (!ov) return base;
+      const hasImageProp = Object.prototype.hasOwnProperty.call(ov, 'image');
+      const resolvedImage = hasImageProp
+        ? (ov.image && isSafeImageUrl(ov.image) ? normalizeImageUrl(ov.image) : '')
+        : base.image;
       return Object.assign({}, base, {
         title: ov.title || base.title,
         region: ov.region || base.region,
         shortDesc: ov.shortDesc || base.shortDesc,
         keyTakeaway: ov.keyTakeaway || base.keyTakeaway,
-        image: ov.image && isSafeImageUrl(ov.image) ? ov.image : base.image,
+        image: resolvedImage,
         videoUrl: typeof ov.videoUrl === 'string' ? ov.videoUrl : base.videoUrl,
         knowledge: Array.isArray(ov.knowledge) && ov.knowledge.length === 4 ? ov.knowledge : base.knowledge
       });
@@ -723,42 +693,39 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       return BASE_CARDS.map(function (c) { return getCard(c.id); });
     }
 
+    function buildSafeQrUrl(cardId) {
+      const cleanId = String(cardId || '01').trim().replace(/^tn/i, '').replace(/\\D/g, '').padStart(2, '0');
+      const safeId = BASE_CARDS.some(function (c) { return c.id === cleanId; }) ? cleanId : '01';
+      let base = CLEAN_BASE_URL;
+      if (!/^https:\\/\\/[a-zA-Z0-9.-]+(?::\\d+)?(\\/[a-zA-Z0-9._~/-]*)?$/.test(base)) {
+        base = 'https://flashcard-ktxh-vn-edu.pages.dev';
+      }
+      base = base.replace(/\\/+$/, '');
+      const candidate = base + '/?card=' + safeId;
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol !== 'https:') throw new Error('Non-HTTPS');
+        if (/[\\s#]/.test(parsed.href) || /[^\\x21-\\x7E]/.test(parsed.href)) throw new Error('Invalid chars');
+        return parsed.href;
+      } catch (e) {
+        return 'https://flashcard-ktxh-vn-edu.pages.dev/?card=' + safeId;
+      }
+    }
+
     function getShareUrl(card, includeQrView) {
-      const base = getBaseCard(card.id);
-      const p = new URLSearchParams();
-      p.set('card', 'TN' + card.id);
-      if (includeQrView !== false) p.set('view', 'qr');
-      const pv = parseVideoUrl(card.videoUrl);
-      if (pv && pv.provider !== 'invalid') p.set('v', pv.token);
-
-      const patch = {};
-      if (card.title !== base.title) patch.t = card.title;
-      if (card.region !== base.region) patch.r = card.region;
-      if (card.shortDesc !== base.shortDesc) patch.s = card.shortDesc;
-      if (card.keyTakeaway !== base.keyTakeaway) patch.k = card.keyTakeaway;
-      if (card.image !== base.image) patch.i = card.image;
-      const knChanged = card.knowledge.some(function (kp, idx) {
-        return kp.label !== base.knowledge[idx].label || kp.detail !== base.knowledge[idx].detail;
-      });
-      if (knChanged) {
-        patch.n = card.knowledge.map(function (kp) { return [kp.label, kp.detail]; });
-      }
-      if (Object.keys(patch).length > 0) {
-        const enc = b64e(JSON.stringify(patch));
-        if (enc.length < 1400) p.set('p', enc);
-      }
-
+      const cardId = card && card.id ? card.id : currentId;
       if (includeQrView !== false) {
-        return QR_BASE_URL + '?' + p.toString();
+        return buildSafeQrUrl(cardId);
       }
-      return window.location.pathname + '?' + p.toString();
+      const cleanId = String(cardId || '01').trim().replace(/^tn/i, '').replace(/\\D/g, '').padStart(2, '0');
+      return '?card=' + cleanId;
     }
 
     function syncBrowserAddressBar() {
       if (isQrMode) return;
       try {
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          window.history.replaceState(null, '', getShareUrl(getCard(currentId), false));
+          window.history.replaceState(null, '', '?card=' + currentId);
         }
       } catch (e) {}
     }
@@ -788,11 +755,11 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
 
     function renderMediaHtml(card, cls) {
       if (card.image && isSafeImageUrl(card.image)) {
-        return \`<img src="\${esc(card.image)}" alt="\${esc(card.title)}" crossorigin="anonymous" referrerpolicy="no-referrer" data-fallback-cat="\${esc(card.category)}" data-orig-src="\${esc(card.image)}" class="card-media-img h-full w-full object-cover \${cls || ''}" style="display:block;width:100%;height:100%;object-fit:cover;" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.removeAttribute('crossorigin');this.src=this.dataset.origSrc;}else if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__getThemeArt(this.dataset.fallbackCat);}" />\`;
+        return \`<img src="\${esc(card.image)}" alt="\${esc(card.title)}" crossorigin="anonymous" referrerpolicy="no-referrer" data-card-id="\${esc(card.id)}" data-fallback-cat="\${esc(card.category)}" data-orig-src="\${esc(card.image)}" class="card-media-img h-full w-full object-cover \${cls || ''}" style="display:block;width:100%;height:100%;object-fit:cover;" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.removeAttribute('crossorigin');this.src=this.dataset.origSrc;}else if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__getCardArt(this.dataset.cardId);}" />\`;
       }
-      const artSrc = getThemeArtworkPng(card.category);
+      const artSrc = getCardArtworkDataUrl(card.id);
       if (artSrc) {
-        return \`<img src="\${artSrc}" alt="\${esc(card.title)}" crossorigin="anonymous" data-fallback-cat="\${esc(card.category)}" class="card-media-img h-full w-full object-cover \${cls || ''}" style="display:block;width:100%;height:100%;object-fit:cover;" />\`;
+        return \`<img src="\${artSrc}" alt="\${esc(card.title)}" crossorigin="anonymous" data-card-id="\${esc(card.id)}" data-fallback-cat="\${esc(card.category)}" class="card-media-img h-full w-full object-cover \${cls || ''}" style="display:block;width:100%;height:100%;object-fit:cover;" />\`;
       }
       return themeArtworkSvg(card);
     }
@@ -801,23 +768,45 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       const el = document.getElementById(elId);
       if (!el) return;
       el.innerHTML = '';
-      if (window.QRCode) {
-        new window.QRCode(el, {
-          text: text,
-          width: size,
-          height: size,
-          colorDark: '#2B1B0E',
+      if (!window.QRCode) return;
+      const safeText = String(text || buildSafeQrUrl(currentId)).trim();
+      const renderSize = Math.max(size * 2, 424);
+      const offscreen = document.createElement('div');
+      offscreen.style.position = 'fixed';
+      offscreen.style.left = '-9999px';
+      offscreen.style.top = '-9999px';
+      document.body.appendChild(offscreen);
+      try {
+        new window.QRCode(offscreen, {
+          text: safeText,
+          width: renderSize,
+          height: renderSize,
+          colorDark: '#1A1108',
           colorLight: '#FFFFFF',
           correctLevel: window.QRCode.CorrectLevel.M
         });
-        // Convert qrcodejs canvas immediately to a crisp synchronous PNG <img> so html2canvas never misses it
-        const cv = el.querySelector('canvas');
+        const cv = offscreen.querySelector('canvas');
         if (cv) {
-          try {
-            const dataUrl = cv.toDataURL('image/png');
-            el.innerHTML = \`<img src="\${dataUrl}" alt="Mã QR" width="\${size}" height="\${size}" style="display:block;width:\${size}px;height:\${size}px;position:relative;z-index:5;" />\`;
-          } catch (e) {}
+          const pad = Math.round(renderSize * 0.06);
+          const out = document.createElement('canvas');
+          out.width = cv.width + pad * 2;
+          out.height = cv.height + pad * 2;
+          const ctx = out.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, out.width, out.height);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(cv, pad, pad);
+            const dataUrl = out.toDataURL('image/png');
+            el.innerHTML = \`<img src="\${dataUrl}" alt="Mã QR" width="\${size}" height="\${size}" style="display:block;width:\${size}px;height:\${size}px;image-rendering:pixelated;position:relative;z-index:5;" />\`;
+          } else {
+            const fallbackUrl = cv.toDataURL('image/png');
+            el.innerHTML = \`<img src="\${fallbackUrl}" alt="Mã QR" width="\${size}" height="\${size}" style="display:block;width:\${size}px;height:\${size}px;image-rendering:pixelated;position:relative;z-index:5;" />\`;
+          }
         }
+      } catch (e) {
+      } finally {
+        if (offscreen.parentNode) offscreen.parentNode.removeChild(offscreen);
       }
     }
 
@@ -907,7 +896,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
               <p class="mt-1.5 max-w-[82%] leading-relaxed text-[#5C3D22] \${isPreview ? 'text-[7px] sm:text-[8.5px]' : 'text-[13px]'}">Quét mã QR bằng điện thoại để xem kiến thức trọng tâm, video minh họa và làm trắc nghiệm tương tác.</p>
             </div>
             <div class="relative z-10 flex items-center justify-between border-t border-amber-400/40 bg-white/55 text-amber-900/80 \${isPreview ? 'px-2.5 py-1 text-[6.5px] sm:text-[8px]' : 'px-6 py-2.5 text-[11px]'}" style="flex-shrink:0;">
-              <span class="truncate font-mono-num">flashcard-KTXH-vn-edu.pages.dev/?card=TN\${card.id}</span>
+              <span class="truncate font-mono-num">\${esc(DISPLAY_HOST)}/?card=\${card.id}</span>
               <span class="font-mono-num font-bold">#\${card.id}</span>
             </div>
           </div>
@@ -926,16 +915,17 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
       });
     }
 
-    // Wait for every <img> in the PDF container to load completely and convert external images to CORS-safe Data URLs (with Canvas artwork fallback)
-    function convertUrlToSafeDataUrl(url, fallbackCat) {
+    // Wait for every <img> in the PDF container to load completely and convert external images & SVG art to CORS-safe PNG/JPEG Data URLs
+    function convertUrlToSafeDataUrl(url, cardId) {
       return new Promise(function (resolve) {
         let settled = false;
         const finish = function (res) {
           if (!settled) { settled = true; resolve(res); }
         };
-        const timer = setTimeout(function () {
-          finish(getThemeArtworkPng(fallbackCat));
-        }, 6000);
+        const fallbackToArt = function () {
+          rasterizeSvgDataUrlToPng(getCardArtworkDataUrl(cardId), cardId).then(finish);
+        };
+        const timer = setTimeout(fallbackToArt, 6000);
 
         const drawCropped = function (imageEl) {
           try {
@@ -954,7 +944,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
             finish(cv.toDataURL('image/jpeg', 0.92));
           } catch (e) {
             clearTimeout(timer);
-            finish(getThemeArtworkPng(fallbackCat));
+            fallbackToArt();
           }
         };
 
@@ -973,15 +963,15 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                   finish(fr.result);
                 } else {
                   clearTimeout(timer);
-                  finish(getThemeArtworkPng(fallbackCat));
+                  fallbackToArt();
                 }
               };
-              fr.onerror = function () { clearTimeout(timer); finish(getThemeArtworkPng(fallbackCat)); };
+              fr.onerror = function () { clearTimeout(timer); fallbackToArt(); };
               fr.readAsDataURL(blob);
             })
             .catch(function () {
               clearTimeout(timer);
-              finish(getThemeArtworkPng(fallbackCat));
+              fallbackToArt();
             });
         };
         probe.src = url;
@@ -1008,20 +998,26 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
 
     async function preparePdfImages(containerEl) {
       const imgs = Array.prototype.slice.call(containerEl.querySelectorAll('img'));
-      // 1. Convert any external http(s) card images into untainted Base64 Data URLs (or fallback Canvas artwork if CORS-blocked)
+      // 1. Convert external http(s) images and SVG data URLs into high-res untainted PNG/JPEG Data URLs for crisp html2canvas PDF capture
       await Promise.all(imgs.map(async function (img) {
         img.setAttribute('crossorigin', 'anonymous');
         const src = img.getAttribute('src') || '';
-        const cat = img.getAttribute('data-fallback-cat') || 'bien-dao-lien-ket';
+        const cardId = img.getAttribute('data-card-id') || currentId || '01';
         if (src.startsWith('http://') || src.startsWith('https://')) {
-          const safeDataUrl = await convertUrlToSafeDataUrl(src, cat);
+          const safeDataUrl = await convertUrlToSafeDataUrl(src, cardId);
           if (safeDataUrl) {
             img.src = safeDataUrl;
+          }
+        } else if (src.startsWith('data:image/svg+xml') && img.classList.contains('card-media-img')) {
+          const pngDataUrl = await rasterizeSvgDataUrlToPng(src, cardId);
+          if (pngDataUrl) {
+            img.src = pngDataUrl;
           }
         }
         await waitSingleImg(img);
         if (img.naturalWidth === 0 && img.classList.contains('card-media-img')) {
-          img.src = getThemeArtworkPng(cat);
+          const fallbackPng = await rasterizeSvgDataUrlToPng(getCardArtworkDataUrl(cardId), cardId);
+          img.src = fallbackPng || getCardArtworkDataUrl(cardId);
           await waitSingleImg(img);
         }
       }));
@@ -1138,21 +1134,249 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         state.quizAns = {};
         render();
       },
-      openEdit: function () {
+      openEdit: function (cardId, e) {
+        if (e) e.stopPropagation();
+        const targetId = cardId || currentId;
+        const targetCard = getCard(targetId);
+        state.editCardId = targetId;
+        state.editImageVal = targetCard.image || '';
         state.editOpen = true;
         render();
       },
       closeEdit: function () {
         state.editOpen = false;
+        state.editCardId = null;
+        state.editImageVal = '';
         render();
+      },
+      openImageModal: function (cardId, e) {
+        if (e) e.stopPropagation();
+        const targetId = cardId || currentId;
+        const targetCard = getCard(targetId);
+        const curImg = targetCard.image || '';
+        state.imgModalCardId = targetId;
+        state.imgModalDraft = curImg;
+        state.imgModalSource = !curImg ? 'default' : (curImg.startsWith('data:image/') ? 'file' : 'url');
+        state.imgModalOpen = true;
+        render();
+      },
+      closeImageModal: function () {
+        state.imgModalOpen = false;
+        state.imgModalCardId = null;
+        state.imgModalDraft = '';
+        state.imgModalSource = 'default';
+        render();
+      },
+      onImgModalUrlInput: function (rawVal) {
+        const targetId = state.imgModalCardId || currentId;
+        const targetCard = getCard(targetId);
+        const trimmed = String(rawVal || '').trim();
+        const normalized = normalizeImageUrl(trimmed);
+        const prev = document.getElementById('img-modal-preview');
+        const statusEl = document.getElementById('img-modal-status');
+
+        if (!trimmed) {
+          state.imgModalDraft = '';
+          state.imgModalSource = 'default';
+          if (prev) prev.src = getCardArtworkDataUrl(targetCard.id);
+          if (statusEl) {
+            statusEl.textContent = 'Đang hiển thị tranh mặc định — dán link ảnh hoặc chọn ảnh từ máy bên dưới.';
+            statusEl.className = 'mt-2.5 text-xs font-medium text-[#546E7A]';
+          }
+          return;
+        }
+
+        if (isSafeImageUrl(normalized)) {
+          state.imgModalDraft = normalized;
+          state.imgModalSource = 'url';
+          if (statusEl) {
+            statusEl.textContent = "Đang tải ảnh xem trước từ liên kết...";
+            statusEl.className = 'mt-2.5 text-xs font-medium text-[#546E7A]';
+          }
+          if (prev) {
+            prev.dataset.retry = '';
+            prev.dataset.origSrc = normalized;
+            prev.setAttribute('crossorigin', 'anonymous');
+            prev.onload = function () {
+              const st = document.getElementById('img-modal-status');
+              if (st && state.imgModalSource === 'url') {
+                st.textContent = "Ảnh từ liên kết hợp lệ — nhấn 'Áp dụng ảnh' để lưu và cập nhật QR.";
+                st.className = 'mt-2.5 text-xs font-medium text-[#4A6B78]';
+              }
+            };
+            prev.onerror = function () {
+              if (!this.dataset.retry && this.dataset.origSrc && !this.dataset.origSrc.startsWith('data:')) {
+                this.dataset.retry = '1';
+                this.removeAttribute('crossorigin');
+                this.src = this.dataset.origSrc;
+              } else {
+                this.src = getCardArtworkDataUrl(targetCard.id);
+                const st = document.getElementById('img-modal-status');
+                if (st) {
+                  st.textContent = 'Không tải được ảnh từ liên kết này — hãy kiểm tra quyền truy cập hoặc chọn ảnh trực tiếp từ máy.';
+                  st.className = 'mt-2.5 text-xs font-medium text-red-600';
+                }
+              }
+            };
+            prev.src = normalized;
+          }
+        } else {
+          state.imgModalDraft = trimmed;
+          state.imgModalSource = 'invalid';
+          if (statusEl) {
+            statusEl.textContent = 'Đường dẫn chưa hợp lệ — hãy dán liên kết bắt đầu bằng https:// hoặc http://.';
+            statusEl.className = 'mt-2.5 text-xs font-medium text-red-600';
+          }
+        }
+      },
+      onImgModalFileChange: function (inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        const targetId = state.imgModalCardId || currentId;
+        if (!file) return;
+        const statusEl = document.getElementById('img-modal-status');
+        if (statusEl) {
+          statusEl.textContent = 'Đang xử lý ảnh từ máy của bạn...';
+          statusEl.className = 'mt-2.5 text-xs font-medium text-[#546E7A]';
+        }
+        compressImageFileToDataUrl(file).then(function (dataUrl) {
+          state.imgModalDraft = dataUrl;
+          state.imgModalSource = 'file';
+          const urlInp = document.getElementById('img-modal-url-input');
+          if (urlInp) urlInp.value = '';
+          const prev = document.getElementById('img-modal-preview');
+          if (prev) {
+            prev.onload = null;
+            prev.onerror = null;
+            prev.src = dataUrl;
+          }
+          const st = document.getElementById('img-modal-status');
+          if (st) {
+            st.textContent = "Đã chọn ảnh từ máy — nhấn 'Áp dụng ảnh' để lưu riêng cho mặt trước thẻ #" + targetId + ".";
+            st.className = 'mt-2.5 text-xs font-medium text-emerald-700';
+          }
+        }).catch(function (err) {
+          const st = document.getElementById('img-modal-status');
+          if (st) {
+            st.textContent = (err && err.message) || 'Không thể đọc tệp ảnh đã chọn.';
+            st.className = 'mt-2.5 text-xs font-medium text-red-600';
+          }
+        });
+      },
+      resetImgModalToDefault: function () {
+        const targetId = state.imgModalCardId || currentId;
+        const targetCard = getCard(targetId);
+        state.imgModalDraft = '';
+        state.imgModalSource = 'default';
+        const urlInp = document.getElementById('img-modal-url-input');
+        if (urlInp) urlInp.value = '';
+        const fileInp = document.getElementById('img-modal-file-input');
+        if (fileInp) fileInp.value = '';
+        const prev = document.getElementById('img-modal-preview');
+        if (prev) {
+          prev.onload = null;
+          prev.onerror = null;
+          prev.src = getCardArtworkDataUrl(targetCard.id);
+        }
+        const st = document.getElementById('img-modal-status');
+        if (st) {
+          st.textContent = "Đã khôi phục tranh mặc định — nhấn 'Áp dụng ảnh' để xác nhận.";
+          st.className = 'mt-2.5 text-xs font-medium text-[#546E7A]';
+        }
+      },
+      applyImageModal: function () {
+        const targetId = state.imgModalCardId || currentId;
+        const urlInp = document.getElementById('img-modal-url-input');
+        const typedUrl = urlInp ? urlInp.value.trim() : '';
+        const finalImg = typedUrl ? normalizeImageUrl(typedUrl) : (state.imgModalDraft || '');
+
+        if (finalImg && !isSafeImageUrl(finalImg)) {
+          const st = document.getElementById('img-modal-status');
+          if (st) {
+            st.textContent = 'Đường dẫn ảnh chưa hợp lệ — hãy dán liên kết https://... hoặc chọn ảnh từ máy.';
+            st.className = 'mt-2.5 text-xs font-medium text-red-600';
+          }
+          return;
+        }
+
+        const existing = overrides[targetId] || {};
+        overrides[targetId] = Object.assign({}, existing, { image: finalImg });
+        saveOverrides();
+        state.imgModalOpen = false;
+        state.imgModalCardId = null;
+        state.imgModalDraft = '';
+        state.imgModalSource = 'default';
+        if (targetId === currentId) state.flipped = false;
+        syncBrowserAddressBar();
+        render();
+        showToast(finalImg
+          ? 'Đã cập nhật ảnh mặt trước cho thẻ #' + targetId + ' và đồng bộ mã QR!'
+          : 'Đã khôi phục tranh mặc định cho mặt trước thẻ #' + targetId + '.');
+      },
+      triggerQuickImage: function (cardId, e) {
+        this.openImageModal(cardId, e);
+      },
+      onEditImageUrlInput: function (rawVal) {
+        const editId = state.editCardId || currentId;
+        const editCard = getCard(editId);
+        const normalized = normalizeImageUrl(rawVal);
+        state.editImageVal = normalized;
+        const prev = document.getElementById('ed-img-preview');
+        const statusEl = document.getElementById('ed-img-status');
+        if (!normalized) {
+          if (prev) prev.src = getCardArtworkDataUrl(editCard.id);
+          if (statusEl) { statusEl.textContent = 'Đang dùng tranh đồ họa chủ đề mặc định.'; statusEl.className = 'mt-1.5 text-[11px] text-[#6B4A2D]'; }
+          return;
+        }
+        if (isSafeImageUrl(normalized)) {
+          if (prev) {
+            prev.dataset.retry = '';
+            prev.dataset.origSrc = normalized;
+            prev.setAttribute('crossorigin', 'anonymous');
+            prev.src = normalized;
+          }
+          if (statusEl) { statusEl.textContent = 'Đang xem trước ảnh từ liên kết URL (tự cập nhật lên mặt trước khi lưu).'; statusEl.className = 'mt-1.5 text-[11px] font-medium text-emerald-800'; }
+        } else {
+          if (statusEl) { statusEl.textContent = 'Đường dẫn ảnh cần bắt đầu bằng https:// hoặc http://.'; statusEl.className = 'mt-1.5 text-[11px] font-medium text-red-700'; }
+        }
+      },
+      onEditImageFile: function (inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+        const statusEl = document.getElementById('ed-img-status');
+        if (statusEl) { statusEl.textContent = 'Đang xử lý và nén ảnh sắc nét...'; statusEl.className = 'mt-1.5 text-[11px] font-medium text-amber-900'; }
+        compressImageFileToDataUrl(file).then(function (dataUrl) {
+          state.editImageVal = dataUrl;
+          const urlInp = document.getElementById('ed-img');
+          if (urlInp) urlInp.value = '';
+          const prev = document.getElementById('ed-img-preview');
+          if (prev) prev.src = dataUrl;
+          if (statusEl) { statusEl.textContent = 'Đã chọn ảnh từ máy! Nhấn "Lưu & cập nhật thẻ" để áp dụng ngay lên mặt trước.'; statusEl.className = 'mt-1.5 text-[11px] font-semibold text-emerald-800'; }
+        }).catch(function (err) {
+          if (statusEl) { statusEl.textContent = (err && err.message) || 'Không thể đọc tệp ảnh này.'; statusEl.className = 'mt-1.5 text-[11px] font-semibold text-red-700'; }
+        });
+      },
+      clearEditImage: function () {
+        const editId = state.editCardId || currentId;
+        const editCard = getCard(editId);
+        state.editImageVal = '';
+        const urlInp = document.getElementById('ed-img');
+        if (urlInp) urlInp.value = '';
+        const fileInp = document.getElementById('ed-img-file');
+        if (fileInp) fileInp.value = '';
+        const prev = document.getElementById('ed-img-preview');
+        if (prev) prev.src = getCardArtworkDataUrl(editCard.id);
+        const statusEl = document.getElementById('ed-img-status');
+        if (statusEl) { statusEl.textContent = 'Đã chuyển về tranh đồ họa mặc định.'; statusEl.className = 'mt-1.5 text-[11px] text-[#6B4A2D]'; }
       },
       saveEdit: function (e) {
         e.preventDefault();
-        const img = (document.getElementById('ed-img').value || '').trim();
+        const editId = state.editCardId || currentId;
+        const urlInputVal = (document.getElementById('ed-img').value || '').trim();
+        const img = urlInputVal ? normalizeImageUrl(urlInputVal) : (state.editImageVal || '');
         const vid = (document.getElementById('ed-vid').value || '').trim();
         const errBox = document.getElementById('ed-err');
         if (img && !isSafeImageUrl(img)) {
-          if (errBox) { errBox.textContent = 'Đường dẫn ảnh phải bắt đầu bằng https:// hoặc http://.'; errBox.classList.remove('hidden'); }
+          if (errBox) { errBox.textContent = 'Đường dẫn ảnh phải bắt đầu bằng https:// hoặc http:// (hoặc chọn ảnh từ máy).'; errBox.classList.remove('hidden'); }
           return;
         }
         if (vid) {
@@ -1168,7 +1392,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
             detail: (document.getElementById('ed-kd-' + idx).value || '').trim()
           };
         });
-        overrides[currentId] = {
+        overrides[editId] = {
           title: (document.getElementById('ed-title').value || '').trim(),
           region: (document.getElementById('ed-region').value || '').trim(),
           shortDesc: (document.getElementById('ed-desc').value || '').trim(),
@@ -1179,17 +1403,24 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         };
         saveOverrides();
         state.editOpen = false;
+        state.editCardId = null;
+        state.editImageVal = '';
+        if (editId === currentId) state.flipped = false;
         syncBrowserAddressBar();
         render();
-        showToast('Đã lưu thẻ #' + currentId + ' và sinh lại mã QR mới.');
+        showToast('Đã cập nhật ảnh & nội dung thẻ #' + editId + ' và sinh lại mã QR!');
       },
       resetCard: function () {
-        delete overrides[currentId];
+        const editId = state.editCardId || currentId;
+        delete overrides[editId];
         saveOverrides();
         state.editOpen = false;
+        state.editCardId = null;
+        state.editImageVal = '';
+        if (editId === currentId) state.flipped = false;
         syncBrowserAddressBar();
         render();
-        showToast('Đã khôi phục nội dung mặc định cho thẻ #' + currentId + '.');
+        showToast('Đã khôi phục ảnh và nội dung mặc định cho thẻ #' + editId + '.');
       },
       openPrint: function () {
         state.printOpen = true;
@@ -1227,13 +1458,13 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
 
         const pages = Array.prototype.slice.call(area.querySelectorAll('.pdf-page'));
         const filename = scope === 'single'
-          ? 'tri-dia-the-TN' + currentId + '-A4.pdf'
+          ? 'tri-dia-the-' + currentId + '-A4.pdf'
           : 'tri-dia-bo-30-the-ktxh-viet-nam-A4.pdf';
 
         const pdfOpt = {
           margin: 0,
           filename: filename,
-          image: { type: 'jpeg', quality: 0.96 },
+          image: { type: 'jpeg', quality: 0.98 },
           html2canvas: {
             scale: 2,
             useCORS: true,
@@ -1273,7 +1504,7 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                   : 'Đang xuất trang ' + (i + 1) + ' / ' + pages.length + ' (khổ A4 ngang)...';
               }
               const canvas = await window.html2pdf().set(pdfOpt).from(pages[i]).toCanvas().get('canvas');
-              const imgData = canvas.toDataURL('image/jpeg', 0.96);
+              const imgData = canvas.toDataURL('image/jpeg', 0.98);
               if (i > 0) pdf.addPage('a4', 'landscape');
               const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
               const drawW = canvas.width * ratio;
@@ -1307,7 +1538,11 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         clone.querySelectorAll('head style').forEach(function (st) {
           if (st.textContent && st.textContent.indexOf('--tw-') !== -1) st.remove();
         });
-        const docHtml = '<!doctype html>\\n' + clone.outerHTML;
+        let docHtml = '<!doctype html>\\n' + clone.outerHTML;
+        // Bake all customized images & card content directly into BASE_CARDS of the downloaded standalone index.html
+        docHtml = docHtml.replace(/\\/\\*__CARDS_START__\\*\\/[\\s\\S]*?\\/\\*__CARDS_END__\\*\\//, function () {
+          return '/*__CARDS_START__*/' + JSON.stringify(getAllCards()).replace(/</g, '\\\\u003c') + '/*__CARDS_END__*/';
+        });
         const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1317,13 +1552,18 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Đã tải tệp index.html hoàn chỉnh.');
+        showToast('Đã tải tệp index.html hoàn chỉnh kèm toàn bộ ảnh & nội dung đã chỉnh sửa.');
       }
     };
 
-    // Keyboard shortcuts (Left/Right arrows to switch cards)
+    // Keyboard shortcuts (Escape to close modals; Left/Right arrows to switch cards)
     document.addEventListener('keydown', function (e) {
-      if (state.editOpen || state.printOpen || isQrMode) return;
+      if (e.key === 'Escape') {
+        if (state.imgModalOpen) { window.appActions.closeImageModal(); return; }
+        if (state.editOpen) { window.appActions.closeEdit(); return; }
+        if (state.printOpen && !state.pdfBusy) { window.appActions.closePrint(); return; }
+      }
+      if (state.editOpen || state.imgModalOpen || state.printOpen || isQrMode) return;
       const tag = document.activeElement && document.activeElement.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'ArrowRight') window.appActions.stepCard(1);
@@ -1460,6 +1700,17 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                         </div>
                         <div class="relative z-10 mx-4 mt-3.5 h-44 overflow-hidden rounded-xl border border-amber-200/75 sm:h-48">
                           \${renderMediaHtml(card)}
+                          \${!isQrMode ? \`
+                          <div class="absolute right-2 top-2 z-20 flex items-center gap-1.5">
+                            <button type="button" onclick="appActions.triggerQuickImage('\${card.id}', event)" title="Chọn ảnh mới từ máy để cập nhật ngay lên mặt trước" class="inline-flex items-center gap-1 rounded-lg border border-white/40 bg-stone-950/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-orange-600">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3 w-3"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                              Đổi ảnh
+                            </button>
+                            <button type="button" onclick="appActions.openEdit('\${card.id}', event)" title="Chỉnh sửa toàn bộ nội dung, ảnh và video thẻ này" class="inline-flex items-center gap-1 rounded-lg border border-white/40 bg-stone-950/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-orange-600">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3 w-3"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                              Sửa
+                            </button>
+                          </div>\` : ''}
                           <div class="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-8" style="background:linear-gradient(to top, rgba(28,25,23,0.75), rgba(28,25,23,0))">
                             <div class="flex items-center justify-between text-[11px] font-medium text-amber-100">
                               <span class="truncate">\${esc(card.topic)}</span>
@@ -1504,15 +1755,24 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                           <button id="copy-link-btn" type="button" onclick="appActions.copyLink(event)" class="mt-4 rounded-lg border border-amber-400 bg-white px-4 py-2 text-xs font-semibold text-amber-950 transition-colors hover:bg-amber-50">Sao chép liên kết thẻ QR</button>
                         </div>
                         <div class="relative z-10 flex items-center justify-between gap-2 border-t border-amber-300/60 bg-white/45 px-4 py-2.5 text-[10.5px] text-amber-900/75">
-                          <span class="truncate font-mono-num">flashcard-KTXH-vn-edu.pages.dev/?card=TN\${card.id}</span>
+                          <span class="truncate font-mono-num">\${esc(DISPLAY_HOST)}/?card=\${card.id}</span>
                           <span class="shrink-0 font-semibold text-orange-700">Lật mặt trước ↻</span>
                         </div>
                       </article>
                     </div>
                   </div>
 
-                  <div class="mt-3.5 flex items-center justify-center gap-2">
-                    <button type="button" onclick="appActions.toggleFlip()" class="rounded-lg border border-amber-300 bg-white px-4 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-50 whitespace-nowrap">\${state.flipped ? 'Lật về mặt trước' : 'Lật mặt sau (Mã QR)'}</button>
+                  <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                    <button type="button" onclick="appActions.toggleFlip()" class="rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-50 whitespace-nowrap">\${state.flipped ? 'Lật về mặt trước' : 'Lật mặt sau (Mã QR)'}</button>
+                    \${!isQrMode ? \`
+                    <button type="button" onclick="appActions.triggerQuickImage('\${card.id}', event)" class="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50/90 px-3.5 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-100 whitespace-nowrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" class="h-3.5 w-3.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      Đổi ảnh thẻ
+                    </button>
+                    <button type="button" onclick="appActions.openEdit('\${card.id}', event)" class="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-50 whitespace-nowrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" class="h-3.5 w-3.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      Sửa nội dung
+                    </button>\` : ''}
                   </div>
                 </div>
 
@@ -1651,6 +1911,10 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                   return \`<article onclick="appActions.selectCard('\${c.id}')" class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-amber-200/80 bg-white transition-all hover:border-orange-400 hover:shadow-md">
                     <div class="relative h-40 w-full overflow-hidden border-b border-amber-100">
                       \${renderMediaHtml(c)}
+                      <button type="button" onclick="appActions.triggerQuickImage('\${c.id}', event)" title="Đổi ảnh mặt trước thẻ #\${c.id}" class="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-white/40 bg-stone-950/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-orange-600">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3 w-3"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        Đổi ảnh
+                      </button>
                       <div class="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-2.5 pt-8" style="background:linear-gradient(to top, rgba(28,25,23,0.72), rgba(28,25,23,0))">
                         <div class="flex items-center justify-between text-xs text-amber-100">
                           <span class="font-mono-num font-bold">#\${c.id}</span>
@@ -1664,9 +1928,12 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                         <div class="mt-1 text-xs text-[#6B4A2D] line-clamp-1">\${esc(c.region)}</div>
                         <p class="mt-2 text-xs leading-relaxed text-[#4A321F] line-clamp-2">\${esc(c.shortDesc)}</p>
                       </div>
-                      <div class="mt-3.5 flex items-center justify-between border-t border-amber-100 pt-2.5 text-xs text-[#6B4A2D]">
-                        <span>4 ý trọng tâm · \${c.quiz.length} câu trắc nghiệm\${hasV ? ' · Có video' : ''}</span>
-                        <span class="font-semibold text-orange-700">Mở thẻ →</span>
+                      <div class="mt-3.5 flex items-center justify-between gap-2 border-t border-amber-100 pt-2.5 text-xs text-[#6B4A2D]">
+                        <span class="truncate">4 ý · \${c.quiz.length} câu hỏi\${hasV ? ' · Video' : ''}</span>
+                        <div class="flex shrink-0 items-center gap-2">
+                          <button type="button" onclick="appActions.openEdit('\${c.id}', event)" class="rounded-md border border-amber-300 bg-amber-50/90 px-2.5 py-1 text-[11px] font-semibold text-amber-950 transition-colors hover:bg-amber-100">Sửa thẻ</button>
+                          <span class="font-semibold text-orange-700">Mở →</span>
+                        </div>
                       </div>
                     </div>
                   </article>\`;
@@ -1686,51 +1953,146 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
             </div>
           </footer>\` : ''}
 
+          <!-- DEDICATED FRONT-IMAGE MODAL (Thêm / Đổi ảnh mặt trước) -->
+          \${state.imgModalOpen ? (function () {
+            const imgCard = getCard(state.imgModalCardId || currentId);
+            const draft = state.imgModalDraft || '';
+            const isDataImg = draft.startsWith('data:image/');
+            const previewSrc = draft || getCardArtworkDataUrl(imgCard.id);
+            let statusText = "Ảnh từ liên kết hợp lệ — nhấn 'Áp dụng ảnh' để lưu và cập nhật QR.";
+            let statusColor = 'text-[#4A6B78]';
+            if (!draft) {
+              statusText = "Đang dùng tranh minh họa mặc định — dán đường dẫn ảnh hoặc chọn ảnh từ máy bên dưới.";
+              statusColor = 'text-[#546E7A]';
+            } else if (isDataImg) {
+              statusText = "Ảnh tải từ máy hợp lệ — nhấn 'Áp dụng ảnh' để lưu riêng cho mặt trước thẻ #" + imgCard.id + ".";
+              statusColor = 'text-emerald-700';
+            }
+            return \`
+          <div role="dialog" aria-modal="true" aria-labelledby="img-modal-title" onclick="if(event.target===this)appActions.closeImageModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
+            <div class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+              <!-- 1. HEADER -->
+              <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 px-6 py-5">
+                <div class="min-w-0">
+                  <h2 id="img-modal-title" class="font-serif-title text-xl font-bold leading-snug text-slate-900">Thêm / Đổi ảnh mặt trước — Thẻ #\${imgCard.id}</h2>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-500">Chỉ áp dụng riêng cho MẶT TRƯỚC của thẻ #\${imgCard.id} (không đồng nhất sang mặt sau hay các thẻ khác).</p>
+                </div>
+                <button type="button" onclick="appActions.closeImageModal()" aria-label="Đóng hộp thoại" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-2xl leading-none text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700">×</button>
+              </div>
+
+              <!-- 2 & 3. BODY: IMAGE PREVIEW + 2 SELECTION METHODS -->
+              <div class="deck-scroll flex-1 space-y-5 overflow-y-auto px-6 py-5">
+                <!-- Image Preview -->
+                <div>
+                  <div class="relative h-52 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:h-60">
+                    <img id="img-modal-preview" src="\${esc(previewSrc)}" alt="Xem trước mặt trước thẻ #\${imgCard.id}" crossorigin="anonymous" referrerpolicy="no-referrer" data-card-id="\${esc(imgCard.id)}" data-fallback-cat="\${esc(imgCard.category)}" data-orig-src="\${esc(previewSrc)}" class="h-full w-full object-cover" onerror="if(!this.dataset.retry && this.dataset.origSrc && !this.dataset.origSrc.startsWith('data:')){this.dataset.retry='1';this.removeAttribute('crossorigin');this.src=this.dataset.origSrc;}else{this.src=window.__getCardArt(this.dataset.cardId);}" />
+                  </div>
+                  <p id="img-modal-status" class="mt-2.5 text-xs font-medium \${statusColor}">\${esc(statusText)}</p>
+                </div>
+
+                <!-- Cách 1: Dán đường dẫn ảnh -->
+                <div>
+                  <label for="img-modal-url-input" class="block text-sm font-bold text-slate-800">Cách 1: Dán đường dẫn ảnh (URL ảnh hoặc Google Drive)</label>
+                  <input id="img-modal-url-input" type="text" value="\${isDataImg ? '' : esc(draft)}" oninput="appActions.onImgModalUrlInput(this.value)" placeholder="https://example.com/anh.jpg hoặc liên kết chia sẻ Google Drive..." class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100" />
+                </div>
+
+                <!-- Cách 2: Chọn ảnh trực tiếp từ máy (Mint Green Box) -->
+                <div class="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50/85 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <span class="text-sm font-semibold text-emerald-950">Cách 2: Chọn ảnh trực tiếp từ máy</span>
+                  <label class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-emerald-800 whitespace-nowrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Chọn tệp ảnh</span>
+                    <input id="img-modal-file-input" type="file" accept="image/*" onchange="appActions.onImgModalFileChange(this)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- 4. FOOTER -->
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50/70 px-6 py-4">
+                <div>
+                  \${draft ? '<button type="button" onclick="appActions.resetImgModalToDefault()" class="text-xs font-semibold text-slate-500 transition-colors hover:text-slate-800 hover:underline">Khôi phục tranh mặc định</button>' : ''}
+                </div>
+                <div class="ml-auto flex items-center gap-2.5">
+                  <button type="button" onclick="appActions.closeImageModal()" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100">Hủy</button>
+                  <button type="button" onclick="appActions.applyImageModal()" class="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800">Áp dụng ảnh</button>
+                </div>
+              </div>
+            </div>
+          </div>\`;
+          })() : ''}
+
           <!-- EDIT MODAL -->
-          \${state.editOpen ? \`
+          \${state.editOpen ? (function () {
+            const editCard = getCard(state.editCardId || currentId);
+            const curImgVal = state.editImageVal || '';
+            const isDataImg = curImgVal.startsWith('data:image/');
+            const previewSrc = curImgVal || getCardArtworkDataUrl(editCard.id);
+            return \`
           <div role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/55 p-4 backdrop-blur-xs">
-            <div class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-200 bg-[#FFFDF9] shadow-2xl">
+            <div class="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-200 bg-[#FFFDF9] shadow-2xl">
               <div class="flex items-center justify-between border-b border-amber-200/80 bg-amber-50/75 px-6 py-4">
                 <div>
-                  <h2 class="font-display text-lg font-bold text-[#2B1B0E]">Chỉnh sửa thẻ #\${card.id}</h2>
-                  <p class="text-xs text-[#6B4A2D]">Mọi thay đổi được lưu cục bộ và tự động mã hóa vào mã QR mới.</p>
+                  <h2 class="font-display text-lg font-bold text-[#2B1B0E]">Chỉnh sửa ảnh &amp; nội dung — Thẻ #\${editCard.id}</h2>
+                  <p class="text-xs text-[#6B4A2D]">Ảnh mặt trước và nội dung sẽ tự động cập nhật ngay sau khi lưu, đồng bộ cả bản in PDF.</p>
                 </div>
                 <button type="button" onclick="appActions.closeEdit()" class="flex h-9 w-9 items-center justify-center rounded-lg text-amber-900 hover:bg-amber-100">✕</button>
               </div>
               <form onsubmit="appActions.saveEdit(event)" class="deck-scroll flex-1 space-y-4 overflow-y-auto px-6 py-5">
                 <div id="ed-err" class="hidden rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-800"></div>
+
+                <!-- FRONT IMAGE LIVE EDITOR -->
+                <div class="rounded-xl border border-amber-200 bg-amber-50/55 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="text-xs font-bold text-[#2B1B0E]">Hình ảnh mặt trước thẻ</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-orange-700">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        Chọn ảnh từ máy
+                        <input id="ed-img-file" type="file" accept="image/*" onchange="appActions.onEditImageFile(this)" class="hidden" />
+                      </label>
+                      <button type="button" onclick="appActions.clearEditImage()" class="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 hover:bg-amber-50">Về ảnh mặc định</button>
+                    </div>
+                  </div>
+                  <div class="mt-3 grid grid-cols-1 gap-3.5 sm:grid-cols-12 sm:items-center">
+                    <div class="sm:col-span-5">
+                      <div class="relative h-32 w-full overflow-hidden rounded-xl border border-amber-300/80 bg-white">
+                        <img id="ed-img-preview" src="\${esc(previewSrc)}" alt="Xem trước mặt trước thẻ" crossorigin="anonymous" referrerpolicy="no-referrer" data-card-id="\${esc(editCard.id)}" data-fallback-cat="\${esc(editCard.category)}" data-orig-src="\${esc(previewSrc)}" class="h-full w-full object-cover" onerror="if(!this.dataset.retry && this.dataset.origSrc && !this.dataset.origSrc.startsWith('data:')){this.dataset.retry='1';this.removeAttribute('crossorigin');this.src=this.dataset.origSrc;}else{this.src=window.__getCardArt(this.dataset.cardId);}" />
+                      </div>
+                    </div>
+                    <div class="sm:col-span-7">
+                      <label for="ed-img" class="block text-[11px] font-semibold text-[#5C3D22]">Hoặc dán đường dẫn URL ảnh (hỗ trợ cả link ảnh Google Drive)</label>
+                      <input id="ed-img" type="text" value="\${isDataImg ? '' : esc(curImgVal)}" oninput="appActions.onEditImageUrlInput(this.value)" placeholder="\${isDataImg ? 'Đang dùng ảnh tải từ máy — dán URL mới để thay...' : 'https://...'}" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs text-[#2B1B0E] focus:border-orange-500 focus:outline-none" />
+                      <p id="ed-img-status" class="mt-1.5 text-[11px] \${isDataImg ? 'font-semibold text-emerald-800' : 'text-[#6B4A2D]'}">\${isDataImg ? 'Đang dùng ảnh đã tải từ thiết bị (hiển thị sắc nét trên mặt trước và PDF).' : (curImgVal ? 'Đang dùng ảnh từ liên kết URL.' : 'Đang dùng tranh đồ họa chủ đề mặc định.')}</p>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label class="block text-xs font-bold text-[#2B1B0E]">Tên thẻ</label>
-                    <input id="ed-title" type="text" required value="\${esc(card.title)}" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm" />
+                    <input id="ed-title" type="text" required value="\${esc(editCard.title)}" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-[#2B1B0E]">Phạm vi / Vùng miền</label>
-                    <input id="ed-region" type="text" required value="\${esc(card.region)}" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm" />
+                    <input id="ed-region" type="text" required value="\${esc(editCard.region)}" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-[#2B1B0E]">Mô tả ngắn</label>
-                  <textarea id="ed-desc" rows="2" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm">\${esc(card.shortDesc)}</textarea>
+                  <textarea id="ed-desc" rows="2" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm">\${esc(editCard.shortDesc)}</textarea>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-[#2B1B0E]">Ghi nhớ trọng tâm</label>
-                  <textarea id="ed-key" rows="2" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm">\${esc(card.keyTakeaway)}</textarea>
+                  <textarea id="ed-key" rows="2" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm">\${esc(editCard.keyTakeaway)}</textarea>
                 </div>
-                <div class="grid grid-cols-1 gap-4 rounded-xl border border-amber-200/80 bg-amber-50/45 p-4 sm:grid-cols-2">
-                  <div>
-                    <label class="block text-xs font-bold text-[#2B1B0E]">URL hình ảnh minh họa (để trống để dùng đồ họa SVG)</label>
-                    <input id="ed-img" type="text" value="\${esc(card.image)}" placeholder="https://..." class="mt-1 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-[#2B1B0E]">Liên kết Video (YouTube / Google Drive)</label>
-                    <input id="ed-vid" type="text" value="\${esc(card.videoUrl)}" placeholder="https://www.youtube.com/watch?v=..." class="mt-1 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs" />
-                  </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#2B1B0E]">Liên kết Video minh họa (YouTube / Google Drive)</label>
+                  <input id="ed-vid" type="text" value="\${esc(editCard.videoUrl)}" placeholder="https://www.youtube.com/watch?v=..." class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs" />
                 </div>
                 <div>
                   <div class="text-xs font-bold text-[#2B1B0E]">4 khía cạnh kiến thức trọng tâm</div>
                   <div class="mt-2 space-y-2.5">
-                    \${card.knowledge.map(function (kp, idx) {
+                    \${editCard.knowledge.map(function (kp, idx) {
                       return \`<div class="rounded-xl border border-amber-200/75 bg-white p-3">
                         <input id="ed-kl-\${idx}" type="text" value="\${esc(kp.label)}" class="w-full border-b border-amber-100 pb-1 text-xs font-bold text-[#2B1B0E] focus:outline-none" />
                         <textarea id="ed-kd-\${idx}" rows="2" class="mt-1.5 w-full text-xs text-[#4A321F] focus:outline-none">\${esc(kp.detail)}</textarea>
@@ -1739,15 +2101,16 @@ export function buildStandaloneSingleHtml(cards: FlashCard[]): string {
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3 border-t border-amber-200/80 pt-4">
-                  \${overrides[card.id] ? '<button type="button" onclick="appActions.resetCard()" class="rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-50">Khôi phục mặc định</button>' : '<span class="text-xs text-amber-900/60">Đang dùng nội dung chuẩn mặc định</span>'}
+                  \${overrides[editCard.id] ? '<button type="button" onclick="appActions.resetCard()" class="rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-50">Khôi phục mặc định</button>' : '<span class="text-xs text-amber-900/60">Đang dùng nội dung chuẩn mặc định</span>'}
                   <div class="flex items-center gap-2">
                     <button type="button" onclick="appActions.closeEdit()" class="rounded-lg border border-amber-300 bg-white px-4 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-50">Hủy</button>
-                    <button type="submit" class="rounded-lg bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-700">Lưu &amp; sinh lại QR</button>
+                    <button type="submit" class="rounded-lg bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-700">Lưu &amp; cập nhật thẻ</button>
                   </div>
                 </div>
               </form>
             </div>
-          </div>\` : ''}
+          </div>\`;
+          })() : ''}
 
           <!-- PRINT / PDF EXPORT MODAL -->
           \${state.printOpen ? \`
